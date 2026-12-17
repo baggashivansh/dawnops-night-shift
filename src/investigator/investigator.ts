@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import { extname, resolve } from 'node:path';
+import { readFile, realpath } from 'node:fs/promises';
+import { extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildFacts, createEvidenceSink, factsDigest } from './evidence.ts';
 import { inspectFixture, type FixtureInfo } from './fixture.ts';
@@ -41,7 +41,7 @@ export function createInvestigator(config: InvestigatorConfig): Stages['investig
 
 async function execute(config: InvestigatorConfig, dir: string) {
   const script = `./checks/checkout-total${extname(import.meta.filename)}`;
-  const check = resolve(config.checkPath ?? fileURLToPath(new URL(script, import.meta.url)));
+  const check = await realpath(config.checkPath ?? fileURLToPath(new URL(script, import.meta.url)));
   const sha256 = createHash('sha256').update(await readFile(check)).digest('hex');
   const permissions = config.restrictFs === false ? [] : [
     '--permission', `--allow-fs-read=${check}`, `--allow-fs-read=${dir}`,

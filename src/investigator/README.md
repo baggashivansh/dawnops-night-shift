@@ -21,7 +21,7 @@ Check compares five safe integer cents fields in each fixed vector, emitting one
 | Condition | Result |
 |---|---|
 | Inspection error / changed tree | FIXTURE_INVALID / FIXTURE_CHANGED |
-| Spawn failure including ENOENT or EACCES | RUNTIME_UNAVAILABLE |
+| Check script cannot be resolved or read, or spawn fails (including ENOENT or EACCES) | RUNTIME_UNAVAILABLE |
 | Timeout / either output cap | CHECK_TIMEOUT / CHECK_OUTPUT_TOO_LARGE |
 | Signal / exit other than 0 or 1 (including 70) | CHECK_SIGNALED / CHECK_EXIT_UNEXPECTED |
 | OUTPUT_NOT_UTF8 or invalid protocol for 0/1 | CHECK_OUTPUT_MALFORMED |
