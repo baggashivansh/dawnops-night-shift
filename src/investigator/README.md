@@ -1,6 +1,10 @@
-# M2 night watch — E1 contract, not an implemented investigator
+# M2 Night Watch — deterministic investigator
 
-Only the synthetic fixtures and standalone check work in E1. The remaining exports throw `not implemented`; `stopAt: 'PLANNED'` is type-only. In E2 night watch uses real investigation, an explicitly synthetic plan (SHA-256 of UTF-8 `m2-plan-stub:<runId>`), and implement/verify that block with `NOT_IMPLEMENTED_IN_M2`. Stopping at PLANNED must be reversible by omitting stopAt on resume. No repair, external services or models.
+Night Watch runs the checkout check on a synthetic fixture. `stopAt: 'PLANNED'` pauses before implementation without changing the ledger or persisting the option. Omit it on resume to continue. No external services or models are used.
+
+## Limitations
+
+Node permission flags are a guardrail, not a sandbox. The before/after digest cannot detect transient fixture swaps during the check. The plan is a labelled stub (SHA-256 of UTF-8 `m2-plan-stub:<runId>`). No repair worker exists: implement and verify block with `NOT_IMPLEMENTED_IN_M2`.
 
 ## Input and execution
 

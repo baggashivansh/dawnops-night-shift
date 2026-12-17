@@ -69,7 +69,7 @@ async function run(deps: WorkflowDeps, runId: string, start?: RunInput): Promise
   if (result.status !== 'succeeded') throw new Error('WORKFLOW_FAILED');
   const { state } = await deps.ledger.read(runId);
   await deps.checkpoints.remove(runId);
-  return { state, halted: halted(state), omega: { status: result.status, resumedFromCheckpoint: !!checkpoint } };
+  return { state, halted: halted(state, deps.stopAt), omega: { status: result.status, resumedFromCheckpoint: !!checkpoint } };
 }
 
 export const startRun = (deps: WorkflowDeps, input: RunInput) => run(deps, input.runId, input);

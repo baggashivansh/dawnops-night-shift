@@ -3,8 +3,8 @@ import type { EventDraft, ReadResult } from '../ledger/ledger.ts';
 import type { RunState } from '../run/state.ts';
 import type { RunInput, WorkflowDeps } from './workflow.ts';
 
-export function halted(state: RunState) {
-  return state.terminal || state.status === 'BLOCKED' || state.status === 'AWAITING_REVIEW';
+export function halted(state: RunState, stopAt?: WorkflowDeps['stopAt']) {
+  return state.status === stopAt || state.terminal || state.status === 'BLOCKED' || state.status === 'AWAITING_REVIEW';
 }
 
 function context({ state, events }: ReadResult, attempt = 1) {
@@ -123,7 +123,7 @@ export function makeSteps(deps: WorkflowDeps, id: string, input?: RunInput) {
     for (;;) {
       const history = await read();
       const { state } = history;
-      if (halted(state)) return;
+      if (halted(state, deps.stopAt)) return;
       if (state.candidate) await verify(history, state.candidate.attempt, state.candidate.sha);
       else {
         const attempt = state.attemptsStarted + (state.inFlight ? 0 : 1);
