@@ -16,7 +16,11 @@
     "test": "node --test \"test/**/*.test.ts\"",
     "test:coverage": "node --experimental-test-coverage --test \"test/**/*.test.ts\"",
     "doctor": "npm run build && node dist/cli/main.js doctor",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "npm run lint && npm run typecheck && npm test",
+    "demo": "node src/cli/main.ts demo",
+    "demo:replay": "node src/cli/main.ts demo --mode replay",
+    "serve": "node src/cli/main.ts serve",
+    "schedule": "node src/cli/main.ts schedule"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
