@@ -25,10 +25,17 @@ function incident({incident:i}:ReportData) {
     <table><thead><tr><th>Failing case</th><th>Expected (¢)</th><th>Observed (¢)</th></tr></thead><tbody>${rows}</tbody></table></section>
     <section><h2>Investigation</h2><h3>${p?'Regression reproduced deterministically':'No failing cases recorded'}</h3>${identity}</section>`;
 }
+function repairSize(r:ReportData['repair'], changed:boolean) {
+  const files = r.changedPaths.length;
+  const lines = r.changes.reduce((sum,c)=>sum+Math.max(c.addedLines,c.removedLines),0);
+  const fileCount = `${String(files)} file${files===1?'':'s'}`;
+  const lineCount = r.changes.length===files ? `${String(lines)} line${lines===1?'':'s'}` : 'unknown';
+  return `${fileCount}${changed?' changed':''} · ${lineCount}`;
+}
 function repair({repair:r,quality:q}:ReportData) {
   const w = r.worker;
   const changes = r.changes.map(c=>`<li><code>${e(c.path)}</code> +${e(c.addedLines)}/-${e(c.removedLines)}</li>`).join('');
-  return `<section><h2>Repair</h2><h3>Tirion · ${e(r.changedPaths.length)} files changed</h3><ul>${changes}</ul>
+  return `<section><h2>Repair</h2><h3>Tirion · ${e(repairSize(r,true))}</h3><ul>${changes}</ul>
     <p>Omega: ${e(w?.omegaStatus ?? 'unknown')}<br>Tirion: ${e(w?.tirionOutcome ?? 'unknown')} / ${e(w?.tirionExitClassification ?? 'unknown')}
     <br>Watchdog fired: ${yes(w?.watchdogFired)}</p>
     <h3>Patch policy ${badge(q.signals.patchPolicy.status)}</h3>${e(r.policyViolationCodes.join(', '))}</section>`;
@@ -42,10 +49,29 @@ function verification({verification:v}:ReportData) {
   return `<section><h2>Independent verification</h2>${result('Regression check',v.regression)}${result('Full suite',v.suite)}
     <p>Previously failing cases now pass: ${yes(v.previouslyFailingNowPass)}</p></section>`;
 }
+const reasons = new Map([
+  ['VORTEX_NOT_RUN','not run (optional signal)'],
+  ['STALE_ANALYSIS','analysis is for a different SHA'],
+  ['SONAR_NOT_RUN','analysis not run'],
+  ['ANALYSIS_INCOMPLETE','analysis did not complete'],
+  ['NO_QUALITY_GATE','no quality gate available'],
+  ['SONAR_RESULT_INVALID','invalid Sonar result']
+]);
+function reason(code:string|null) {
+  if (!code) return 'No reason supplied';
+  const phrase = reasons.get(code);
+  return e(phrase ? `${phrase} (${code})` : code);
+}
 function quality({quality:q}:ReportData) {
   const rows = (['sonarCandidate','sonarSource','vortex'] as const).map(key=>{
     const s = q.signals[key];
-    return `<li>${e(q.labels[key])} ${badge(s.status)} ${s.status==='PASS'?'':e(s.reasonCode ?? 'No reason supplied')}</li>`;
+    const metrics = 'conditions' in s ? s.conditions.map(c=>c.metric) : [];
+    const revision = s.analyzedSha ? shortDigest(s.analyzedSha) : 'unknown';
+    return `<li>${e(q.labels[key])} ${badge(s.status)}
+      ${s.detail?`<br>${e(s.detail)}`:''}
+      ${s.status==='PASS'?'':`<br>${reason(s.reasonCode)}`}
+      ${metrics.length?`<br>Failing metrics: ${e(metrics.join(', '))}`:''}
+      <br><code>analyzed ${e(revision)}</code></li>`;
   });
   return `<section><h2>Quality</h2><ul>${rows.join('\n')}</ul><p>Optional unavailable: ${e(q.optionalUnavailable.join(', ') || 'none')}</p>
     <p>Blocked by: ${e(q.blockedBy.join(', ') || 'none')}</p></section>`;
@@ -60,7 +86,8 @@ function safety(d:ReportData) {
 function history(d:ReportData) {
   const rows = d.timeline.map(t=>`<li><code>+${e(seconds(t.offsetMs))}</code> ${e(t.label)} <time>${e(t.timestamp)}</time></li>`);
   const lines = (d.repair.diff ?? 'Diff unavailable').split('\n').map(line=>{
-    const tone = line.startsWith('+')?'add':line.startsWith('-')?'remove':'context';
+    const meta = ['--- ','+++ ','@@ '].some(prefix=>line.startsWith(prefix));
+    const tone = meta?'meta':line.startsWith('+')?'add':line.startsWith('-')?'remove':'context';
     return `<span class="${tone}">${e(line)}</span>`;
   });
   return `<section class="wide"><h2>Timeline</h2><ol>${rows.join('')}</ol></section>
@@ -73,15 +100,28 @@ function decision({review:r,digests}:ReportData) {
     ${e(r.approvalRule)}. The candidate is re-frozen immediately before approval.</section></main>
     <footer><dl>${hashes.join('')}</dl>DawnOps Morning Report generator · Static report: no action is performed from this page</footer>`;
 }
+function glance({incident,verification:v,repair}:ReportData) {
+  const primary = incident.primaryCase;
+  const score = (check:typeof v.suite)=>check ? `${String(check.passCount)}/${String(check.caseCount)}` : 'unknown';
+  const ms = v.detectedToVerifiedMs;
+  const facts = [
+    `Expected ${String(primary?.expected.totalCents ?? 'unknown')} · Observed ${String(primary?.observed.totalCents ?? 'unknown')} cents`,
+    `Regression ${score(v.regression)} · Suite ${score(v.suite)}`,
+    `Tirion ${repairSize(repair,false)}`,
+    `Detected → verified ${ms==null?'unknown':seconds(ms)}`
+  ];
+  return `<div class="glance"><h2>At a glance</h2>${facts.map(f=>`<span>${e(f)}</span>`).join('')}</div>`;
+}
 export function renderMorningReport(data:ReportData):string {
-  const ms = data.verification.detectedToVerifiedMs;
+  const blocked = data.quality.overall==='BLOCKED';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>DawnOps · Night Shift Report</title><style>${style}</style></head>
 <body><header><b>DAWNOPS</b> Night Shift Report <code>${e(data.run.runId)}</code> Based on events through ${e(data.run.lastEventAt)}</header>
-<main><p class="full">${e(data.shift.headline)}</p>
-<section class="full banner"><h1>${e(data.shift.status)}</h1>${badge(data.quality.labels.overall)}
-<p>${ms===null?'Verification timing unavailable':'Detected to verified in '+e(seconds(ms))}</p></section>
+<main><p class="full headline">${e(data.shift.headline)}</p>
+<section class="full banner${blocked?' blocked':''}"><h1>${e(data.shift.status)}</h1>${badge(data.quality.labels.overall)}
+${blocked?`<p>Blocked by: ${e(data.quality.blockedBy.join(', '))}</p>`:''}
+${glance(data)}</section>
 ${incident(data)}${repair(data)}${verification(data)}${quality(data)}${safety(data)}${history(data)}${decision(data)}</body></html>`;
 }

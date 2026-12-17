@@ -9,7 +9,7 @@ export interface Sig {status:Status; reasonCode:string|null; analyzedSha?:string
 const required = ['candidateVerified','trustedChecks','patchPolicy','sonarCandidate','sonarSource'];
 const names = [...required,'vortex'];
 interface Policy {requiredSignals:readonly string[]; optionalSignals:readonly string[]}
-interface Input {summary:MorningSummary; sonar:readonly SonarSignal[]; vortex:VortexSignal; policy?:Policy}
+interface Input {sourceSha?:string; summary:MorningSummary; sonar:readonly SonarSignal[]; vortex:VortexSignal; policy?:Policy}
 function policyFor(policy:Policy = {requiredSignals:required,optionalSignals:['vortex']}) {
   const {requiredSignals,optionalSignals} = policy;
   const all = [...requiredSignals,...optionalSignals];
@@ -31,14 +31,27 @@ function project(signal:Sig) {
 function sonarFor(results:readonly SonarSignal[],subject:Subject,expected?:string|null) {
   const matches = results.filter(s=>s.subject===subject);
   const s = matches[0];
-  const unavailable = (reasonCode:string)=>project({status:'UNAVAILABLE',reasonCode,analyzedSha:s?.analyzedSha ?? null});
+  const unavailable = (reasonCode:string)=>({
+    status:'UNAVAILABLE' as const, reasonCode, analyzedSha:s?.analyzedSha ?? null,
+    detail:null, conditions:[]
+  });
   if (!s) return unavailable('SONAR_NOT_RUN');
   if (matches.length !== 1 || !status(s.status)) return unavailable('SONAR_RESULT_INVALID');
   if (s.analyzedSha && expected !== undefined && s.analyzedSha !== expected) return unavailable('STALE_ANALYSIS');
   if (s.status==='PASS' && (!s.analyzedSha || s.gate?.status !== 'OK')) return unavailable('SONAR_RESULT_INVALID');
-  return project(s);
+  if (s.status==='UNAVAILABLE') return unavailable(s.reasonCode ?? 'SONAR_RESULT_INVALID');
+  if (!text(s.detail)) return unavailable('SONAR_RESULT_INVALID');
+  return {...project(s),detail:s.detail,conditions:s.conditions};
 }
-type External = Record<'sonarCandidate'|'sonarSource'|'vortex',ReturnType<typeof project>>;
+function vortexFor(input:VortexSignal) {
+  const signal = parseVortexResult(input);
+  return {...project(signal),detail:signal.detail};
+}
+interface External {
+  sonarCandidate:ReturnType<typeof sonarFor>;
+  sonarSource:ReturnType<typeof sonarFor>;
+  vortex:ReturnType<typeof vortexFor>;
+}
 function assemble(summary:MorningSummary, external:External, policy:ReturnType<typeof policyFor>) {
   const signals = {...local(summary),...external};
   const keys = Object.keys(signals) as (keyof typeof signals)[];
@@ -48,27 +61,44 @@ function assemble(summary:MorningSummary, external:External, policy:ReturnType<t
   const fields = {schemaVersion:1 as const,overall,policy,signals,blockedBy,optionalUnavailable,candidateSha:summary.candidate?.candidateSha ?? null};
   return {...fields,qualityGateSha256:hash(JSON.stringify(fields))};
 }
-export function buildQualityGate({summary,sonar,vortex,policy}:Input) {
+export function buildQualityGate({summary,sonar,vortex,policy,sourceSha}:Input) {
+  if (sourceSha !== undefined && !commit(sourceSha)) invalid('INVALID_SOURCE_SHA');
   return assemble(summary,{
     sonarCandidate:sonarFor(sonar,'candidate',summary.candidate?.candidateSha ?? null),
-    sonarSource:sonarFor(sonar,'dawnops-source'),vortex:project(parseVortexResult(vortex))
+    sonarSource:sonarFor(sonar,'dawnops-source',sourceSha),
+    vortex:vortexFor(vortex)
   },policyFor(policy));
 }
 export type QualityGate = ReturnType<typeof buildQualityGate>;
 const base = {status,reasonCode:nullable(text)};
 const internal = shape(base);
-const external = shape({...base,analyzedSha:nullable(revision)});
+const failure = shape({metric:text,status:one('ERROR'),actualValue:nullable(text),errorThreshold:nullable(text)});
+const sonarFields = {
+  ...base, analyzedSha:nullable(revision), detail:nullable(text),
+  conditions:(v:unknown)=>Array.isArray(v) && v.length<=10 && list(failure)(v)
+};
+const vortexFields = shape({...base,analyzedSha:nullable(revision),detail:v=>v==='' || text(v)});
+function consistent(signal:External['sonarCandidate']) {
+  if (signal.status==='UNAVAILABLE') {
+    return signal.detail===null && signal.conditions.length===0 && !!signal.reasonCode;
+  }
+  if (!signal.detail || !signal.analyzedSha) return false;
+  if (signal.status==='FAIL') return signal.reasonCode==='QUALITY_GATE_ERROR';
+  return signal.reasonCode===null && signal.conditions.length===0;
+}
 const strings = list(text);
 const schema = shape({schemaVersion:one(1),overall:one('BLOCKED','READY_FOR_REVIEW'),
   policy:shape({requiredSignals:strings,optionalSignals:strings}),
   signals:shape({candidateVerified:internal,trustedChecks:internal,patchPolicy:internal,
-    sonarCandidate:external,sonarSource:external,vortex:external}),blockedBy:strings,optionalUnavailable:strings,
+    sonarCandidate:shape({...sonarFields,analyzedSha:nullable(candidate)}),
+    sonarSource:shape({...sonarFields,analyzedSha:nullable(commit)}),vortex:vortexFields}),blockedBy:strings,optionalUnavailable:strings,
   candidateSha:nullable(candidate),qualityGateSha256:candidate});
 export function validateQualityGate(value:unknown,summary:MorningSummary) {
   if (!schema(value)) invalid('REPORT_INCONSISTENT');
   const gate = value as QualityGate;
   const {sonarCandidate,sonarSource,vortex} = gate.signals;
-  if ((sonarCandidate.status==='PASS' && (!sonarCandidate.analyzedSha || sonarCandidate.analyzedSha!==summary.candidate?.candidateSha))
+  if (!consistent(sonarCandidate) || !consistent(sonarSource)) invalid('REPORT_INCONSISTENT');
+  if ((sonarCandidate.status!=='UNAVAILABLE' && (!sonarCandidate.analyzedSha || sonarCandidate.analyzedSha!==summary.candidate?.candidateSha))
     || (sonarSource.status==='PASS' && !commit(sonarSource.analyzedSha))
     || (vortex.status==='PASS' && !vortex.analyzedSha)) invalid('REPORT_INCONSISTENT');
   const rebuilt = assemble(summary,{sonarCandidate,sonarSource,vortex},policyFor(gate.policy));

@@ -10,6 +10,12 @@ main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
 section{grid-column:span 4;background:#111c27;border:1px solid #2b3b4a;border-radius:9px;padding:20px;min-width:0}
 .wide{grid-column:span 8}.full{grid-column:1/-1}
 .banner{border-left:4px solid #6de4d5;background:#13232e}
+.headline{font-size:24px;color:#c7d8e7;margin:16px 0 0}
+.meta{color:#93a8ba}
+.blocked{border-left-color:#ff7984;background:#311c26}
+.blocked p{color:#ffb8bb}
+.glance{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid #475462;padding-top:12px;font-variant-numeric:tabular-nums}
+.glance h2{margin:0;flex-basis:100%}
 h1{margin:0;font-size:clamp(24px,3vw,40px);letter-spacing:-.03em}
 h2{margin:0 0 15px;font-size:13px;text-transform:uppercase}
 h3{margin:14px 0 4px;font-size:17px}p{margin:10px 0;color:#bdd0df}

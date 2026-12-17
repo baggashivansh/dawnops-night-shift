@@ -8,6 +8,7 @@ interface Gate {
   conditions:{metric:string; status:'OK'|'ERROR'|'NO_VALUE'; actualValue:string|null; errorThreshold:string|null}[];
 }
 interface Result {
+  tool:{name:string; version:string};
   analyzedSha:string;
   ceTaskStatus:string;
   qualityGate:Gate;
@@ -18,8 +19,16 @@ export interface SonarSignal {
   status:Status;
   reasonCode:string|null;
   analyzedSha:string|null;
+  detail:string|null;
+  conditions:Gate['conditions'];
   gate:Gate|null;
   issues:Result['issues']|null;
+}
+function describe({tool,qualityGate:gate,issues}:Result) {
+  const label = (value:string) => value.replace(/[\u2028\u2029]/gu,' ').slice(0,48);
+  return `${label(tool.name)} ${label(tool.version)} · gate "${label(gate.name)}" ${gate.status}`
+    + ` · bugs ${String(issues.bugs)} · vulnerabilities ${String(issues.vulnerabilities)}`
+    + ` · code smells ${String(issues.codeSmells)} · hotspots ${String(issues.securityHotspots)}`;
 }
 function utc(v:unknown) {
   return typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(v)
@@ -37,13 +46,20 @@ export function parseSonarResult(json:unknown, {expectedSha,subject}:{expectedSh
   const value = decode(json);
   if (!schema(subject)(value)) {
     return {subject,status:'UNAVAILABLE',reasonCode:json == null?'SONAR_NOT_RUN':'SONAR_RESULT_INVALID',
-      analyzedSha:null,gate:null,issues:null};
+      analyzedSha:null,detail:null,conditions:[],gate:null,issues:null};
   }
-  const {analyzedSha,qualityGate:gate,issues,ceTaskStatus} = value as Result;
-  const signal = (status:Status,reasonCode:string|null):SonarSignal => ({subject,status,reasonCode,analyzedSha,gate,issues});
+  const result = value as Result;
+  const {analyzedSha,qualityGate:gate,issues,ceTaskStatus} = result;
+  const failures = gate.conditions.filter(c=>c.status==='ERROR').slice(0,10)
+    .map(({metric,status,actualValue,errorThreshold})=>({metric,status,actualValue,errorThreshold}));
+  function signal(status:Status,reasonCode:string|null):SonarSignal {
+    const detail = status==='UNAVAILABLE' ? null : describe(result);
+    const conditions = status==='UNAVAILABLE' ? [] : failures;
+    return {subject,status,reasonCode,analyzedSha,detail,conditions,gate,issues};
+  }
   if (analyzedSha !== expectedSha) return signal('UNAVAILABLE','STALE_ANALYSIS');
   if (ceTaskStatus !== 'SUCCESS') return signal('UNAVAILABLE','ANALYSIS_INCOMPLETE');
   if (gate.status === 'NONE') return signal('UNAVAILABLE','NO_QUALITY_GATE');
-  if (gate.status === 'ERROR') return signal('FAIL','QUALITY_GATE_ERROR');
+  if (gate.status === 'ERROR' || failures.length) return signal('FAIL','QUALITY_GATE_ERROR');
   return signal('PASS',null);
 }

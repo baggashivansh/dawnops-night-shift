@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { temp } from '../workflow/helpers.ts';
-import { inputs, runDir, sha, summary } from '../quality/helpers.ts';
+import { inputs, runDir, sha, summary, synthetic } from '../quality/helpers.ts';
+import { parseSonarResult } from '../../../src/quality/sonar.ts';
 import { hash } from '../../../src/verify/checks.ts';
 import { buildQualityGate } from '../../../src/quality/gate.ts';
 import { parseVerificationEvidence } from '../../../src/verify/evidence.ts';
@@ -31,6 +32,37 @@ await test('canonical report with synthetic test Sonar signals',()=>{
   assert.match(html,/Vortex[^\n]*?UNAVAILABLE/);
   assert.equal(data.verification.detectedToVerifiedMs,Date.parse(summary.lastEventAt)-Date.parse(data.timeline[2]?.timestamp ?? ''));
 });
+await test('banner facts, repair grammar, revisions and neutral diff metadata',()=>{
+  const data = buildReportData(canonical());
+  const html = renderMorningReport(data);
+  const banner = html.split('</section>')[0] ?? '';
+  for (const fact of ['Expected 9720 · Observed 9800','Regression 4/4 · Suite 16/16',
+    'Tirion 1 file · 1 line','Detected → verified '+seconds(data.verification.detectedToVerifiedMs ?? -1)]) {
+    assert.ok(banner.includes(fact),fact);
+  }
+  assert.ok(html.includes('Tirion · 1 file changed · 1 line'));
+  assert.ok(html.includes('analyzed '+sha.slice(0,12)));
+  assert.ok(html.includes('not run (optional signal) (VORTEX_NOT_RUN)'));
+  for (const prefix of ['--- ','+++ ','@@ ']) assert.ok(html.includes('<span class="meta">'+prefix));
+  data.incident.primaryCase = null;
+  data.verification.detectedToVerifiedMs = null;
+  const missing = renderMorningReport(data);
+  assert.ok(missing.includes('Expected unknown · Observed unknown'));
+  assert.ok(missing.includes('Detected → verified unknown'));
+});
+await test('Sonar ERROR names the blocker in the banner and failing metrics on the card',()=>{
+  const input = inputs();
+  const conditions = ['bugs','security_rating'].map(metric=>({metric,status:'ERROR',actualValue:'3',errorThreshold:'1'}));
+  const qualityGate = {name:'test',status:'ERROR',conditions};
+  input.sonar[0] = parseSonarResult({...synthetic(),qualityGate},{subject:'candidate',expectedSha:sha});
+  const quality = buildQualityGate(input);
+  const html = renderMorningReport(buildReportData({...canonical(),quality}));
+  const banner = html.split('</section>')[0] ?? '';
+  assert.ok(banner.includes('<strong class="bad">BLOCKED</strong>'));
+  assert.ok(banner.includes('Blocked by: sonarCandidate'));
+  assert.ok(html.includes('Failing metrics: bugs, security_rating'));
+  assert.ok(html.includes('synthetic-test test · gate &quot;test&quot; ERROR'));
+});
 await test('cross-binding and event order',()=>{
   for (const change of ['sha','digest','sequence','timestamp','missing']) {
     const d = canonical();
@@ -56,7 +88,12 @@ await test('hostile visible text never becomes markup; failure labels stay disti
   if (d.repair.worker) d.repair.worker.tirionOutcome = hostile;
   for (const entry of d.timeline) entry.label = hostile;
   for (const item of d.incident.failingCases) item.id = hostile;
-  d.quality.signals.sonarCandidate = {status:'FAIL',reasonCode:hostile,analyzedSha:sha};
+  d.quality.signals.sonarCandidate = {
+    status:'FAIL',reasonCode:hostile,analyzedSha:sha,detail:hostile,
+    conditions:[{metric:hostile,status:'ERROR',actualValue:null,errorThreshold:null}]
+  };
+  d.quality.signals.vortex.reasonCode = hostile;
+  d.quality.signals.vortex.detail = hostile;
   const html = renderMorningReport(d);
   assert.doesNotMatch(html,/<script|<[^>]*(?:onerror=|onload=|javascript:)|https?:\/\//i);
   assert.equal(html.match(/Content-Security-Policy/g)?.length,1);

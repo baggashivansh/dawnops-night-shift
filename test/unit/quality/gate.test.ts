@@ -1,10 +1,42 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { hash } from '../../../src/verify/checks.ts';
-import { buildQualityGate } from '../../../src/quality/gate.ts';
+import { buildQualityGate, validateQualityGate } from '../../../src/quality/gate.ts';
 import { parseSonarResult } from '../../../src/quality/sonar.ts';
 import { parseVortexResult } from '../../../src/quality/vortex.ts';
-import { inputs, sha, synthetic } from './helpers.ts';
+import { inputs, sha, source, synthetic } from './helpers.ts';
+
+await test('optional source binding rejects stale evidence and invalid revisions',()=>{
+  const data = inputs();
+  const gate = buildQualityGate(data);
+  assert.deepEqual(buildQualityGate({...data,sourceSha:source}),gate);
+  assert.throws(()=>buildQualityGate({...data,sourceSha:sha}),{code:'INVALID_SOURCE_SHA'});
+  const stale = buildQualityGate({...data,sourceSha:'b'.repeat(40)});
+  assert.deepEqual(stale.blockedBy,['sonarSource']);
+  assert.equal(stale.signals.sonarSource.status,'UNAVAILABLE');
+  assert.equal(stale.signals.sonarSource.reasonCode,'STALE_ANALYSIS');
+  assert.equal(stale.signals.sonarSource.detail,null);
+  assert.equal(gate.signals.sonarSource.detail,
+    'synthetic-test test · gate "test" OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0');
+  gate.signals.sonarSource.detail = 'edited';
+  assert.throws(()=>validateQualityGate(gate,data.summary),{code:'REPORT_INCONSISTENT'});
+});
+await test('only the first ten failing conditions survive and are digest bound',()=>{
+  const data = inputs();
+  const failure = {status:'ERROR',metric:'bugs',actualValue:'2',errorThreshold:'1'};
+  const conditions = [{...failure,status:'OK'},...Array.from({length:11},()=>failure)];
+  const qualityGate = {status:'ERROR',name:'g'.repeat(300),conditions};
+  data.sonar[0] = parseSonarResult({...synthetic(),qualityGate},{subject:'candidate',expectedSha:sha});
+  const gate = buildQualityGate(data);
+  const signal = gate.signals.sonarCandidate;
+  assert.equal(gate.overall,'BLOCKED');
+  assert.deepEqual(gate.blockedBy,['sonarCandidate']);
+  assert.ok(signal.detail && signal.detail.length<=300);
+  assert.deepEqual(signal.conditions,Array.from({length:10},()=>failure));
+  assert.deepEqual(validateQualityGate(gate,data.summary),gate);
+  signal.conditions.pop();
+  assert.throws(()=>validateQualityGate(gate,data.summary),{code:'REPORT_INCONSISTENT'});
+});
 
 await test('UNAVAILABLE !== PASS; optional absence and deterministic digest',()=>{
   const gate = buildQualityGate(inputs());

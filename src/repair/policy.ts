@@ -29,7 +29,18 @@ function denied(path: string) {
     || /^(?:node_modules|package(?:-lock)?\.json|tests?|__tests__|checks|evidence|hooks|credentials|fixtures)$/.test(p))
     || /\.(?:test|spec|check)\./i.test(basename(path));
 }
-function lines(content: Buffer) { return content.toString().match(/[^\n]*\n|[^\n]+$/g) ?? []; }
+function lines(content: Buffer) {
+  const value = content.toString();
+  const result: string[] = [];
+  let start = 0;
+  for (let i = 0; i < value.length; i++) {
+    if (value[i] !== '\n') continue;
+    result.push(value.slice(start, i + 1));
+    start = i + 1;
+  }
+  if (start < value.length) result.push(value.slice(start));
+  return result;
+}
 function hunk(path: string, before: Buffer, after: Buffer) {
   const a = lines(before), b = lines(after);
   let start = 0;
