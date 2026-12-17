@@ -1,0 +1,14 @@
+Clean-clone verification (Cursor ran scripts) 2026-12-17T15:52:02Z
+HEAD 69c96a921edf2ef1c038cbc7e1685fdfeec498e0
+node v22.24.0 / Darwin arm64
+npm ci exit=0
+npm run lint exit=0
+npm run typecheck exit=0
+npm run build exit=0
+npm audit exit=0
+npm test exit=0
+# tests 311
+# pass 311
+# fail 0
+# duration_ms 70067.715125
+npm run test:coverage: NOT RUN in this record (known M2 NODE_V8_COVERAGE limitation)
