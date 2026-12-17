@@ -1,6 +1,6 @@
 # progress.md — single source of project handoff
 
-Last recorded: 2026-12-17 (IST) — see "Phase 2 — M0 execution". Maintainer: owner-designated coordinator (not yet assigned). Status: **M2 (deterministic regression detection: broken => ISSUE => PLANNED, clean => CLEAN, infra => BLOCKED) implemented and verified on branch `m2-night-watch`; STOPPED, M3 NOT started.** Earlier: **M1 (run model, JSONL ledger, stub Omega workflow, SIGKILL recovery) implemented and verified on branch `m1-run-model`; STOPPED, M2 NOT started.** Earlier: **M0 (repository foundation, runtime baseline, Omega/Tirion + crash/resume spikes, TypeScript scaffold with `doctor`) executed under owner approval O1–O7. STOPPED after M0; Regression Night Watch (M1+) NOT started.** Older "implementation locked" statements below are historical Dec 15/17-morning records. This file records observed state, not aspirations. Do not mark a task done without exact evidence. Coordinator alone edits this shared file; concurrent workers send handoff notes.
+Last recorded: 2026-12-18 (IST) — **Phase 8 competition release on `release-final` (base/main `f3b1c8b`); STOPPED — no further milestone.** Earlier phases M0–M5 remain below as historical journal. This file records observed state, not aspirations. Do not mark a task done without exact evidence. Coordinator alone edits this shared file; concurrent workers send handoff notes.
 
 ## Current snapshot
 - Product: DawnOps. Proposed slug: `dawnops`. Tagline: Find tomorrow’s failures tonight.
@@ -576,9 +576,29 @@ M5 (owner-authorized, branch `m5-report` from that SHA, start 16:30:48Z): qualit
 
 Results: real local SonarQube Community Build 26.12.0.136340 analysis, SHA-bound. The first analysis (`c31d0db`) FAILED the stricter overall-code gate on a real finding (`src/repair/policy.ts` super-linear regex, S5850/S8786); fixed by Tirion; re-analysis of `3c71718` passes (1 open minor smell S7737). Verified candidate analysis passes. Vortex `disabled` -> UNAVAILABLE (optional). Quality gate `READY_FOR_REVIEW`. Morning Report and compact report data generated deterministically from the canonical run. 5/5 targeted mutants killed. Details: `evidence/m5/README.md`, `evidence/m5/security-review.md`.
 
-Deviations: (1) both Tirion runs Omega `failed` though work valid. (2) Sonar ran locally, not the event SonarQube Cloud project (owner action still BLOCKED); `test/**` not scanned because the scanner's JS bridge crashed with tests included (cause UNKNOWN, four attempts, logs not kept). (3) Default "Sonar way" gate passes first analyses vacuously, so a stricter overall-code gate was configured by the harness (stricter, not weaker). (4) Vortex setup not attempted (host Tirion config mutation; not an independent signal). (5) M5 not pushed.
+Deviations: (1) both Tirion runs Omega `failed` though work valid. (2) Sonar ran locally, not the event SonarQube Cloud project (owner action still BLOCKED); `test/**` not scanned because the scanner's JS bridge crashed with tests included (cause UNKNOWN, four attempts, logs not kept). (3) Default "Sonar way" gate passes first analyses vacuously, so a stricter overall-code gate was configured by the harness (stricter, not weaker). (4) Vortex setup not attempted (host Tirion config mutation; not an independent signal). (5) M5 push deferred until owner acceptance (completed in Phase 8).
 
-NOT RUN: SonarQube Cloud main gate, Vortex, CI, push of M5, human approval of the canonical run, interactive approval UI. Owner decisions needed: accept/reject M5; push/integrate `m5-report`; create the event Sonar Cloud org/project; final product/demo milestone scope.
+NOT RUN (at end of Phase 7): SonarQube Cloud main gate, Vortex, CI, push of M5, human approval of the canonical run, interactive approval UI. Owner decisions needed at that time: accept/reject M5; push/integrate `m5-report`; create the event Sonar Cloud org/project; final product/demo milestone scope.
+
+## Phase 8 — M5 accepted, integrated; competition release (2026-12-17/18 IST)
+
+M5 ACCEPTED. `m5-report` pushed (remote SHA verified `f3b1c8be879b7d1bd53bfc3b93c0f902ca07ad32`); pushed files inspected, token-pattern scan clean, `evidence/m5` present, no worker HOME or workspace committed. `main` fast-forwarded (no force, no history rewrite). **Final main SHA after M5 integration: `f3b1c8be879b7d1bd53bfc3b93c0f902ca07ad32`.** Canonical M4 run remains **unapproved**.
+
+Competition release on branch `release-final` (base `f3b1c8b`). Priority: judge comprehension, demo reliability, visual quality, truthful evidence — not another infrastructure milestone.
+
+Tirion under Omega (external watchdog) authored product code:
+- J1 Control Center data/HTML + S7737 fix (`ce5c4c7`); Omega failed / Tirion recovery_exhausted; verified.
+- J2a demo pipeline (real + deterministic replay), artifact refresh, scheduler, CLI (`69bf068`); verified.
+- J2b loopback live server + approve/reject through `approveVerified` (`815c729`); verified; live approval exercised on a controlled replay ledger (canonical untouched).
+- J2c loopback `http://127.0.0.1` literals to clear Sonar S5332 (`6c37973`); Omega succeeded / Tirion exit 0; verified.
+
+Cursor authored: `docs/architecture.svg`, `VIDEO_SCRIPT.md`, npm script wiring, judge README rewrite, screenshots, `site/` generation, Sonar harness reuse, `evidence/final/` assembly and review. Never represented as Tirion.
+
+Final Sonar (local Community Build 26.12.0.136340) on source `6c37973…`: gate OK, 0/0/0/0. Candidate `8b26dc3e…` OK. Vortex still UNAVAILABLE. Quality gate `READY_FOR_REVIEW` (`evidence/final/quality-gate.json`). One-shot verification at `6c37973`: lint/typecheck/build/audit 0, `npm test` **397/397**. Details: `evidence/final/`.
+
+Deviations / known limits: Sonar Cloud not configured (owner org/project still required); Vortex not configured; `test/**` not Sonar-scanned; load-sensitive process/timing tests under high host load (suite was green once on a quiet machine); no ≥6 h unattended run evidence; video not recorded; GitHub Pages not enabled; network isolation incomplete; approver attested not authenticated; replay clearly labelled and never presented as a new autonomous repair.
+
+STOPPED after competition release. No further milestone started. Owner actions before submission: see competition-release report.
 
 ## Handoff template (append per completed/blocked task)
 

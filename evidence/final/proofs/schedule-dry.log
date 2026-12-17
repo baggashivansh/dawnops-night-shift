@@ -1,0 +1,5 @@
+
+> dawnops@0.0.0 schedule
+> node src/cli/main.ts schedule --at 00:42 --mode replay --out <SCRATCH>/demo-scheduled --dry-run
+
+DawnOps scheduled run at 2026-12-18T00:42:00+05:30 (mode replay). The host machine must stay powered on and awake.

@@ -1,0 +1,22 @@
+DawnOps live Control Center approval proof (controlled demo ledger, NOT the canonical run)
+
+Server: dawnops serve --dir <SCRATCH>/demo-live --port 4181
+Bind: 127.0.0.1:4181 only (verified via lsof)
+Demo mode: DETERMINISTIC REPLAY, quality READY_FOR_REVIEW
+Candidate: 8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19
+Evidence: 7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13
+
+Negative probes:
+- POST /approve with bad CSRF token -> 403
+- GET / with Host: evil.example:4181 -> 403
+- GET / with Host: localhost:4181 -> 200
+- path traversal /../state/ledger -> 404
+
+Happy path:
+- POST /approve with scraped CSRF + binding fields -> 303 /?notice=ok:APPROVED
+- Ledger appended HUMAN_APPROVED; state SUCCEEDED
+- Second POST /approve -> 303 /?notice=error:NOT_AWAITING_REVIEW
+- Artifacts refreshed (control center shows APPROVED / HUMAN-APPROVED)
+
+Path: approveVerified (no parallel mechanism). Nothing merged or deployed.
+Screenshots: docs/screenshots/06-awaiting-review.png (pre-approve buttons), <SCRATCH>/shots/live-post.png (post-approve, scratch).

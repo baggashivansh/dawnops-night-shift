@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DAWNOPS · Night Shift Control Center</title><style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1440px;padding:0 3% 40px;background:#080e16;color:#edf3fc;font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.line,.strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #293444;font-weight:600}
+header b,h2,a,summary{color:#6fe5d1}
+header b{letter-spacing:.16em;border-left:5px solid;padding-left:10px}
+header code{margin-left:auto}
+code,small,time,footer,p,ul,.meta{color:#afbed2;font-size:13px}
+code,pre,.strip,.badge{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.good{color:#6ce6be}.bad{color:#ff8994}.warn{color:#ffca72}.cool{color:#9dc4ff}
+.badge{display:inline-block;width:fit-content;background:#0a111a;font-size:12px;letter-spacing:.04em;border:1px solid currentColor;border-radius:5px;padding:3px 8px}
+section{margin:14px 0;padding:18px 22px;background:#101a27;border:1px solid #293b50;border-radius:10px;min-width:0}
+.banner{border-left:4px solid currentColor;background:#101925}
+h1,h2,h3,p,ul,pre{margin:0}
+h1{font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1.15}
+.headline{color:#f2f6ff;font-size:24px;margin:4px 0 12px}
+.strip{color:#d8e6f7;font-size:14px;justify-content:space-between;border-top:1px solid #334256;padding:10px 0 6px}
+h2{font-size:13px;letter-spacing:.11em;text-transform:uppercase}
+h3{font-size:20px;letter-spacing:-.02em;margin:4px 0}
+p,details,pre,table{margin:10px 0}
+.overview{display:grid;grid-template-columns:1fr 2.6fr;gap:14px}
+.overview section{margin:0}
+ul{padding-left:16px}
+li code{display:block;color:#fff}
+ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;padding:0;margin:24px 0 0}
+ol li{position:relative;border-top:2px solid #374961;padding:16px 5px 0 0;font-size:12px}
+ol li:before{content:'';position:absolute;top:-6px;left:0;width:10px;height:10px;background:currentColor;border-radius:50%}
+ol b{display:block;min-height:3em;font-size:clamp(10px,.82vw,12px)}
+ol small{display:block;font-size:11px}
+.trust{border-color:#417b85;border-top:3px solid #6ce6be;background:#11212d}
+.trust h3,.bad:is(h3){font-size:25px}
+.trust .line{margin-bottom:8px}
+.check{border-top:1px solid #304253;display:grid;grid-template-columns:23% 130px 1fr;gap:10px;align-items:center;padding:7px 0;font-weight:600}
+.check small{font-weight:400}
+.trust+p{text-align:center;color:#cfdae9}
+summary,button{cursor:pointer;font-weight:700}
+pre{background:#080f19;padding:16px;overflow:auto;white-space:pre-wrap}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:13px}
+th,td{padding:6px;border-bottom:1px solid #293b50}
+th{color:#baccde;width:24%}
+button{padding:12px 18px;color:#08111d;background:#6ce6be;border:0;border-radius:5px}
+form+form button{background:#ff8994}
+button:disabled{background:#344457;color:#bfcbdb;cursor:not-allowed}
+a:hover,summary:hover{color:white}
+:focus-visible{outline:3px solid #ffca72;outline-offset:4px}
+@media(max-width:1150px){.overview{grid-template-columns:1fr}.overview ul{display:flex;gap:30px}.strip{display:grid;grid-template-columns:1fr 1fr;gap:6px}.check{grid-template-columns:25% 116px 1fr}}
+@media(max-width:800px){body{padding:0 2%}section{padding:14px}.overview ul{display:block}ol{grid-template-columns:repeat(4,1fr);row-gap:20px}.check{font-size:14px}header code{margin-left:0}.strip{font-size:13px}td code{word-break:break-all}}
+@media(max-width:580px){.strip,.check{grid-template-columns:1fr}ol{grid-template-columns:repeat(2,1fr)}details{overflow:auto}}
+@media(prefers-reduced-motion:no-preference){
+.active:before{animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #ffca7226}}
+.check{animation:reveal .35s backwards}
+@keyframes reveal{from{opacity:.35}}
+.check:nth-child(2){animation-delay:60ms}
+.check:nth-child(3){animation-delay:120ms}
+.check:nth-child(4){animation-delay:180ms}
+.check:nth-child(5){animation-delay:240ms}
+.check:nth-child(6){animation-delay:300ms}
+.check:nth-child(7){animation-delay:360ms}
+.check:nth-child(8){animation-delay:420ms}
+}</style></head>
+    <body><header><b>DAWNOPS</b> Night Shift Control Center <code>m4-night-watch-canonical</code>
+    <strong class="badge good">REAL NIGHT WATCH</strong> <time>2026-12-17T16:17:42.724Z</time></header>
+    <section class="banner warn">
+    <h1>NIGHT SHIFT · AWAITING REVIEW</h1>
+    <div class="headline">Your engineering team went home. DawnOps didn't.</div>
+    
+    <div class="strip"><span>Expected 9720 · Observed 9800</span>
+    <span>Tirion · 1 file · 1 line</span><span>Regression 4/4 · Suite 16/16</span>
+    <span>Detected → verified 19.9 s</span></div>
+    <small>repair produced by Tirion under Omega supervision</small></section><main><div class="overview"><section><h2>Incident · cents</h2><h3>Checkout total regression</h3>
+    <ul><li>ten-percent-discount-tax-on-discounted-subtotal
+    <code>9720 → 9800</code></li><li>discount-drops-order-below-free-shipping
+    <code>5252 → 5340</code></li></ul></section><section><h2>Lifecycle</h2><ol><li class="good"><b>DETECTED</b>
+      <span>done</span><small>+0 ms</small></li><li class="good"><b>INVESTIGATED</b>
+      <span>done</span><small>+150 ms</small></li><li class="good"><b>REPAIR GENERATED</b>
+      <span>done</span><small>+19819 ms</small></li><li class="good"><b>PATCH POLICY</b>
+      <span>pass</span><small>—</small></li><li class="good"><b>INDEPENDENT VERIFICATION</b>
+      <span>pass</span><small>+20059 ms</small></li><li class="good"><b>QUALITY GATE</b>
+      <span>pass</span><small>—</small></li><li class="warn active"><b>HUMAN REVIEW</b>
+      <span>current</span><small>—</small></li></ol></section></div><section class="trust"><h2>AI PATCH TRUST MODEL</h2>
+    <div class="line"><h3>AI-GENERATED PATCH</h3><strong class="badge warn">UNTRUSTED UNTIL HUMAN-APPROVED</strong></div>
+    <div><div class="check"><div>Patch Policy</div><strong class="badge good">PASS</strong><div> <small></small></div></div>
+<div class="check"><div>Regression Check</div><strong class="badge good">PASS</strong><div><b>4 / 4</b> <small>checkout-total-v1</small></div></div>
+<div class="check"><div>Independent Suite</div><strong class="badge good">PASS</strong><div><b>16 / 16</b> <small>checkout-suite-v1</small></div></div>
+<div class="check"><div>Candidate Integrity</div><strong class="badge good">UNCHANGED</strong><div> <small></small></div></div>
+<div class="check"><div>Static Analysis (Sonar candidate)</div><strong class="badge good">PASS</strong><div><b>SonarQube Community Build 26.12.0.136340</b> <small>8b26dc3e43ee · gate &quot;DawnOps overall code&quot; OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0</small></div></div>
+<div class="check"><div>Static Analysis (Sonar source)</div><strong class="badge good">PASS</strong><div><b>SonarQube Community Build 26.12.0.136340</b> <small>6c37973a447b · gate &quot;DawnOps overall code&quot; OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0</small></div></div>
+<div class="check"><div>Vortex</div><strong class="badge cool">UNAVAILABLE</strong><div> <small>VORTEX_NOT_CONFIGURED · tirion vortex status reports phase disabled (Vortex is off). Setup needs a SonarQube project whose organization offers Vortex and persists a token in host Tirion config; not attempted.</small></div></div>
+<div class="check"><div>Human Review</div><strong class="badge warn">REQUIRED</strong><div> <small></small></div></div></div></section><p>Machine checks never promote a patch to trusted; only a human decision does.</p><section><div class="line"><h2>CONTROLLED NEGATIVE EXAMPLE</h2><small class="badge cool">not the canonical run</small></div>
+    <p>This hand-made candidate changes rounding on the tax line to test the verifier. It is not part of the canonical run. No model produced it.</p><div class="line">Regression check 4 / 4 <strong class="badge good">PASS</strong>
+    Independent suite 14 / 16 <strong class="badge bad">FAIL</strong>
+    <h3 class="bad">REJECTED</h3><code>SUITE_FAILED</code></div>
+    <h3>Making the original test green is not sufficient.</h3><small>Candidate dd663b6545bd · Evidence a63b596473b2</small>
+    <details><summary>Other controls</summary><table><thead><tr><th>Control</th><th>Outcome</th><th>Reason</th>
+    <th>Regression</th><th>Suite</th></tr></thead><tbody><tr><th>A-original-broken-candidate</th><td>failed</td>
+    <td>REGRESSION_STILL_FAILING</td><td>2/4</td><td>—</td></tr><tr><th>A2-comment-only-candidate</th><td>failed</td>
+    <td>REGRESSION_STILL_FAILING</td><td>2/4</td><td>—</td></tr><tr><th>B-correct-repair</th><td>ok</td>
+    <td>—</td><td>4/4</td><td>16/16</td></tr><tr><th>C-mutated-after-identity-binding</th><td>blocked</td>
+    <td>CANDIDATE_CHANGED</td><td>—</td><td>—</td></tr><tr><th>C2-mutated-between-regression-and-suite</th><td>blocked</td>
+    <td>CANDIDATE_CHANGED</td><td>4/4</td><td>16/16</td></tr><tr><th>C3-mutated-after-both-checks</th><td>blocked</td>
+    <td>CANDIDATE_CHANGED</td><td>4/4</td><td>16/16</td></tr><tr><th>E-identity-of-a-different-candidate</th><td>blocked</td>
+    <td>CANDIDATE_CHANGED</td><td>—</td><td>—</td></tr><tr><th>F-trusted-check-replaced</th><td>blocked</td>
+    <td>CHECK_REPLACED</td><td>4/4</td><td>—</td></tr></tbody></table></details></section>
+    <section><h2>Repair · 1 file · 1 line</h2><code>src/checkout.ts</code>
+    <pre><span class="meta">--- a/src/checkout.ts</span>
+<span class="meta">+++ b/src/checkout.ts</span>
+<span class="meta">@@ -22,1 +22,1 @@</span>
+<span class="bad">-  const taxCents &#61; Math.round(natural(subtotalCents * 8) / 100);</span>
+<span class="good">+  const taxCents &#61; Math.round(natural(taxable * 8) / 100);</span>
+<span class="meta"></span></pre></section>
+    <section class="line"><a href="morning-report.html">View Morning Report</a>
+    <small>Inspect the incident timeline, patch and verification evidence.</small></section><section><h2>Human decision</h2><table><tbody><tr><th>Candidate identity</th><td><code>8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19</code></td></tr><tr><th>Evidence digest</th><td><code>7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13</code></td></tr><tr><th>Verification status</th><td><code>PASS</code></td></tr><tr><th>Quality status</th><td><code>READY_FOR_REVIEW</code></td></tr><tr><th>Changed files</th><td><code>src/checkout.ts</code></td></tr><tr><th>Patch summary</th><td><code>Tirion · 1 file · 1 line</code></td></tr></tbody></table><p>Approval means this exact verified candidate has been human-approved. Nothing is merged or deployed.</p>
+    
+    <p>Read-only view. Approval is available only in the local live Control Center (dawnops serve).</p>
+      <button disabled>APPROVE VERIFIED PATCH</button> <button disabled>REJECT</button></section></main>
+    <footer><table><tbody><tr><th>summarySha256</th><td><code>d94799444ab464d66a2d5f82db00eeed3b5374aed103a479e2ac7968be2463b7</code></td></tr><tr><th>qualityGateSha256</th><td><code>e16f24b3b0dfcd78e9c83ee9c5d2d1cc332a99c5af1a72e2eca3dacc6d95a22e</code></td></tr><tr><th>evidenceDigest</th><td><code>7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13</code></td></tr><tr><th>candidateSha</th><td><code>8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19</code></td></tr><tr><th>reportDataSha256</th><td><code>7d38d0adb415f5533f1ac45add7f79b88be9b94b370d32d2e2e375429b421b57</code></td></tr><tr><th>controlDataSha256</th><td><code>e340477a3ab5f1df584d1e71320badaecc2699230514ef669f798441ccb610f9</code></td></tr></tbody></table>
+    Generated deterministically from recorded evidence. No LLM is used for any fact on this page.</footer></body></html>

@@ -1,0 +1,14 @@
+DawnOps scheduler proof
+
+Dry-run:
+  npm run schedule -- --at 00:42 --mode replay --out <SCRATCH>/demo-scheduled --dry-run
+  -> "DawnOps scheduled run at 2026-12-18T00:42:00+05:30 (mode replay). The host machine must stay powered on and awake."
+
+Live schedule (wait-until + run):
+  npm run schedule -- --at 00:41 --mode replay --out <SCRATCH>/demo-scheduled
+  Waited until wall clock, then ran DETERMINISTIC REPLAY.
+  Result: Status AWAITING_REVIEW, Candidate 8b26dc3e43ee, Quality READY_FOR_REVIEW
+  Artifacts: control-center.html, morning-report.html under the out dir.
+  exit=0
+
+Note: schedule does not accept --force (demo-only flag). Host must stay powered and awake; not a cloud SaaS.

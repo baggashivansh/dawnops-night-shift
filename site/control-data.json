@@ -1,0 +1,283 @@
+{
+  "product": {
+    "name": "DawnOps",
+    "title": "Night Shift Control Center",
+    "tagline": "The autonomous night shift for software teams."
+  },
+  "provenance": {
+    "kind": "REAL NIGHT WATCH",
+    "detail": "repair produced by Tirion under Omega supervision"
+  },
+  "shift": {
+    "status": "AWAITING REVIEW",
+    "runId": "m4-night-watch-canonical",
+    "lastEventAt": "2026-12-17T16:17:42.724Z",
+    "blockedBy": []
+  },
+  "incident": {
+    "title": "Checkout total regression",
+    "expectedCents": 9720,
+    "observedCents": 9800,
+    "failingCases": [
+      {
+        "id": "ten-percent-discount-tax-on-discounted-subtotal",
+        "expected": {
+          "subtotalCents": 10000,
+          "discountCents": 1000,
+          "taxCents": 720,
+          "shippingCents": 0,
+          "totalCents": 9720
+        },
+        "observed": {
+          "subtotalCents": 10000,
+          "discountCents": 1000,
+          "taxCents": 800,
+          "shippingCents": 0,
+          "totalCents": 9800
+        }
+      },
+      {
+        "id": "discount-drops-order-below-free-shipping",
+        "expected": {
+          "subtotalCents": 5500,
+          "discountCents": 1100,
+          "taxCents": 352,
+          "shippingCents": 500,
+          "totalCents": 5252
+        },
+        "observed": {
+          "subtotalCents": 5500,
+          "discountCents": 1100,
+          "taxCents": 440,
+          "shippingCents": 500,
+          "totalCents": 5340
+        }
+      }
+    ]
+  },
+  "repair": {
+    "worker": "Tirion",
+    "fileCount": 1,
+    "lineCount": 1,
+    "changedPaths": [
+      "src/checkout.ts"
+    ],
+    "summary": "1 file · 1 line",
+    "diff": "--- a/src/checkout.ts\n+++ b/src/checkout.ts\n@@ -22,1 +22,1 @@\n-  const taxCents = Math.round(natural(subtotalCents * 8) / 100);\n+  const taxCents = Math.round(natural(taxable * 8) / 100);\n"
+  },
+  "lifecycle": [
+    {
+      "key": "detected",
+      "label": "DETECTED",
+      "state": "done",
+      "detail": "Run created",
+      "offsetMs": 0
+    },
+    {
+      "key": "investigated",
+      "label": "INVESTIGATED",
+      "state": "done",
+      "detail": "Regression detected",
+      "offsetMs": 150
+    },
+    {
+      "key": "repairGenerated",
+      "label": "REPAIR GENERATED",
+      "state": "done",
+      "detail": "Candidate produced",
+      "offsetMs": 19819
+    },
+    {
+      "key": "patchPolicy",
+      "label": "PATCH POLICY",
+      "state": "pass",
+      "detail": "PASS",
+      "offsetMs": null
+    },
+    {
+      "key": "verification",
+      "label": "INDEPENDENT VERIFICATION",
+      "state": "pass",
+      "detail": "Independent verification passed",
+      "offsetMs": 20059
+    },
+    {
+      "key": "qualityGate",
+      "label": "QUALITY GATE",
+      "state": "pass",
+      "detail": "READY_FOR_REVIEW",
+      "offsetMs": null
+    },
+    {
+      "key": "humanReview",
+      "label": "HUMAN REVIEW",
+      "state": "current",
+      "detail": "awaiting-review",
+      "offsetMs": null
+    }
+  ],
+  "trust": {
+    "patchLabel": "AI-GENERATED PATCH",
+    "trustLabel": "UNTRUSTED UNTIL HUMAN-APPROVED",
+    "checks": [
+      {
+        "key": "patchPolicy",
+        "label": "Patch Policy",
+        "value": "PASS",
+        "status": "PASS",
+        "detail": ""
+      },
+      {
+        "key": "regression",
+        "label": "Regression Check",
+        "value": "4 / 4",
+        "status": "PASS",
+        "detail": "checkout-total-v1"
+      },
+      {
+        "key": "suite",
+        "label": "Independent Suite",
+        "value": "16 / 16",
+        "status": "PASS",
+        "detail": "checkout-suite-v1"
+      },
+      {
+        "key": "integrity",
+        "label": "Candidate Integrity",
+        "value": "UNCHANGED",
+        "status": "UNCHANGED",
+        "detail": ""
+      },
+      {
+        "key": "sonarCandidate",
+        "label": "Static Analysis (Sonar candidate)",
+        "value": "SonarQube Community Build 26.12.0.136340",
+        "status": "PASS",
+        "detail": "8b26dc3e43ee · gate \"DawnOps overall code\" OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0"
+      },
+      {
+        "key": "sonarSource",
+        "label": "Static Analysis (Sonar source)",
+        "value": "SonarQube Community Build 26.12.0.136340",
+        "status": "PASS",
+        "detail": "6c37973a447b · gate \"DawnOps overall code\" OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0"
+      },
+      {
+        "key": "vortex",
+        "label": "Vortex",
+        "value": "UNAVAILABLE",
+        "status": "UNAVAILABLE",
+        "detail": "VORTEX_NOT_CONFIGURED · tirion vortex status reports phase disabled (Vortex is off). Setup needs a SonarQube project whose organization offers Vortex and persists a token in host Tirion config; not attempted."
+      },
+      {
+        "key": "humanReview",
+        "label": "Human Review",
+        "value": "REQUIRED",
+        "status": "REQUIRED",
+        "detail": ""
+      }
+    ]
+  },
+  "negativeExample": {
+    "label": "CONTROLLED NEGATIVE EXAMPLE",
+    "explanation": "This hand-made candidate changes rounding on the tax line to test the verifier. It is not part of the canonical run. No model produced it.",
+    "regression": {
+      "value": "4 / 4",
+      "status": "PASS"
+    },
+    "suite": {
+      "value": "14 / 16",
+      "status": "FAIL"
+    },
+    "verdict": "REJECTED",
+    "reasonCode": "SUITE_FAILED",
+    "candidateShaShort": "dd663b6545bd",
+    "evidenceDigestShort": "a63b596473b2",
+    "lesson": "Making the original test green is not sufficient.",
+    "otherControls": [
+      {
+        "label": "A-original-broken-candidate",
+        "outcome": "failed",
+        "reasonCode": "REGRESSION_STILL_FAILING",
+        "regression": "2/4",
+        "suite": null
+      },
+      {
+        "label": "A2-comment-only-candidate",
+        "outcome": "failed",
+        "reasonCode": "REGRESSION_STILL_FAILING",
+        "regression": "2/4",
+        "suite": null
+      },
+      {
+        "label": "B-correct-repair",
+        "outcome": "ok",
+        "reasonCode": null,
+        "regression": "4/4",
+        "suite": "16/16"
+      },
+      {
+        "label": "C-mutated-after-identity-binding",
+        "outcome": "blocked",
+        "reasonCode": "CANDIDATE_CHANGED",
+        "regression": null,
+        "suite": null
+      },
+      {
+        "label": "C2-mutated-between-regression-and-suite",
+        "outcome": "blocked",
+        "reasonCode": "CANDIDATE_CHANGED",
+        "regression": "4/4",
+        "suite": "16/16"
+      },
+      {
+        "label": "C3-mutated-after-both-checks",
+        "outcome": "blocked",
+        "reasonCode": "CANDIDATE_CHANGED",
+        "regression": "4/4",
+        "suite": "16/16"
+      },
+      {
+        "label": "E-identity-of-a-different-candidate",
+        "outcome": "blocked",
+        "reasonCode": "CANDIDATE_CHANGED",
+        "regression": null,
+        "suite": null
+      },
+      {
+        "label": "F-trusted-check-replaced",
+        "outcome": "blocked",
+        "reasonCode": "CHECK_REPLACED",
+        "regression": "4/4",
+        "suite": null
+      }
+    ]
+  },
+  "review": {
+    "status": "awaiting-review",
+    "approvalRequired": true,
+    "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+    "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13",
+    "changedPaths": [
+      "src/checkout.ts"
+    ],
+    "patchSummary": "Tirion · 1 file · 1 line",
+    "verificationStatus": "PASS",
+    "qualityOverall": "READY_FOR_REVIEW",
+    "approvable": true,
+    "blockedReason": null,
+    "statement": "Approval means this exact verified candidate has been human-approved. Nothing is merged or deployed."
+  },
+  "timing": {
+    "detectedToVerifiedMs": 19909,
+    "wholeRunMs": 20059
+  },
+  "digests": {
+    "summarySha256": "d94799444ab464d66a2d5f82db00eeed3b5374aed103a479e2ac7968be2463b7",
+    "qualityGateSha256": "e16f24b3b0dfcd78e9c83ee9c5d2d1cc332a99c5af1a72e2eca3dacc6d95a22e",
+    "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13",
+    "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+    "reportDataSha256": "7d38d0adb415f5533f1ac45add7f79b88be9b94b370d32d2e2e375429b421b57",
+    "controlDataSha256": "e340477a3ab5f1df584d1e71320badaecc2699230514ef669f798441ccb610f9"
+  }
+}

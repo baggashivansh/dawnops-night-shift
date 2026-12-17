@@ -51,6 +51,7 @@ Machine checks never promote a patch to "trusted". Only a human decision does, a
 |---|---|
 | ![AI patch UNTRUSTED](docs/screenshots/02-untrusted-patch.png) | ![Verification](docs/screenshots/03-verification-pass.png) |
 | ![Negative control](docs/screenshots/04-negative-control.png) | ![Morning Report](docs/screenshots/05-morning-report.png) |
+| ![AWAITING_REVIEW / human decision](docs/screenshots/06-awaiting-review.png) | |
 
 ## Canonical run (real numbers, recorded in `evidence/m4/canonical-run/`)
 

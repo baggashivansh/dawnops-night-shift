@@ -1,0 +1,41 @@
+{
+  "label": "f-j2a",
+  "omegaStatus": "failed",
+  "omegaWorkerStatus": "failed",
+  "omegaExitCode": 1,
+  "omegaDurationMs": 534076,
+  "omegaTimedOut": false,
+  "tirionOutcome": "incomplete",
+  "tirionExitClassification": "incomplete",
+  "tirionIncomplete": {
+    "reason": "recovery_exhausted",
+    "had_tool_successes": true
+  },
+  "tirionSessionId": "sess_c1a5487f1428f796",
+  "tools": {
+    "calls": 31,
+    "successes": 25,
+    "errors": 6,
+    "denials": 0
+  },
+  "permissions": {
+    "mode": "fail-on-ask",
+    "auto_approved": 0,
+    "denied": 0
+  },
+  "provider": "openai_codex",
+  "billing": "subscription",
+  "watchdog": {
+    "command": "run-tirion-task.sh",
+    "pid": 14951,
+    "startedAt": "2026-12-17T18:03:42.767Z",
+    "deadline": "2026-12-17T18:48:42.767Z",
+    "deadlineSeconds": 2700.0,
+    "leftoverGroupKilled": false,
+    "outcome": "exited",
+    "exitCode": 1,
+    "endedAt": "2026-12-17T18:12:37.855Z",
+    "durationMs": 535087
+  },
+  "note": "Derived by Cursor from the raw Omega receipt (retained in scratch). Independent verification is authoritative."
+}

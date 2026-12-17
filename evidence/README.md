@@ -4,7 +4,7 @@ Sanitized, committed evidence for DawnOps. Raw run data (full tool transcripts, 
 
 Rules: no secrets, no raw logs, no invented results. Paths are rewritten to `<HOME>` / `<SCRATCH>`. A file here proves only what its "Limitations" entry says. Hashes detect accidental change; they are not tamper-proof.
 
-Layout: `runs/` (future per-run bundles), `screenshots/` (future), `logs/` (future), `m0/` (milestone 0 foundation evidence), `m1/` (run model, ledger, stub workflow), `m2/`, `m3/`, `m4/`, `m5/`.
+Layout: `runs/` (reserved), `screenshots/` (reserved), `logs/` (reserved), `m0/`–`m5/` (milestone evidence), `final/` (competition-release verification; concise, does not duplicate prior milestones). Judge-facing static site lives at repo-root `site/` (generated from the canonical run + final quality gate).
 
 ## M0 evidence index
 
@@ -90,6 +90,19 @@ Details, Sonar mode and limits, attribution: `m5/README.md`. Security review: `m
 | M5-SEC-001 | Security review (17 areas) and 5/5 mutants killed | Cursor | `m5/security-review.md`, `m5/mutation/` | VERIFIED with RESIDUALs | See file. |
 | M5-VERIFY-001 | lint, typecheck, build, tests, audit on a clean clone | Cursor ran scripts | `m5/verification/final.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI. |
 
+## Final (competition release) evidence index
+
+Details: `final/README.md`. Verification: `final/verification/final.txt`. Security note: `final/proofs/security-review.txt`.
+
+| ID | What it shows | Actor / tool | Artifact(s) | Classification | Limitations |
+|---|---|---|---|---|---|
+| F-UI-001 | Night Shift Control Center + screenshots from real canonical / live data | Tirion UI code; Cursor screenshots | `final/screenshots/`, repo `site/`, `docs/screenshots/` | VERIFIED | Static site is read-only; live server is loopback-only. |
+| F-APPROVE-001 | Live approve through `approveVerified` on a controlled demo ledger | Tirion server; Cursor exercised | `final/proofs/approval-live.txt` | VERIFIED | Canonical run still unapproved; actor attested. |
+| F-SCHED-001 | `dawnops schedule --at HH:MM` dry-run + waited replay run | Tirion scheduler; Cursor ran | `final/proofs/scheduler.txt`, `schedule-*.log` | VERIFIED | Host must stay awake; not ≥6 h unattended evidence. |
+| F-SONAR-001 | Local Community Build analysis of release source `6c37973` and candidate: gate OK, 0 issues | Cursor harness + Docker Sonar | `final/sonar/`, `final/proofs/sonar-status.txt` | VERIFIED (local) | Not Sonar Cloud; `test/**` skipped; unsigned. |
+| F-BUILD-001 | Tirion J1/J2a/J2b/J2c receipts | Tirion under Omega | `final/receipts/`, `final/prompts/` | VERIFIED | Some Omega statuses `failed` with valid deliverables (recorded). |
+| F-VERIFY-001 | lint/typecheck/build/audit/`npm test` 397/397 once | Cursor | `final/verification/final.txt` | VERIFIED (one quiet run) | Load-sensitive tests can flake under host load. |
+
 ## Not evidenced yet (do not infer)
 
-Human approval of a run, the event's SonarQube Cloud main-branch gate, Vortex, an interactive approval UI, scheduled or unattended operation.
+Event SonarQube Cloud main-branch gate · Vortex · ≥6 h unattended overnight run with interruption/resume · public write-capable deployment · video recording · human approval of the **canonical** M4 run (a controlled demo ledger was approved instead).

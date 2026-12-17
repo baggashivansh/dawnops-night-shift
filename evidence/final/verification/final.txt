@@ -1,0 +1,28 @@
+SHA_BEFORE_FINAL_COMMIT=6c37973a447b286767f053272e3864086c67e3e5
+date=2026-12-17T19:11:18Z
+node=v22.24.0
+npm=10.9.9
+lint=0
+typecheck=0
+build=0
+found 0 vulnerabilities
+# tests 397
+# pass 397
+# fail 0
+# cancelled 0
+# skipped 0
+
+--- lint ---
+
+> dawnops@0.0.0 lint
+> eslint . --max-warnings 0
+
+--- typecheck ---
+> dawnops@0.0.0 typecheck
+> tsc --noEmit
+
+--- build ---
+
+> dawnops@0.0.0 build
+> tsc -p tsconfig.build.json
+

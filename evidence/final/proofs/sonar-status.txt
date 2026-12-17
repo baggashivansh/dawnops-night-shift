@@ -1,0 +1,19 @@
+Sonar final status (competition release)
+
+Mode: local SonarQube Community Build 26.12.0.136340 (Docker sonarqube:community on 127.0.0.1:9000), scanner CLI 8.5.0.16571.
+Harness: spikes/m5-sonar/run-sonar.ts (Cursor-authored). SONAR_SKIP_TESTS=1 (test/** crashes JS bridge; cause UNKNOWN).
+Gate: "DawnOps overall code" (bugs/vulns=0, hotspots reviewed 100%, ratings A).
+
+Analysed source SHA: 6c37973a447b286767f053272e3864086c67e3e5 (release-final head after J2c)
+  dawnops-source: CE SUCCESS, gate OK, issues bugs0 vulns0 smells0 hotspots0
+
+Candidate SHA: 8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19
+  candidate: CE SUCCESS, gate OK, issues 0/0/0/0
+
+Pre-J2c analysis of 9ca0b56 found 2x typescript:S5332 (http:// string concat) in src/control/server.ts.
+Fixed by Tirion (f-j2c) with explicit loopback URL template literals; re-analysis clean. No NOSONAR.
+
+SonarQube Cloud: NOT configured. Requires owner-created org/project + token. Not fabricated.
+Vortex: UNAVAILABLE / VORTEX_NOT_CONFIGURED (host Tirion config not modified).
+
+Results: evidence/final/sonar/*.json (unsigned local analysis results).

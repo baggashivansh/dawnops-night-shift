@@ -1,0 +1,22 @@
+Competition-release security review (Cursor, evidence-backed)
+
+Live Control Center (src/control/server.ts):
+- Bind 127.0.0.1 only; no --host flag
+- Host must be 127.0.0.1:<port> or localhost:<port> else 403 (DNS rebinding)
+- Origin must match Host when present; Sec-Fetch-Site same-origin|none
+- CSRF: 32-byte hex at start, timingSafeEqual; wrong/missing -> 403, no ledger write
+- Body: urlencoded only, <=2048 bytes, exact fields token/candidateSha/evidenceDigest (64-hex)
+- Approve requires quality gate READY_FOR_REVIEW; reject while AWAITING_REVIEW
+- Decisions serialized; goes through approveVerified/rejectVerified only
+- Actor is ATTENDED/attested (CLI --actor), not authenticated
+- Path table fixed; traversal 404; no directory listing; Cache-Control no-store; CSP form-action self (live) / none (static)
+- TOCTOU: approveVerified re-freezes candidate immediately before append (CANDIDATE_CHANGED)
+- Loopback http intentional; S5332 cleared via explicit 127.0.0.1 literals (J2c)
+
+Static site/: read-only HTML/JSON/SVG generated from canonical evidence. No approval endpoints.
+
+Known residual risks:
+- Attested actor identity is not cryptographic auth
+- Unsigned Sonar JSON can be swapped on disk (rebuild-and-compare of qualityGateSha256 detects hand-edits of the gate file, not upstream tool forgery)
+- Live server is local-only; do not expose to the public internet
+- Network isolation of Tirion worker is incomplete (documented limitation)
