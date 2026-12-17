@@ -1,0 +1,14 @@
+M5 final verification: clean clone of commit f5e02f457f39c8fbe95814546cb71fa90c58cf6c (macOS arm64, Node 22.24.0, 2026-12-17)
+Commands run in the clone (exit codes observed): npm ci 0 (0 vulnerabilities) | npm run lint 0 (zero warnings) | npm run typecheck 0 | npm run build 0 | npm audit 0 (found 0 vulnerabilities)
+Report regeneration in the clone: byte-identical to evidence/m5/report/morning-report.html and report-data.json (cmp, exit 0).
+evidence/m4 unchanged since c31d0db (git diff --stat empty): the canonical run was not modified or approved.
+
+npm test (373 tests) in the clean clone, five full runs, results exactly as observed:
+  run 1  365 pass / 8 fail   (host load average ~32; a local SonarQube container still running)
+  run 2  failing top-level: 'stub SIGKILL recovery vs uninterrupted process', 'stub implement receipt survives stale Omega checkpoint' (subtests; counts not captured)
+  run 3  370 pass / 3 fail   (load ~20-30, Sonar container stopped)
+  run 4  367 pass / 6 fail   (load ~17-31; failures: recovery/approval-reject, garbage checkpoint, G8 checkpoint, isolated protocol CHECK_OUTPUT_* )
+  run 5  373 pass / 0 fail   (load ~16-17)
+Isolated re-run of the recovery test files, 3 times in the clean clone: 24/24 pass each time.
+Earlier, in the working tree before commit: npm test 373/373 outside the Tirion sandbox.
+Interpretation (INFERENCE, not proven): the failing tests are pre-existing M1/M2 process-spawn/timing tests (SIGKILL recovery, isolated check protocol); none is an M5 test and the set of failures changes from run to run. They fail when the host is heavily loaded (this machine also hosts unrelated Docker services, load average 16-32 during runs) and pass when it is quieter. The suite is therefore load-sensitive; a green run is reproducible only on a quiet host. Not fixed in M5 (out of scope; no test was weakened).
