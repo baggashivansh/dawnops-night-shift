@@ -1,3 +1,5 @@
+import { types } from 'node:util';
+
 type Evidence = Readonly<{ evidenceDigest: string }>;
 type Reason = Readonly<{ reasonCode: string }>;
 type Attempt = Readonly<{ attempt: number }>;
@@ -64,7 +66,7 @@ type Check = (value: unknown) => boolean;
 type Schema = Record<string, Check>;
 
 function record(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+  return typeof value === 'object' && value !== null && !types.isProxy(value) && !Array.isArray(value);
 }
 
 function matches(value: unknown, schema: Schema): boolean {
@@ -166,7 +168,7 @@ export function validateEvent(input: unknown): RunEvent {
   try {
     if (record(input)) {
       const raw: unknown = Object.getOwnPropertyDescriptor(input, 'sequence')?.value;
-      if (typeof raw === 'number') sequence = raw;
+      if (positive(raw)) sequence = raw;
     }
     event = snapshot(input);
     json = JSON.stringify(event);

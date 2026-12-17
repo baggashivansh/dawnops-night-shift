@@ -6,6 +6,8 @@
 
 Exactly `schemaVersion: 1`, `eventId`, `runId`, `sequence` (integer ≥1), `type`, `timestamp` (valid calendar UTC `YYYY-MM-DDTHH:MM:SS.mmmZ`), `payload`. Maximum 8192 UTF-8 bytes of JSON.stringify(event). Only own enumerable data fields are accepted, with exact keys at every level. Integer fields must be JavaScript safe integers. No free text, logs, prompts or model output. Reject secret-shaped strings anywhere in the serialized event as `SECRET_SHAPED_VALUE` before type and field format checks. Unknown string type: `UNKNOWN_EVENT_TYPE`; other schema errors: `MALFORMED_EVENT`.
 
+Validation rejects proxies at any depth as `MALFORMED_EVENT` without invoking their traps. `RunError.sequence` is `undefined` unless the input has an own `sequence` data field containing a positive safe integer, which is reported even if another field is malformed.
+
 The following prefixes must not be immediately preceded by `[A-Za-z0-9]`:
 
 - GitHub: `gh[pousr]_` followed by at least 30 `[A-Za-z0-9]` characters.
