@@ -14,6 +14,7 @@ export interface WorkflowDeps {
   checkpoints: CheckpointStore;
   stages: Stages;
   hooks?: FaultHooks;
+  stopAt?: 'PLANNED';
 }
 export interface RunInput { runId: string; signal: { kind: string; ref: string }; maxAttempts: number }
 export interface RunOutcome {
