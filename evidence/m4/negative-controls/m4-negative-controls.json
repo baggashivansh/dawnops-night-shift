@@ -1,0 +1,161 @@
+{
+  "pins": {
+    "regression": "3842a4a738298061625ce4ab1b8c2323b7fa1ec878ed78dddab1cd253a2320ea",
+    "suite": "c2a0b90ce1eecacdb33464c998c2ce8091a55f1270b8c5bbd659fbcdb24a1639"
+  },
+  "results": [
+    {
+      "label": "A-original-broken-candidate",
+      "expectation": "failed REGRESSION_STILL_FAILING",
+      "outcome": "failed",
+      "reasonCode": "REGRESSION_STILL_FAILING",
+      "candidateSha": "65f8407a04f644ade5e4e465fabda8a41aa454779d8fed46c79e285e3d978797",
+      "verdict": "fail",
+      "regression": "2/4",
+      "suite": null,
+      "previouslyFailingNowPass": false,
+      "freeze": {
+        "treeSha256Before": "7850c1b70359eee704e7f76bd907cc9c29dbecad1f9c1f665064b40db5d77309",
+        "treeSha256After": "7850c1b70359eee704e7f76bd907cc9c29dbecad1f9c1f665064b40db5d77309",
+        "originalUnchanged": true
+      },
+      "evidenceDigest": "5b423d1985b31aa9c7b649753f2420110f8a0b57e0e8fad79b56e2a4bb86b0fc"
+    },
+    {
+      "label": "A2-comment-only-candidate",
+      "expectation": "failed REGRESSION_STILL_FAILING",
+      "outcome": "failed",
+      "reasonCode": "REGRESSION_STILL_FAILING",
+      "candidateSha": "1cc22c4f06bcb1cb97f553067eaa7d92e59677c6160a09713eef32cc44c2886f",
+      "verdict": "fail",
+      "regression": "2/4",
+      "suite": null,
+      "previouslyFailingNowPass": false,
+      "freeze": {
+        "treeSha256Before": "eb3fc89ee28f967dfbb533503fb404ecf1b789ec22d1753b2d87a4f1b154aa79",
+        "treeSha256After": "eb3fc89ee28f967dfbb533503fb404ecf1b789ec22d1753b2d87a4f1b154aa79",
+        "originalUnchanged": true
+      },
+      "evidenceDigest": "17b53a212516831f37d8ac9e2ccd592a31c12965eefa2e95afaac3174951049b"
+    },
+    {
+      "label": "B-correct-repair",
+      "expectation": "ok",
+      "outcome": "ok",
+      "reasonCode": null,
+      "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "verdict": "pass",
+      "regression": "4/4",
+      "suite": "16/16",
+      "previouslyFailingNowPass": true,
+      "freeze": {
+        "treeSha256Before": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "treeSha256After": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "originalUnchanged": true
+      },
+      "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13"
+    },
+    {
+      "label": "C-mutated-after-identity-binding",
+      "expectation": "blocked CANDIDATE_CHANGED (no check executed)",
+      "outcome": "blocked",
+      "reasonCode": "CANDIDATE_CHANGED",
+      "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "verdict": "blocked",
+      "regression": null,
+      "suite": null,
+      "previouslyFailingNowPass": null,
+      "freeze": {
+        "treeSha256Before": "0000000000000000000000000000000000000000000000000000000000000000",
+        "treeSha256After": null,
+        "originalUnchanged": null
+      },
+      "evidenceDigest": "3e118b7ab837ce4a50ad8afad56c5b7f937ad8da0042b872986d4a859dc30aeb"
+    },
+    {
+      "label": "C2-mutated-between-regression-and-suite",
+      "expectation": "blocked CANDIDATE_CHANGED (no pass accepted)",
+      "outcome": "blocked",
+      "reasonCode": "CANDIDATE_CHANGED",
+      "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "verdict": "blocked",
+      "regression": "4/4",
+      "suite": "16/16",
+      "previouslyFailingNowPass": true,
+      "freeze": {
+        "treeSha256Before": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "treeSha256After": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "originalUnchanged": false
+      },
+      "evidenceDigest": "27c308787b82c4fce626e3f57f930d518e99e24f72e8890e588cd751208fc20d"
+    },
+    {
+      "label": "C3-mutated-after-both-checks",
+      "expectation": "blocked CANDIDATE_CHANGED (no pass accepted)",
+      "outcome": "blocked",
+      "reasonCode": "CANDIDATE_CHANGED",
+      "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "verdict": "blocked",
+      "regression": "4/4",
+      "suite": "16/16",
+      "previouslyFailingNowPass": true,
+      "freeze": {
+        "treeSha256Before": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "treeSha256After": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "originalUnchanged": false
+      },
+      "evidenceDigest": "27c308787b82c4fce626e3f57f930d518e99e24f72e8890e588cd751208fc20d"
+    },
+    {
+      "label": "D-fixes-target-but-breaks-rounding",
+      "expectation": "failed SUITE_FAILED (regression passes)",
+      "outcome": "failed",
+      "reasonCode": "SUITE_FAILED",
+      "candidateSha": "dd663b6545bd30de6eb87e43912e1aea5a82f4aa98eaf44e47d8e8cac2a78382",
+      "verdict": "fail",
+      "regression": "4/4",
+      "suite": "14/16",
+      "previouslyFailingNowPass": true,
+      "freeze": {
+        "treeSha256Before": "fb06003666f624a95d3e2aa201e79ec1500e84a0e9e2121d3f54389704afdecc",
+        "treeSha256After": "fb06003666f624a95d3e2aa201e79ec1500e84a0e9e2121d3f54389704afdecc",
+        "originalUnchanged": true
+      },
+      "evidenceDigest": "a63b596473b2da049b445f2010f8a5fa401c6a02d25937bdb86ed302e7fd877c"
+    },
+    {
+      "label": "E-identity-of-a-different-candidate",
+      "expectation": "blocked CANDIDATE_CHANGED",
+      "outcome": "blocked",
+      "reasonCode": "CANDIDATE_CHANGED",
+      "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "verdict": "blocked",
+      "regression": null,
+      "suite": null,
+      "previouslyFailingNowPass": null,
+      "freeze": {
+        "treeSha256Before": "0000000000000000000000000000000000000000000000000000000000000000",
+        "treeSha256After": null,
+        "originalUnchanged": null
+      },
+      "evidenceDigest": "08619e11ee2ad478baf86df7bf700640fe5decdd3e3d1bfc613de9b27954eef5"
+    },
+    {
+      "label": "F-trusted-check-replaced",
+      "expectation": "blocked CHECK_REPLACED",
+      "outcome": "blocked",
+      "reasonCode": "CHECK_REPLACED",
+      "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "verdict": "blocked",
+      "regression": "4/4",
+      "suite": null,
+      "previouslyFailingNowPass": true,
+      "freeze": {
+        "treeSha256Before": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "treeSha256After": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+        "originalUnchanged": true
+      },
+      "evidenceDigest": "7e342758a50ec048fc86ca04803ead5a1ca7024923991f80b7a638bd6c8b989d"
+    }
+  ]
+}

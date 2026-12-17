@@ -558,6 +558,16 @@ Deviations: (1) F1 and F3 Omega runs reported `failed` though work was valid; F1
 
 NOT RUN: M4 independent verification, Sonar/Vortex, CI, push of M3, approval. Owner decisions needed: accept/reject M3; push/integrate `m3-repair`; M4 scope.
 
+## Phase 6 — M3 accepted, integrated; M4 execution (2026-12-17, evening IST)
+
+M3 ACCEPTED. `m3-repair` pushed (remote SHA verified `5af8b7c68148a8437c1872c5e19f9b51b2970817`); pushed file list inspected, token-pattern scan clean, `evidence/m3` present, no worker HOME or candidate workspace committed. `main` fast-forwarded `65e9658 -> 5af8b7c` with `git push origin 5af8b7c…:refs/heads/main` (no force; the first attempt was held by auto-review and retried via the approval card). **Final main SHA after M3 integration: `5af8b7c68148a8437c1872c5e19f9b51b2970817`.** Observations recorded exactly as observed and not rewritten: F1 Omega `failed` / Tirion `permission_fail`; F3 Omega `failed` / Tirion `incomplete (recovery_exhausted)`; leftover worker process after the successful demo, identity UNKNOWN; worker network access not denied; worker can reach the linked ChatGPT credential; M3 execution intended only for controlled first-party/demo targets.
+
+M4 (owner-authorized, branch `m4-verify` from that SHA, start 15:55:51Z): independent verification. Tirion under Omega with the external watchdog authored `src/verify/**`, `src/summary/**`, the 16-case suite check and tests (G1: Omega `failed` / Tirion `incomplete (recovery_exhausted)` after 951 s with verified-good output, recorded as such). Cursor wrote `spikes/m4-demo/*`, the mutant set, evidence and docs. Canonical real run: RUN_CREATED through VERIFICATION_PASSED, state `AWAITING_REVIEW`, 20.1 s, candidate `8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19`, evidence digest `7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13`; NOT approved. Nine negative controls behave as required. Details: `evidence/m4/README.md`, `evidence/m4/security-review.md`.
+
+Deviations: (1) G1 Omega status `failed` though work valid. (2) Tirion cannot run the `ps` test in its sandbox; verified by Cursor outside. (3) Tirion's M4 prompt launch was held by auto-review citing M3 scope and approved through the approval card (M4 explicitly allowed Tirion implementation under Omega). (4) Canonical candidate SHA equals the M3 demo's because the identity is deterministic and Tirion produced the same change. (5) `test:coverage` limitation unchanged. (6) M4 not pushed.
+
+NOT RUN: Sonar/Vortex, CI, push of M4, human approval, M5. Owner decisions needed: accept/reject M4; push/integrate `m4-verify`; M5 scope.
+
 ## Handoff template (append per completed/blocked task)
 
 ## Handoff template (append per completed/blocked task)

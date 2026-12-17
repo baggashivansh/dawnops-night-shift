@@ -1,0 +1,7 @@
+[
+ {"id":"V01","name":"expected candidate sha ignored at freeze","file":"src/verify/freeze.ts","from":"if (expected.candidateSha !== identity.candidateSha || !isDeepStrictEqual(recorded,identity)) changed();","to":"if (!isDeepStrictEqual(recorded,identity)) changed();"},
+ {"id":"V02","name":"check PASS/FAIL inverted","file":"src/verify/checks.ts","from":"kind:exitCode === 0 ? 'pass' as const : 'fail' as const","to":"kind:exitCode === 0 ? 'fail' as const : 'pass' as const"},
+ {"id":"V03","name":"full-suite failure ignored","file":"src/verify/verifier.ts","from":"if (suite.kind === 'fail') {","to":"if (suite.kind === 'ignored') {"},
+ {"id":"V04","name":"post-verification mutation ignored","file":"src/verify/verifier.ts","from":"if (!original || after?.treeSha256 !== identity.postTreeSha256) stop(f,'CANDIDATE_CHANGED');","to":""},
+ {"id":"V05","name":"evidence not bound to candidate","file":"src/verify/evidence.ts","from":"if (record.facts.candidate.candidateSha !== expectedCandidateSha) invalid('EVIDENCE_CANDIDATE_MISMATCH');","to":""}
+]

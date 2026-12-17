@@ -1,0 +1,27 @@
+[
+  {
+    "id": "V01",
+    "name": "expected candidate sha ignored at freeze",
+    "result": "KILLED"
+  },
+  {
+    "id": "V02",
+    "name": "check PASS/FAIL inverted",
+    "result": "KILLED"
+  },
+  {
+    "id": "V03",
+    "name": "full-suite failure ignored",
+    "result": "KILLED"
+  },
+  {
+    "id": "V04",
+    "name": "post-verification mutation ignored",
+    "result": "KILLED"
+  },
+  {
+    "id": "V05",
+    "name": "evidence not bound to candidate",
+    "result": "KILLED"
+  }
+]

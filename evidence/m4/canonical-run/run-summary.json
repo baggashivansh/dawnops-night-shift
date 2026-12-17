@@ -1,0 +1,120 @@
+{
+  "runId": "m4-night-watch-canonical",
+  "fixtureName": "checkout-regression/broken",
+  "startedAt": "2026-12-17T16:17:22.639Z",
+  "endedAt": "2026-12-17T16:17:42.768Z",
+  "wallMs": 20129,
+  "authoritativeFixtureTreeSha256": "7850c1b70359eee704e7f76bd907cc9c29dbecad1f9c1f665064b40db5d77309",
+  "checks": {
+    "regression": {
+      "checkId": "checkout-total-v1",
+      "sha256": "3842a4a738298061625ce4ab1b8c2323b7fa1ec878ed78dddab1cd253a2320ea"
+    },
+    "suite": {
+      "checkId": "checkout-suite-v1",
+      "sha256": "c2a0b90ce1eecacdb33464c998c2ce8091a55f1270b8c5bbd659fbcdb24a1639"
+    }
+  },
+  "finalStatus": "AWAITING_REVIEW",
+  "terminal": false,
+  "halted": true,
+  "omega": {
+    "status": "succeeded",
+    "resumedFromCheckpoint": false
+  },
+  "candidate": {
+    "attempt": 1,
+    "sha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19"
+  },
+  "verified": {
+    "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+    "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13"
+  },
+  "blocked": null,
+  "eventSequence": [
+    {
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "eventId": "m4-night-watch-canonical:created",
+      "timestamp": "2026-12-17T16:17:22.665Z",
+      "payload": {
+        "signal": {
+          "kind": "night-watch",
+          "ref": "fixture:checkout-regression/broken"
+        },
+        "maxAttempts": 2
+      }
+    },
+    {
+      "sequence": 2,
+      "type": "INVESTIGATION_STARTED",
+      "eventId": "m4-night-watch-canonical:investigate:started",
+      "timestamp": "2026-12-17T16:17:22.680Z",
+      "payload": {}
+    },
+    {
+      "sequence": 3,
+      "type": "INVESTIGATION_COMPLETED",
+      "eventId": "m4-night-watch-canonical:investigate:completed",
+      "timestamp": "2026-12-17T16:17:22.815Z",
+      "payload": {
+        "evidenceDigest": "f2c2fafcfc8f3a6309e12d1aca45c0749474a17be3b7524aa8ea7fa9199efd35"
+      }
+    },
+    {
+      "sequence": 4,
+      "type": "PLAN_CREATED",
+      "eventId": "m4-night-watch-canonical:plan:created",
+      "timestamp": "2026-12-17T16:17:22.836Z",
+      "payload": {
+        "planDigest": "d52d40340d54082db8b0f3ec5a160f560a58b278466f1edb6299f35e75368e9b"
+      }
+    },
+    {
+      "sequence": 5,
+      "type": "IMPLEMENTATION_STARTED",
+      "eventId": "m4-night-watch-canonical:implement:1:started",
+      "timestamp": "2026-12-17T16:17:22.851Z",
+      "payload": {
+        "attempt": 1
+      }
+    },
+    {
+      "sequence": 6,
+      "type": "IMPLEMENTATION_COMPLETED",
+      "eventId": "m4-night-watch-canonical:implement:1:completed",
+      "timestamp": "2026-12-17T16:17:42.484Z",
+      "payload": {
+        "attempt": 1,
+        "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19"
+      }
+    },
+    {
+      "sequence": 7,
+      "type": "VERIFICATION_STARTED",
+      "eventId": "m4-night-watch-canonical:verify:1:started",
+      "timestamp": "2026-12-17T16:17:42.490Z",
+      "payload": {
+        "attempt": 1,
+        "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19"
+      }
+    },
+    {
+      "sequence": 8,
+      "type": "VERIFICATION_PASSED",
+      "eventId": "m4-night-watch-canonical:verify:1:passed",
+      "timestamp": "2026-12-17T16:17:42.724Z",
+      "payload": {
+        "attempt": 1,
+        "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+        "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13"
+      }
+    }
+  ],
+  "effectReceiptKeys": [
+    "investigate",
+    "plan",
+    "implement:1",
+    "verify:1"
+  ]
+}

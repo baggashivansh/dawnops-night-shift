@@ -1,0 +1,12 @@
+{
+  "command": "node",
+  "pid": 94897,
+  "startedAt": "2026-12-17T16:17:21.667Z",
+  "deadline": "2026-12-17T16:42:21.667Z",
+  "deadlineSeconds": 1500.0,
+  "leftoverGroupKilled": false,
+  "outcome": "exited",
+  "exitCode": 0,
+  "endedAt": "2026-12-17T16:17:42.811Z",
+  "durationMs": 21143
+}

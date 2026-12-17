@@ -60,6 +60,20 @@ Details, honest attribution, digests: `m3/README.md`. Security review: `m3/secur
 | M3-SEC-001 | Security review (14 areas) | Cursor (manual) | `m3/security-review.md` | VERIFIED with RESIDUALs | See file. |
 | M3-VERIFY-001 | lint, typecheck, build, tests, audit on a clean clone of the final commit | Cursor ran scripts | `m3/verification/final.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI. |
 
+## M4 evidence index
+
+Details, canonical run, negative controls, honest attribution: `m4/README.md`. Security review: `m4/security-review.md`. Final clean-clone verification: `m4/verification/final.txt`.
+
+| ID | What it shows | Actor / tool | Artifact(s) | Classification | Limitations |
+|---|---|---|---|---|---|
+| M4-CANON-001 | One real run: broken -> detected -> planned -> Tirion repair -> policy gate -> frozen candidate -> independent regression check (4/4) -> full suite (16/16) -> candidate unchanged -> `VERIFICATION_PASSED` -> `AWAITING_REVIEW`; not approved | Tirion 0.4.0.980 under Omega 1.3.0 (repair); DawnOps verifier; runner by Cursor | `m4/canonical-run/*` | VERIFIED (one run) | One synthetic task; check pins come from the repo at start; not a sandbox. |
+| M4-NEG-001 | Verifier rejects: broken, comment-only, correct-target-but-broke-rounding (suite), candidate mutated (3 timings), wrong identity, replaced check; accepts the correct repair | DawnOps verifier; runner by Cursor | `m4/negative-controls/*` | VERIFIED | Hand-made candidates, no model. |
+| M4-APPROVAL-001 | Approval binding against verification data on a copied test ledger | Test (Tirion-authored) | `test/unit/verify/approval-binding.test.ts` | VERIFIED (test) | Canonical run not approved; approver attested only. |
+| M4-SUMMARY-001 | Deterministic morning-summary data contract, no LLM, cross-checked against ledger and evidence | Tirion-authored code | `m4/canonical-run/morning-summary.json` | VERIFIED | Data only; no UI. |
+| M4-BUILD-001 | Built by Tirion under Omega in one run reported `failed` (`recovery_exhausted`), work verified independently | Tirion under Omega; Cursor review | `m4/receipts/` | VERIFIED | |
+| M4-SEC-001 | Security review (14 areas) and 5/5 mutants killed | Cursor | `m4/security-review.md`, `m4/mutation/` | VERIFIED with RESIDUALs | See file. |
+| M4-VERIFY-001 | lint, typecheck, build, tests, audit on a clean clone | Cursor ran scripts | `m4/verification/final.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI. |
+
 ## Not evidenced yet (do not infer)
 
-Sonar/Vortex integration, independent verifier (M4), human approval, morning report, scheduled or unattended operation. All are future milestones.
+Sonar/Vortex integration, human approval of a run, Sonar/Vortex gate (M5), morning report, scheduled or unattended operation. All are future milestones.

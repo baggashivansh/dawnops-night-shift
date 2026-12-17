@@ -25,14 +25,15 @@ DawnOps is **early**. Nothing below is claimed beyond what `progress.md` evidenc
 | Omega ⇄ Tirion supervision and Omega checkpoint/resume feasibility | **Experimental** — spike results in `progress.md` / `evidence/` |
 | Run lifecycle state machine, durable JSONL run ledger, stub Omega workflow with SIGKILL recovery tests | **Implemented** (M1; stubs only, no repair; see `evidence/m1/`) |
 | Regression Night Watch: deterministic investigation on a synthetic fixture (broken => ISSUE => PLANNED, clean => CLEAN, infra failure => BLOCKED) | **Implemented** (M2; detection only; see `evidence/m2/`) |
-| Bounded repair: Omega supervises a real Tirion worker in an isolated candidate copy; deterministic patch policy; candidate identity; run advances to `VERIFYING` | **Implemented** (M3; **not independently verified**; see `evidence/m3/`) |
+| Bounded repair: Omega supervises a real Tirion worker in an isolated candidate copy; deterministic patch policy; candidate identity; run advances to `VERIFYING` | **Implemented** (M3; see `evidence/m3/`) |
+| Independent verification of the exact candidate (frozen copy, regression check + 16-case suite, post-run integrity check, evidence bound to candidate) -> `AWAITING_REVIEW` | **Implemented** (M4; see `evidence/m4/`; human approval still required) |
 | Tirion repair worker, patch policy gate, independent verification | Planned (M3) |
 | Evidence bundles, human approval command, morning report | Planned |
 | Sonar / Vortex exact-SHA quality & security gate | Planned (after the core slice works; must not block it) |
 | Scheduled ≥6 h unattended operation | Planned |
 | Tech Debt Night Crew, PR Babysitter | Not started (deferred until the first slice works end to end) |
 
-M2 detects a seeded regression in a synthetic fixture; M3 hands it to a bounded Tirion repair worker (supervised by Omega) in an isolated candidate copy, inspects the resulting diff with a deterministic policy gate, and stops at `VERIFYING`. The candidate is NOT yet independently verified (M4), there is no quality/security gate or morning report (M5), and `SUCCEEDED` still requires a human approval. The plan stage is still a labelled stub. **M3 repair execution is safe only for controlled first-party/demo targets; it is not a sandbox for arbitrary code.** Do not run DawnOps against anything but disposable, authorized, synthetic targets.
+M2 detects a seeded regression in a synthetic fixture; M3 hands it to a bounded Tirion repair worker (supervised by Omega) in an isolated candidate copy and inspects the diff with a deterministic policy gate; M4 independently re-verifies the exact candidate in a fresh bounded process (regression check plus a broader trusted suite, with a before/after integrity check) and stops at `AWAITING_REVIEW`. There is no Sonar/Vortex quality gate and no rendered morning report yet (M5), and `SUCCEEDED` still requires a recorded human approval; the canonical run was not approved. The plan stage is still a labelled stub. **M3 repair execution is safe only for controlled first-party/demo targets; it is not a sandbox for arbitrary code.** Do not run DawnOps against anything but disposable, authorized, synthetic targets.
 
 ## How it works (design)
 
@@ -60,7 +61,7 @@ Input: an explicitly authorized synthetic target, immutable baseline and candida
 - **Omega** (`@future-agi/omega` CLI 1.3.0; library pins 1.3.0) — orchestration, checkpoints, supervision.
 - **Tirion** (0.4.0.980, ChatGPT subscription) — coding/repair worker and primary build tool for scored implementation.
 - **SonarQube Cloud / Vortex** — quality gate (planned; not yet integrated).
-- **Cursor** (auxiliary only, per the event FAQ) — repository cockpit: planning documents, configuration, command execution, review and spike harnesses. Which files are Cursor-authored versus Tirion-authored is recorded honestly in `progress.md`; Cursor output is never represented as Tirion output. In M1, M2 and M3 every file under `src/`, `test/` and `fixtures/` was authored by Tirion under Omega supervision (in M3 Cursor additionally wrote `spikes/m3-demo/*` and `spikes/omega-tirion/watchdog.py`; see `evidence/m3/README.md`); Cursor wrote only the scope-check and mutation harnesses, prompts, the dependency pin, evidence and docs, and reviewed/verified (`evidence/m1/README.md`).
+- **Cursor** (auxiliary only, per the event FAQ) — repository cockpit: planning documents, configuration, command execution, review and spike harnesses. Which files are Cursor-authored versus Tirion-authored is recorded honestly in `progress.md`; Cursor output is never represented as Tirion output. In M1 through M4 every file under `src/`, `test/` and `fixtures/` was authored by Tirion under Omega supervision (Cursor additionally wrote `spikes/m3-demo/*`, `spikes/m4-demo/*` and `spikes/omega-tirion/watchdog.py`; see `evidence/m3/README.md`); Cursor wrote only the scope-check and mutation harnesses, prompts, the dependency pin, evidence and docs, and reviewed/verified (`evidence/m1/README.md`).
 
 No Google Gemini. No purchased model API credits. No scripted/`echo` models as repair evidence.
 
