@@ -1,10 +1,10 @@
-# Run contract v1 — RED design, not implemented
+# Run contract v1
 
 `validateEvent(unknown)` checks one event without history. `applyEvent(null | RunState, unknown)` validates and advances one snapshot; null means no run. `replay(readonly unknown[])` is the same fold from null. No clock, I/O, randomness or implicit events. Snapshots are deeply frozen, with no mutable input aliases. Absent context is `null`.
 
 ## Envelope and event table
 
-Exactly `schemaVersion: 1`, `eventId`, `runId`, `sequence` (integer ≥1), `type`, `timestamp` (valid calendar UTC `YYYY-MM-DDTHH:MM:SS.mmmZ`), `payload`. Maximum 8192 UTF-8 bytes of JSON.stringify(event). Hand-check exact object keys at every level. No free text, logs, prompts or model output. Reject secret-shaped strings anywhere (GitHub gh[pousr]_, sk-, three-part eyJ JWT, -----BEGIN, AKIA) as `SECRET_SHAPED_VALUE` before field format checks. Unknown string type: `UNKNOWN_EVENT_TYPE`; other schema errors: `MALFORMED_EVENT`.
+Exactly `schemaVersion: 1`, `eventId`, `runId`, `sequence` (integer ≥1), `type`, `timestamp` (valid calendar UTC `YYYY-MM-DDTHH:MM:SS.mmmZ`), `payload`. Maximum 8192 UTF-8 bytes of JSON.stringify(event). Only own enumerable data fields are accepted, with exact keys at every level. Integer fields must be JavaScript safe integers. No free text, logs, prompts or model output. Reject secret-shaped strings anywhere (GitHub gh[pousr]_, sk-, three-part eyJ JWT, -----BEGIN, AKIA) as `SECRET_SHAPED_VALUE` before field format checks. Unknown string type: `UNKNOWN_EVENT_TYPE`; other schema errors: `MALFORMED_EVENT`.
 
 | Field | Full match / constraint |
 |---|---|
