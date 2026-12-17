@@ -1,0 +1,174 @@
+
+> dawnops@0.0.0 test
+> node --test "test/**/*.test.ts"
+
+TAP version 13
+# Subtest: parsers enforce token boundaries, node range and phase shape
+ok 1 - parsers enforce token boundaries, node range and phase shape
+  ---
+  duration_ms: 0.975375
+  type: 'test'
+  ...
+# Subtest: stable successful report, dirty count and sanitized CLI output
+ok 2 - stable successful report, dirty count and sanitized CLI output
+  ---
+  duration_ms: 2.518167
+  type: 'test'
+  ...
+# Subtest: only non-blank Sonar values count as set and remain private
+not ok 3 - only non-blank Sonar values count as set and remain private
+  ---
+  duration_ms: 1.733584
+  type: 'test'
+  location: '<HOME>/Documents/GitHub/DawnOps/test/unit/doctor.test.ts:74:7'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      [
+        [
+          'sonar.SONAR_TOKEN',
+          'ok',
+          'set'
+    ...
+          'sonar.SONAR_ORGANIZATION',
+    +     'ok',
+    +     'set'
+    -     'warn',
+    -     'not set'
+        ],
+        [
+          'sonar.SONAR_PROJECT_KEY',
+    +     'ok',
+    +     'set'
+    -     'warn',
+    -     'not set'
+        ]
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      0: 'sonar.SONAR_TOKEN'
+      1: 'ok'
+      2: 'set'
+    1:
+      0: 'sonar.SONAR_ORGANIZATION'
+      1: 'warn'
+      2: 'not set'
+    2:
+      0: 'sonar.SONAR_PROJECT_KEY'
+      1: 'warn'
+      2: 'not set'
+  actual:
+    0:
+      0: 'sonar.SONAR_TOKEN'
+      1: 'ok'
+      2: 'set'
+    1:
+      0: 'sonar.SONAR_ORGANIZATION'
+      1: 'ok'
+      2: 'set'
+    2:
+      0: 'sonar.SONAR_PROJECT_KEY'
+      1: 'ok'
+      2: 'set'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<HOME>/Documents/GitHub/DawnOps/test/unit/doctor.test.ts:78:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+    async file://<HOME>/Documents/GitHub/DawnOps/test/unit/doctor.test.ts:74:1
+  ...
+# Subtest: vortex exit 1 reports disabled
+not ok 4 - vortex exit 1 reports disabled
+  ---
+  duration_ms: 0.576
+  type: 'test'
+  location: '<HOME>/Documents/GitHub/DawnOps/test/unit/doctor.test.ts:93:9'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        category: 'vortex',
+        id: 'vortex.phase',
+        status: 'warn',
+    +   summary: 'command failed'
+    -   summary: 'disabled'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    id: 'vortex.phase'
+    category: 'vortex'
+    status: 'warn'
+    summary: 'disabled'
+  actual:
+    id: 'vortex.phase'
+    category: 'vortex'
+    status: 'warn'
+    summary: 'command failed'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<HOME>/Documents/GitHub/DawnOps/test/unit/doctor.test.ts:95:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+    async file://<HOME>/Documents/GitHub/DawnOps/test/unit/doctor.test.ts:93:3
+  ...
+# Subtest: vortex exit 1 reports command failed
+ok 5 - vortex exit 1 reports command failed
+  ---
+  duration_ms: 0.325292
+  type: 'test'
+  ...
+# Subtest: vortex exit 0 reports ready
+ok 6 - vortex exit 0 reports ready
+  ---
+  duration_ms: 0.237375
+  type: 'test'
+  ...
+# Subtest: usage never echoes arguments
+ok 7 - usage never echoes arguments
+  ---
+  duration_ms: 0.1625
+  type: 'test'
+  ...
+# Subtest: every command distinguishes missing programs from inconclusive probes
+ok 8 - every command distinguishes missing programs from inconclusive probes
+  ---
+  duration_ms: 0.342792
+  type: 'test'
+  ...
+# Subtest: drift, provider review, optional tools and absent sonar keys only warn
+ok 9 - drift, provider review, optional tools and absent sonar keys only warn
+  ---
+  duration_ms: 0.475792
+  type: 'test'
+  ...
+# Subtest: tracked env, missing ignores, invalid worktree, version and auth fail closed
+ok 10 - tracked env, missing ignores, invalid worktree, version and auth fail closed
+  ---
+  duration_ms: 2.590291
+  type: 'test'
+  ...
+# Subtest: runner exceptions never escape or leak; unknown alone blocks readiness
+ok 11 - runner exceptions never escape or leak; unknown alone blocks readiness
+  ---
+  duration_ms: 0.686125
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 9
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 136.117542

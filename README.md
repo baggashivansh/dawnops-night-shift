@@ -1,0 +1,96 @@
+# DawnOps
+
+### The Autonomous Night Shift for Software Teams
+
+> **Developers go home. Engineering problems do not.**
+
+DawnOps supervises bounded overnight engineering work, delegates repairs to a coding worker, independently verifies the result, and prepares auditable evidence for human review in the morning.
+
+You wake up to a reviewed, reproducible engineering result — not an unexplained AI-generated commit.
+
+**Omega supervises. Tirion codes. Deterministic software decides. A human accepts.**
+
+Built for the [WeMakeDevs Night Shift Hackathon](https://www.wemakedevs.org/hackathons/nightshift) (event window 17–23 Dec 2026 IST).
+
+---
+
+## Status (read this first)
+
+DawnOps is **early**. Nothing below is claimed beyond what `progress.md` evidences.
+
+| Area | Status |
+|---|---|
+| Repository foundation, license, architecture, security policy | **Implemented** (M0) |
+| `doctor` capability/preflight report (no secrets printed) | **Implemented** (M0) |
+| Omega ⇄ Tirion supervision and Omega checkpoint/resume feasibility | **Experimental** — spike results in `progress.md` / `evidence/` |
+| Run lifecycle state machine, durable run ledger | Planned (M1) |
+| Regression Night Watch: deterministic investigation on a synthetic fixture | Planned (M2) |
+| Tirion repair worker, patch policy gate, independent verification | Planned (M3) |
+| Evidence bundles, human approval command, morning report | Planned |
+| Sonar / Vortex exact-SHA quality & security gate | Planned (after the core slice works; must not block it) |
+| Scheduled ≥6 h unattended operation | Planned |
+| Tech Debt Night Crew, PR Babysitter | Not started (deferred until the first slice works end to end) |
+
+There is no working autonomous repair yet. Do not run DawnOps against anything but disposable, authorized, synthetic targets.
+
+## How it works (design)
+
+```
+Regression signal → DawnOps run → Omega supervisor → deterministic investigation
+ → plan/policy → Tirion repair worker → candidate patch → patch policy gate
+ → independent tests (+ Sonar/Vortex later) → evidence bundle
+ → AWAITING_REVIEW → human decision → SUCCEEDED | REJECTED
+```
+
+Lifecycle: `QUEUED → INVESTIGATING → PLANNED → IMPLEMENTING → VERIFYING → AWAITING_REVIEW → SUCCEEDED`, with `CLEAN`, `ESCALATED`, `BLOCKED`, `FAILED`, `REJECTED`, `CANCELLED` as exits.
+
+The key boundary: **`AWAITING_REVIEW`** means DawnOps believes the candidate is safe based on deterministic verification. **`SUCCEEDED`** means a human accepted it. DawnOps never reaches `SUCCEEDED` on its own, never merges, never deploys.
+
+Principles: human review before final actions · fail closed when tooling, auth, quota or verification is unavailable · never silently claim success · every action observable · every run leaves durable evidence · minimal privileges · deterministic checks over LLM judgment · minimal, reviewable changes.
+
+Full design: [ARCHITECTURE.md](ARCHITECTURE.md). Controls: [SECURITY.md](SECURITY.md). Job-level execution and evidence contract: [FLOW.md](FLOW.md). Agent governance: [AGENTS.md](AGENTS.md). Journal and evidence log: [progress.md](progress.md).
+
+## First workflow: Regression Night Watch (P0)
+
+Input: an explicitly authorized synthetic target, immutable baseline and candidate SHAs, an owner-authored scenario manifest, and a bounded run policy. Output: evidence-linked PASS/FAIL/UNKNOWN per scenario, a candidate patch for eligible defects, and a morning recommendation (`BLOCK`, `REVIEW_REQUIRED`, or `READY_FOR_HUMAN_REVIEW`). Initial target: a small deterministic Node/TypeScript service with a seeded, explicitly labelled defect. No production access, no employer or customer code.
+
+## Tools used
+
+- **Omega** (`@future-agi/omega` CLI 1.3.0; library pins 1.3.0) — orchestration, checkpoints, supervision.
+- **Tirion** (0.4.0.980, ChatGPT subscription) — coding/repair worker and primary build tool for scored implementation.
+- **SonarQube Cloud / Vortex** — quality gate (planned; not yet integrated).
+- **Cursor** (auxiliary only, per the event FAQ) — repository cockpit: planning documents, configuration, command execution, review and spike harnesses. Which files are Cursor-authored versus Tirion-authored is recorded honestly in `progress.md`; Cursor output is never represented as Tirion output.
+
+No Google Gemini. No purchased model API credits. No scripted/`echo` models as repair evidence.
+
+## Getting started
+
+Requirements: Node.js **22 LTS** (`.nvmrc`), npm, git. Optional for later milestones: Omega CLI 1.3.0, Tirion 0.4.0.980, `gh`.
+
+```bash
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run doctor          # capability report; prints no credential values
+```
+
+`doctor` is the only implemented command today. Other commands in earlier planning notes (`start`, `status`, `resume`, `report`, `approve`) **do not exist yet**.
+
+## Safety posture
+
+Local-first. Single operator. Synthetic data only. Remote mutation disabled by default. See [SECURITY.md](SECURITY.md) for isolation, patch policy, budgets and fail-closed rules. Repository files, issues, logs and model output are treated as untrusted data.
+
+## Hackathon context
+
+Target scorecard: Tirion + SonarQube (25), Omega (25), Integration (20), Trust/usefulness (20), Demo (10). Requirements to satisfy: public repo, Apache-2.0, working README, SonarQube Cloud main-branch gate, a genuine ≥6 h unattended run with an actual interruption and resume, and a ≤180 s demo. None of the unattended-run, Sonar, or demo evidence exists yet.
+
+Schedule (IST): Dec 17 foundation + Omega/Tirion spikes · Dec 18 fixture + investigator · Dec 19–20 Tirion adapter, verifier, recovery matrix · Dec 21 first unattended run · Dec 22 fixes + demo · Dec 23 submission (internal target 18:00).
+
+Submission checklist: [ ] public repo + license ✅ (this repo) [ ] README/setup [ ] Sonar main gate link [ ] timestamped ≥6 h run log [ ] recovery evidence [ ] ≤3 min video [ ] morning report [ ] submission receipt.
+
+Sources: [event page](https://www.wemakedevs.org/hackathons/nightshift) · [rules](https://www.wemakedevs.org/hackathons/nightshift/rules) · [resources](https://www.wemakedevs.org/hackathons/nightshift/resources) · [Omega](https://github.com/future-agi/omega) · [Tirion](https://www.tirioncode.com/).
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

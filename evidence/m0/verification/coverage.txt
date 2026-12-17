@@ -1,0 +1,102 @@
+
+> dawnops@0.0.0 test:coverage
+> node --experimental-test-coverage --test "test/**/*.test.ts"
+
+TAP version 13
+# Subtest: parsers enforce token boundaries, node range and phase shape
+ok 1 - parsers enforce token boundaries, node range and phase shape
+  ---
+  duration_ms: 1.09125
+  type: 'test'
+  ...
+# Subtest: stable successful report, dirty count and sanitized CLI output
+ok 2 - stable successful report, dirty count and sanitized CLI output
+  ---
+  duration_ms: 2.585334
+  type: 'test'
+  ...
+# Subtest: only non-blank Sonar values count as set and remain private
+ok 3 - only non-blank Sonar values count as set and remain private
+  ---
+  duration_ms: 0.523625
+  type: 'test'
+  ...
+# Subtest: vortex exit 1 reports disabled
+ok 4 - vortex exit 1 reports disabled
+  ---
+  duration_ms: 0.73225
+  type: 'test'
+  ...
+# Subtest: vortex exit 1 reports command failed
+ok 5 - vortex exit 1 reports command failed
+  ---
+  duration_ms: 0.158541
+  type: 'test'
+  ...
+# Subtest: vortex exit 0 reports ready
+ok 6 - vortex exit 0 reports ready
+  ---
+  duration_ms: 0.148041
+  type: 'test'
+  ...
+# Subtest: usage never echoes arguments
+ok 7 - usage never echoes arguments
+  ---
+  duration_ms: 0.115625
+  type: 'test'
+  ...
+# Subtest: every command distinguishes missing programs from inconclusive probes
+ok 8 - every command distinguishes missing programs from inconclusive probes
+  ---
+  duration_ms: 0.544375
+  type: 'test'
+  ...
+# Subtest: drift, provider review, optional tools and absent sonar keys only warn
+ok 9 - drift, provider review, optional tools and absent sonar keys only warn
+  ---
+  duration_ms: 0.383667
+  type: 'test'
+  ...
+# Subtest: tracked env, missing ignores, invalid worktree, version and auth fail closed
+ok 10 - tracked env, missing ignores, invalid worktree, version and auth fail closed
+  ---
+  duration_ms: 2.679875
+  type: 'test'
+  ...
+# Subtest: runner exceptions never escape or leak; unknown alone blocks readiness
+ok 11 - runner exceptions never escape or leak; unknown alone blocks readiness
+  ---
+  duration_ms: 0.733958
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 145.86575
+# start of coverage report
+# -------------------------------------------------------------------
+# file               | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------
+# src                |        |          |         | 
+#  cli               |        |          |         | 
+#   cli.ts           | 100.00 |   100.00 |  100.00 | 
+#  doctor            |        |          |         | 
+#   format.ts        | 100.00 |   100.00 |  100.00 | 
+#   parse.ts         | 100.00 |   100.00 |  100.00 | 
+#   probe.ts         | 100.00 |    95.45 |  100.00 | 
+#   run.ts           | 100.00 |    92.86 |  100.00 | 
+#   tools.ts         | 100.00 |   100.00 |  100.00 | 
+#   workspace.ts     | 100.00 |    81.82 |  100.00 | 
+# test               |        |          |         | 
+#  unit              |        |          |         | 
+#   doctor.test.ts   | 100.00 |    97.92 |  100.00 | 
+#   failures.test.ts | 100.00 |   100.00 |  100.00 | 
+# -------------------------------------------------------------------
+# all files          | 100.00 |    96.91 |  100.00 | 
+# -------------------------------------------------------------------
+# end of coverage report

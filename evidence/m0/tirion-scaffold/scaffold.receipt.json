@@ -1,0 +1,36 @@
+{
+  "label": "scaffold",
+  "runner": "omega subagent run --command tirion (minimal disposable HOME: tight variant)",
+  "wallClockStart": "2026-12-17T06:49:08Z",
+  "wallClockEnd": "2026-12-17T06:52:14Z",
+  "omegaCliExitCode": 0,
+  "omegaStatus": "succeeded",
+  "workerExitCode": 0,
+  "durationMs": 185365,
+  "timedOut": false,
+  "omegaSubagentSessionId": "subagent_session_266c3a52-2ace-4f6f-81dd-0734796ea8d2",
+  "tirion": {
+    "session_id": "sess_9081a3cc0fefc5b4",
+    "outcome": "completed",
+    "exit_classification": "success",
+    "sandbox_degraded": false,
+    "approval_bypass": false,
+    "tools": {
+      "calls": 12,
+      "successes": 10,
+      "errors": 2,
+      "denials": 0
+    },
+    "permissions": {
+      "mode": "fail-on-ask",
+      "auto_approved": 0,
+      "denied": 0
+    },
+    "model_steps": 11,
+    "billing": "subscription",
+    "model": "gpt-6.3-astra",
+    "input_tokens": 246664,
+    "output_tokens": 6793,
+    "error": null
+  }
+}

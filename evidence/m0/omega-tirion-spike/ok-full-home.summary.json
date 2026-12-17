@@ -1,0 +1,35 @@
+{
+  "case": "ok-full-home",
+  "omegaCliExitCode": 0,
+  "omegaStatus": "succeeded",
+  "workerCommand": "tirion",
+  "workerExitCode": 0,
+  "durationMs": 7507,
+  "timedOut": false,
+  "startedAt": "2026-12-17T06:43:36.587Z",
+  "endedAt": "2026-12-17T06:43:44.094Z",
+  "sandboxMode": "local",
+  "omegaSubagentSessionId": "subagent_session_15b77b23-c69c-4853-b734-71bdf9db2f54",
+  "tirion": {
+    "outcome": "completed",
+    "exit_classification": "success",
+    "exit_code": 0,
+    "sandbox_degraded": false,
+    "approval_bypass": false,
+    "tools": {
+      "calls": 1,
+      "successes": 1,
+      "errors": 0,
+      "denials": 0
+    },
+    "permissions": {
+      "mode": "fail-on-ask",
+      "auto_approved": 0,
+      "denied": 0
+    },
+    "model_steps": 2,
+    "billing": "subscription",
+    "input_tokens": 18903,
+    "output_tokens": 45
+  }
+}

@@ -1,0 +1,43 @@
+# ---- Secrets and local auth state (never commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.token
+secrets/
+credentials*.json
+service-account*.json
+
+# ---- Agent runtime state (private; may contain chat memory, keys, transcripts) ----
+.omega/
+.tirion/
+.agents/
+.cursor/
+
+# ---- Node / TypeScript ----
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+npm-debug.log*
+
+# ---- DawnOps runtime data (raw, unsanitized; sanitized evidence lives under evidence/) ----
+.dawnops/
+runs-raw/
+workspaces/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.log
+!evidence/**/*.log
+
+# ---- OS / editor ----
+.DS_Store
+.idea/
+.vscode/
+*.swp

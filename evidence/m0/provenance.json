@@ -1,0 +1,22 @@
+{
+  "schema": "dawnops-provenance/v1",
+  "eventStartUtc": "2026-12-16T18:31:00Z",
+  "eventStartIst": "2026-12-17T00:01:00+05:30",
+  "eventEndIst": "2026-12-23T23:59:00+05:30",
+  "newRepository": {
+    "url": "https://github.com/baggashivansh/dawnops-night-shift",
+    "createdAtUtc": "2026-12-17T06:42:35Z",
+    "createdAtIst": "2026-12-17T12:12:35+05:30",
+    "sinceEventStart": "12:11:35",
+    "visibility": "public",
+    "verifiedVia": "gh api repos/baggashivansh/dawnops-night-shift --jq .created_at (GitHub server timestamp)"
+  },
+  "supersededRepository": {
+    "url": "https://github.com/baggashivansh/DawnOps",
+    "createdAtUtc": "2026-12-15T10:44:48Z",
+    "state": "public, empty, zero commits, pre-event; NOT used (owner decision O3); left untouched",
+    "note": "Name 'DawnOps' is unavailable for the new repo (GitHub names are case-insensitive per owner). Owner may archive/rename/delete the old repository."
+  },
+  "initialCommit": "recorded in progress.md after the commit exists (a commit cannot contain its own SHA)",
+  "planningDocumentsNote": "AGENTS.md, SECURITY.md, FLOW.md, README.md (original) and progress.md were drafted on 2026-12-15, before the event, as planning only. They contain no application code. Application code, tests, spikes and evidence in this repository were created on 2026-12-17 after event start."
+}

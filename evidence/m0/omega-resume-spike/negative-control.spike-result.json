@@ -1,0 +1,104 @@
+{
+  "spike": "omega-checkpoint-resume",
+  "result": "FAIL",
+  "node": "v22.24.0",
+  "dir": "<SCRATCH>/resume-negctl",
+  "checks": {
+    "child1_died_by_SIGKILL": true,
+    "checkpoint_after_dispatch_saved": true,
+    "effects_before_resume": "plan=1,dispatch_worker=1,verify=1,report=0",
+    "before_resume_as_expected": true,
+    "resumed_in_new_process": true,
+    "resume_exit_code_0": true,
+    "resumed_run_succeeded": true,
+    "completed_steps_not_rerun": false,
+    "in_flight_step_reran_once_more": true,
+    "in_flight_reruns_share_idempotency_key": true,
+    "remaining_step_ran_once": true,
+    "effects_final": "plan=2,dispatch_worker=2,verify=2,report=1"
+  },
+  "checkpointsAfterCrash": [
+    {
+      "at": "2026-12-17T06:57:32.777Z",
+      "phase": "after_superstep",
+      "superstep": 0,
+      "next": [
+        "plan"
+      ],
+      "completed": [
+        "input"
+      ]
+    },
+    {
+      "at": "2026-12-17T06:57:32.783Z",
+      "phase": "after_superstep",
+      "superstep": 1,
+      "next": [
+        "dispatch_worker"
+      ],
+      "completed": [
+        "input",
+        "plan"
+      ]
+    },
+    {
+      "at": "2026-12-17T06:57:32.788Z",
+      "phase": "after_superstep",
+      "superstep": 2,
+      "next": [
+        "verify"
+      ],
+      "completed": [
+        "input",
+        "plan",
+        "dispatch_worker"
+      ]
+    }
+  ],
+  "lastCheckpointBeforeResume": {
+    "phase": "after_superstep",
+    "superstep": 2,
+    "completed": [
+      "input",
+      "plan",
+      "dispatch_worker"
+    ],
+    "next": [
+      "verify"
+    ]
+  },
+  "resumeResult": {
+    "pid": 28512,
+    "status": "succeeded",
+    "supersteps": 6
+  },
+  "timeline": [
+    {
+      "at": "2026-12-17T06:57:31.911Z",
+      "event": "child1_started",
+      "pid": 28491
+    },
+    {
+      "at": "2026-12-17T06:57:32.804Z",
+      "event": "child1_killed",
+      "pid": 28491,
+      "signal": "SIGKILL",
+      "code": null
+    },
+    {
+      "at": "2026-12-17T06:57:32.805Z",
+      "event": "child2_started",
+      "pid": 28512
+    },
+    {
+      "at": "2026-12-17T06:57:33.710Z",
+      "event": "child2_exited",
+      "code": 0,
+      "signal": null
+    }
+  ],
+  "childStderrSample": {
+    "killed": "",
+    "resumed": ""
+  }
+}

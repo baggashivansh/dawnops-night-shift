@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-17T06:58:51Z",
+  "runtimeBaseline": {
+    "node": "v22.24.0",
+    "npm": "10.9.9",
+    "source": "Homebrew node@22 keg-only (PATH-prefixed per shell); no version manager present",
+    "nvmrc": "22"
+  },
+  "otherInstalledNode": {
+    "global": "v26.15.0",
+    "note": "global Node 26 untouched in intent; its Homebrew formula was reinstalled (26.13.1 -> 26.15.0) to repair a dylib break caused by installing node@22 (dependency upgrades)"
+  },
+  "omega": {
+    "cli": "1.3.0",
+    "library": "@future-agi/omega-core 1.3.0 (spikes only, exact pin)",
+    "reason": "owner decision O4: stay on verified 1.3.0 baseline; npm latest is 1.4.2 (not adopted)"
+  },
+  "tirion": {
+    "version": "tirion 0.4.0.980+ed94bc524628",
+    "reason": "owner decision O7: keep 0.4.0.980; 0.5.0.983 available, not installed"
+  },
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "gh": "gh version 2.103.3 (2026-10-26)",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.8",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

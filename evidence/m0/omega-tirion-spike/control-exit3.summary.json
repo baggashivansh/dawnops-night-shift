@@ -1,0 +1,14 @@
+{
+  "case": "control-exit3",
+  "omegaCliExitCode": 1,
+  "omegaStatus": "failed",
+  "workerCommand": "sh",
+  "workerExitCode": 3,
+  "durationMs": 8,
+  "timedOut": false,
+  "startedAt": "2026-12-17T06:43:53.797Z",
+  "endedAt": "2026-12-17T06:43:53.805Z",
+  "sandboxMode": "local",
+  "omegaSubagentSessionId": "subagent_session_1f692426-ad6b-46be-880d-5be5fb7d90e3",
+  "tirion": null
+}

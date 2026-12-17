@@ -1,0 +1,3 @@
+ok-full-home: artifact sha256=48e8ad4c9eb328700d2feaec0d099703ebd4ddd6c467f13e33ddde550c8b31e5
+ok-tight-home: artifact sha256=48e8ad4c9eb328700d2feaec0d099703ebd4ddd6c467f13e33ddde550c8b31e5
+expected content "dawnops-m0-spike-ok\n" sha256=48e8ad4c9eb328700d2feaec0d099703ebd4ddd6c467f13e33ddde550c8b31e5

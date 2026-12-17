@@ -1,0 +1,5 @@
+needles_loaded=6 (values not printed)
+WORKER-STATE NEEDLE-MATCH: <SCRATCH>/spike1/home-ok-full-home/.tirion/workspaces/cand-ok-full-home-fe7dc53ae4b7d61ba678e7182ebb08b7/state/sessions/sess_16135badd463f6c4/diagnostic-context.json matches=1
+WORKER-STATE NEEDLE-MATCH: <SCRATCH>/spike1/home-ok-tight-home/.tirion/workspaces/cand-ok-tight-home-172dd781b2d1c3100cb17708c04aa3d7/state/sessions/sess_0180e95630abc847/diagnostic-context.json matches=1
+exportable_files_scanned=102 exportable_leaks=0
+worker_state_files_scanned=320 worker_state_findings=2 (informational; never exported)
