@@ -10,8 +10,9 @@ const required = ['candidateVerified','trustedChecks','patchPolicy','sonarCandid
 const names = [...required,'vortex'];
 interface Policy {requiredSignals:readonly string[]; optionalSignals:readonly string[]}
 interface Input {sourceSha?:string; summary:MorningSummary; sonar:readonly SonarSignal[]; vortex:VortexSignal; policy?:Policy}
-function policyFor(policy:Policy = {requiredSignals:required,optionalSignals:['vortex']}) {
-  const {requiredSignals,optionalSignals} = policy;
+const defaultPolicy:Policy = {requiredSignals:required,optionalSignals:['vortex']};
+function policyFor(policy?:Policy) {
+  const {requiredSignals,optionalSignals} = policy ?? defaultPolicy;
   const all = [...requiredSignals,...optionalSignals];
   if (all.length !== names.length || !names.every(name=>all.includes(name))) invalid('INVALID_POLICY');
   return {requiredSignals:[...requiredSignals],optionalSignals:[...optionalSignals]};

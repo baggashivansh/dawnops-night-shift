@@ -25,7 +25,7 @@ function eventSequence(record:unknown,summary:MorningSummary) {
     || state.candidate.sha!==summary.candidate?.candidateSha || (state.verified && state.verified.evidenceDigest!==summary.verification.evidenceDigest)) inconsistent();
   return events;
 }
-async function load({runDir,qualityPath}:Options) {
+export async function loadReportData({runDir,qualityPath}:Pick<Options,'runDir'|'qualityPath'>) {
   const summary = parseMorningSummary(await readFile(join(runDir,'morning-summary.json'),'utf8'));
   const expectedCandidateSha = summary.candidate?.candidateSha ?? inconsistent();
   const attempt = summary.state.attempt ?? inconsistent();
@@ -84,7 +84,7 @@ async function publish(options:Options,html:string,json:string) {
   }
 }
 export async function generateReport(options:Options) {
-  const data = await load(options).catch(inconsistent);
+  const data = await loadReportData(options).catch(inconsistent);
   await publish(options,renderMorningReport(data),JSON.stringify(data,null,2)+'\n');
   return data;
 }
