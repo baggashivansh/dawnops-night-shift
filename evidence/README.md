@@ -4,7 +4,7 @@ Sanitized, committed evidence for DawnOps. Raw run data (full tool transcripts, 
 
 Rules: no secrets, no raw logs, no invented results. Paths are rewritten to `<HOME>` / `<SCRATCH>`. A file here proves only what its "Limitations" entry says. Hashes detect accidental change; they are not tamper-proof.
 
-Layout: `runs/` (future per-run bundles), `screenshots/` (future), `logs/` (future), `m0/` (milestone 0 foundation evidence).
+Layout: `runs/` (future per-run bundles), `screenshots/` (future), `logs/` (future), `m0/` (milestone 0 foundation evidence), `m1/` (run model, ledger, stub workflow).
 
 ## M0 evidence index
 
@@ -24,6 +24,18 @@ All times UTC unless noted. "Actor" records which tool actually produced the thi
 | M0-VERIFY-003 | Clean clone of the pushed initial commit `4715fba…`: `npm ci`, lint, typecheck, test (11/11), build, audit, `doctor --json` all exit 0 | Cursor ran the project scripts on a fresh clone | `m0/verification/clean-clone.txt`, `clean-clone.doctor.json` | VERIFIED | Single machine (macOS arm64, Node 22.24.0); no CI run yet. |
 | M0-VERIFY-002 | Test validity: 6 logic mutants all killed | Cursor (temp copy, not retained) | recorded in `progress.md` | VERIFIED | Leak-simulating mutants were skipped; canary-leak assertions are not mutation-validated (UNKNOWN). |
 
+## M1 evidence index
+
+Details, limitations and mutation tables: `m1/README.md`. Security review: `m1/security-review.md`. Final verification at the head SHA: `m1/verification/final.txt`.
+
+| ID | What it shows | Actor / tool | Artifact(s) | Classification | Limitations |
+|---|---|---|---|---|---|
+| M1-RUN-001 | Event-sourced run model: 13 states, 18 event types, transition table as data, replay is pure and deterministic, `SUCCEEDED` unreachable without a human approval bound to candidate SHA + evidence digest, rejection final | Tirion under Omega (T1 A1-A5); Cursor reviewed and mutation-tested | `m1/prompts/t1-*`, `m1/tirion-receipts/t1-*`, `m1/mutation/mutation-t1-final.json`, `m1/summaries/a*-*.summary.json` | VERIFIED | Mutation 54/59 killed, 5 survivors judged equivalent. Approval actor is attested, not authenticated. |
+| M1-LEDGER-001 | Append-only JSONL ledger: strict parser, validate-then-write, one `write` + `fsync`, torn-tail detection, idempotency by `eventId`, per-operation lock, real two-process races and SIGKILL tests | Tirion under Omega (T2 B1-B4) | `m1/prompts/t2-*`, `m1/tirion-receipts/t2-*`, `m1/mutation/mutation-t2*.json`, `m1/summaries/b*` | VERIFIED (process death) / UNKNOWN (power loss) | Not tamper-evident; single-writer assumption; the 3 `fsync` mutants are UNKNOWN; a kill inside one `write()` was not observed. |
+| M1-WORKFLOW-001 | Stub Omega workflow (real `OmegaRuntime` + `AgentWorkflowRunner`, tools only, no model) over the ledger; ledger is the authority, checkpoint is a hint; SIGKILL at 5 boundaries recovers to a state equal to an uninterrupted run; negative controls detect duplicate effects; restart cannot bypass approval | Tirion under Omega (T3/T4 C1, C2, D1) | `m1/prompts/t3-*`, `m1/tirion-receipts/t3-*`, `m1/mutation/mutation-t3*.json`, `m1/summaries/c*` | VERIFIED (stubs) | **No Tirion repair worker, no investigation, no real verification exists in M1.** Mutation 37/41 killed, 4 survivors judged equivalent. The effect store is a stand-in for an external idempotency key. |
+| M1-SEC-001 | Security review of 10 areas | Cursor (manual) | `m1/security-review.md` | VERIFIED with RESIDUALs | Approver authentication, tamper evidence, power-loss durability and lock races are residual risks. |
+| M1-VERIFY-001 | lint, typecheck, build, tests, coverage, `npm audit` at the final head | Cursor ran project scripts | `m1/verification/final.txt`, `m1/summaries/coverage.report.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI run yet. |
+
 ## Not evidenced yet (do not infer)
 
-Sonar/Vortex integration, any DawnOps run lifecycle, investigation, patch policy, independent verifier, human approval, morning report, scheduled or unattended operation. All are future milestones.
+Sonar/Vortex integration, investigation, patch policy, independent verifier, human approval, morning report, scheduled or unattended operation. All are future milestones.

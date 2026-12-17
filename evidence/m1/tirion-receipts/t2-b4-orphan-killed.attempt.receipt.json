@@ -1,0 +1,6 @@
+{
+  "label": "t2-b4-orphan-killed.attempt",
+  "kind": "archived attempt (not the final receipt)",
+  "status": "NO_PARSEABLE_RECEIPT",
+  "note": "Raw Omega receipt empty/unparseable (infrastructure failure, run archived in scratch). No claim is made about this attempt."
+}

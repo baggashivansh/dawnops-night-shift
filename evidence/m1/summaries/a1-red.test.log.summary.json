@@ -1,0 +1,40 @@
+{
+  "totals": [
+    "# tests 36",
+    "# suites 0",
+    "# pass 11",
+    "# fail 25",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0",
+    "# duration_ms 214.125459"
+  ],
+  "failingTopLevel": [
+    "BLOCKED is resumable; FAILED is terminal with a distinct reason",
+    "BLOCKED round-trip restores all context including in-flight step and candidate",
+    "SUCCEEDED is unreachable without HUMAN_APPROVED",
+    "approval and rejection must match both verified candidate and evidence",
+    "attempts cannot skip, repeat, finish out of turn or exceed maxAttempts",
+    "breadth-first reachability: latest pass binds success, review follows pass, terminals absorb",
+    "duplicate eventId even from a nonadjacent event is not idempotent append",
+    "empty history, wrong first event and repeated creation fail visibly",
+    "every illegal pair in 13 states \u00d7 18 events fails",
+    "every legal transition succeeds",
+    "exactly four human event types; reserved actors cannot spoof them",
+    "invalid formats, ranges, oversized events and non-calendar timestamps",
+    "machine-only path ends at AWAITING_REVIEW with no decision",
+    "missing, extra and wrongly typed envelope, signal and payload fields",
+    "new run begins in QUEUED",
+    "ordering: start at one, no gap, duplicate sequence, regression or mixed runId",
+    "rejection never leads to success",
+    "replay is deterministic and equals incremental application",
+    "secret-shaped values rejected even in nested or otherwise invalid strings",
+    "snapshots are deeply frozen, independent of input and subsequent events",
+    "terminal states never accept any event",
+    "unknown event type, including synthetic AWAITING_REVIEW, is never ignored",
+    "valid schemas, leap day, identifier and budget boundaries",
+    "verification failure clears candidate; after retry B, approval for A fails",
+    "verification start and results bind attempt and SHA"
+  ],
+  "failingTopLevelCount": 25
+}

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "W01",
+    "name": "halted ignores AWAITING_REVIEW",
+    "result": "KILLED(timeout)"
+  },
+  {
+    "id": "W02",
+    "name": "halted ignores BLOCKED",
+    "result": "KILLED"
+  },
+  {
+    "id": "W03",
+    "name": "halted ignores terminal",
+    "result": "KILLED(timeout)"
+  },
+  {
+    "id": "W04",
+    "name": "create: input mismatch not detected (ref)",
+    "result": "KILLED"
+  },
+  {
+    "id": "W05",
+    "name": "create: maxAttempts mismatch not detected",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W06",
+    "name": "blocked ordinal dropped",
+    "result": "KILLED"
+  },
+  {
+    "id": "W07",
+    "name": "terminal does not skip when halted",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W08",
+    "name": "invalid terminal not converted to FAILED",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W09",
+    "name": "stage exception rethrown instead of blocked",
+    "result": "KILLED"
+  },
+  {
+    "id": "W10",
+    "name": "effect cache bypassed (always produce)",
+    "result": "KILLED"
+  },
+  {
+    "id": "W11",
+    "name": "ledger-rejected output not failed",
+    "result": "KILLED"
+  },
+  {
+    "id": "W12",
+    "name": "investigation skip check removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W13",
+    "name": "plan skip check removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W14",
+    "name": "clean not distinguished",
+    "result": "KILLED"
+  },
+  {
+    "id": "W15",
+    "name": "escalate becomes blocked",
+    "result": "KILLED"
+  },
+  {
+    "id": "W16",
+    "name": "plan failure becomes blocked",
+    "result": "KILLED"
+  },
+  {
+    "id": "W17",
+    "name": "attempts bound off-by-one",
+    "result": "KILLED"
+  },
+  {
+    "id": "W18",
+    "name": "attempt counter ignores inFlight",
+    "result": "KILLED"
+  },
+  {
+    "id": "W19",
+    "name": "verify uses stale candidate attempt",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W20",
+    "name": "verify passes without evidence binding attempt",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W21",
+    "name": "awaiting-review hook fires on resume too",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W22",
+    "name": "reachedReview ignores duplicate",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W23",
+    "name": "before-step hook skipped",
+    "result": "KILLED"
+  },
+  {
+    "id": "W24",
+    "name": "after-effect hook skipped",
+    "result": "KILLED"
+  },
+  {
+    "id": "W25",
+    "name": "after-step-started hook skipped",
+    "result": "KILLED"
+  },
+  {
+    "id": "W26",
+    "name": "implement failure treated as completion path",
+    "result": "KILLED"
+  },
+  {
+    "id": "R01",
+    "name": "reject uses approval event type",
+    "result": "KILLED"
+  },
+  {
+    "id": "R02",
+    "name": "resume ordinal constant",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "R03",
+    "name": "approve drops evidence digest binding",
+    "result": "KILLED"
+  },
+  {
+    "id": "O01",
+    "name": "checkpoint always usable",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "O02",
+    "name": "checkpoint skipping ahead allowed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "O03",
+    "name": "checkpoint fingerprint ignored",
+    "result": "KILLED"
+  },
+  {
+    "id": "O04",
+    "name": "checkpoint never removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "O05",
+    "name": "checkpoint never used",
+    "result": "KILLED"
+  },
+  {
+    "id": "O06",
+    "name": "step failure swallowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "E01",
+    "name": "effect cache lookup removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "E02",
+    "name": "effect receipt never written",
+    "result": "KILLED"
+  },
+  {
+    "id": "E03",
+    "name": "duplicate receipt key allowed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "E04",
+    "name": "blocked results cached",
+    "result": "KILLED"
+  },
+  {
+    "id": "E05",
+    "name": "torn tail not truncated",
+    "result": "KILLED"
+  },
+  {
+    "id": "K01",
+    "name": "checkpoint run-id binding removed",
+    "result": "SURVIVED"
+  }
+]

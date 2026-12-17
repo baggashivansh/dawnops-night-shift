@@ -1,0 +1,28 @@
+# M1 security review (run model, ledger, stub workflow)
+
+Reviewer: Cursor (manual review of the final diff plus adversarial tests; the `security-review` subagent was not used). Author of the code under review: Tirion under Omega. The reviewer did not author `src/` or `test/`. Scope: `src/run/`, `src/ledger/`, `src/workflow/` at the final M1 head recorded in `evidence/m1/verification/final.txt`.
+
+Classification key: VERIFIED = a test in the repo exercises it and passed; INFERRED = from code reading only; RESIDUAL = accepted, documented limitation.
+
+| # | Area | Result | Evidence / reasoning |
+|---|---|---|---|
+| 1 | Path traversal | VERIFIED | `runId` is validated with `isRunId` (strict pattern) before any path is built (ledger, lock, checkpoint). Ledger layout `<root>/<runId>/events.jsonl`. Tests in `test/unit/ledger/safety.test.ts`, `adversarial.test.ts`, and `test/unit/workflow/*` (checkpoint ids). Effect-store and ledger *roots* are caller-supplied trusted paths. |
+| 2 | Untrusted JSON | VERIFIED | Ledger: strict parser (fatal UTF-8, no BOM, canonical compact-JSON round trip, own-property schema checks, Proxy/getter rejection). Checkpoint hints and effect receipts: strict UTF-8/JSON, `__proto__`/`constructor`/`prototype` keys rejected in hints, shape-validated, canonical round trip. Bad hint => ignored (`null`), bad effect store => `EFFECT_STORE_CORRUPT`, bad ledger => visible `LedgerError`. |
+| 3 | Oversized events | VERIFIED | 8192-byte event cap, 1000 events/run, 8 MiB per ledger and effect file, 1 MiB per hint/effect line. Tests cover each boundary (see `jsonl.test.ts`, `effects.test.ts`). |
+| 4 | Malformed JSONL | VERIFIED | Every malformed shape fails with a typed code; a torn final line is reported as `TORN_TAIL` and removed only by explicit `recover()`. A *middle* malformed line is fatal, never skipped. Effect store: torn tail ignored and discarded before append, never completed. |
+| 5 | Event injection | VERIFIED (guardrail) | Human event types are appendable only through `appendHuman`; machine path rejects them; workflow code never calls `appendHuman` and `review.ts` never calls `appendMachine`. Machine-supplied reason codes that the schema rejects become `RUN_FAILED STAGE_OUTPUT_INVALID` with no stage text persisted (gap test G2). This is a code-path guardrail, not an authentication boundary (see 6). |
+| 6 | Approval spoofing | RESIDUAL | `actor` is *attested, not authenticated*; reserved machine names are rejected for human events. Anyone with write access to the ledger directory can append a schema-valid forged `HUMAN_APPROVED` and replay will honour it. The ledger is not tamper-evident (no hash chain, no signature). M1 claims only: the *workflow* cannot reach `SUCCEEDED`, and an approval cannot be bound to the wrong candidate. Authentication of the approver is future work. |
+| 7 | Candidate mismatch | VERIFIED | Approval must carry the `candidateSha` AND `evidenceDigest` of the current `VERIFICATION_PASSED`; either mismatch => `CANDIDATE_MISMATCH`, ledger unchanged. Real-process test: `test/unit/recovery/approval.test.ts`. |
+| 8 | Concurrent writers | VERIFIED + RESIDUAL | Per-operation `O_EXCL` lock file with `{pid, token}`; real two-process races in `test/unit/ledger/concurrency.test.ts`. Residual: stale-lock takeover race, PID reuse, and parent-directory swap / hard links are documented in `src/ledger/README.md`; single-writer is an operating assumption, not a distributed lock. The effect store serialises in-process only and must be private per run. |
+| 9 | Partial final line | VERIFIED (simulated) | Torn tails are produced by direct file manipulation. A real SIGKILL cannot interrupt one `write()` syscall, so a kill *mid-write* was NOT observed (UNKNOWN on real hardware). Kills at the 5 workflow boundaries were real. |
+| 10 | Secret leakage | VERIFIED (shape-based) | Secret-shaped values (GitHub tokens, `sk-`, AWS key ids, PEM, JWT) are rejected in every ledger field; events have no free-text fields; effect receipts hold only digests/codes; stage exceptions are reduced to fixed reason codes. A shape detector cannot find arbitrary secrets: it is defence in depth, not a guarantee. Evidence directory scanned for token shapes: only pattern *descriptions* in prompts matched, no values. |
+
+## Additional findings (no code changes required for M1)
+
+- **F-1 (INFO)** Omega 1.3.0 emits a "missing tool journal" runtime warning for tool steps. The workflow does not rely on an Omega tool journal: the ledger and the effect store are the authority and the checkpoint is only a hint. This is the same finding as M0-SPIKE-004.
+- **F-2 (INFO)** `CheckpointStore.save` uses a temp file + rename; a SIGKILL between the two leaves a stray `<uuid>.tmp` in the hint directory. It is never read and is harmless, but is not garbage-collected.
+- **F-3 (RESIDUAL)** Durability: acknowledged events survive process death (SIGKILL). Surviving power loss depends on the filesystem; macOS `fsync` does not force a platter flush and Node exposes no `F_FULLFSYNC`. The three `fsync` calls were mutation-tested as UNKNOWN: no test can distinguish them from missing without power loss.
+- **F-4 (RESIDUAL)** `replay` accepts a caller-supplied array; an array-level `Proxy` is not rejected (element-level Proxies are). The ledger always passes its own parsed array, so the production path is not affected.
+- **F-5 (INFO)** Effect keys are not scoped by run id (`investigate`, `plan`, `implement:<n>`, `verify:<n>`): the contract requires one private effect file per run. Sharing a file across runs would reuse another run's results. Documented in `src/workflow/README.md`; not enforced.
+
+No HIGH or MEDIUM defect was found that is not listed above.

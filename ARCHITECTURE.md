@@ -135,7 +135,8 @@ Structured, redacted JSON logging with run/job/attempt IDs; every state transiti
 | Doctor/preflight (capability report, no secrets) | IMPLEMENTED in M0 (`npm run doctor`); evidence in `evidence/m0/verification/` |
 | Omega→Tirion supervised invocation (minimal HOME, fail-closed) | Spike PASSED in M0 (`evidence/m0/omega-tirion-spike/`); not product code |
 | Omega checkpoint/resume after SIGKILL | Spike PASSED in M0 (`evidence/m0/omega-resume-spike/`); in-flight step re-runs; not product code |
-| Run record + state machine | PLANNED (M1) |
+| Run record + state machine + durable JSONL ledger | IMPLEMENTED in M1 (`src/run/`, `src/ledger/`); evidence `evidence/m1/`; ledger is authoritative, state derived by replay, `SUCCEEDED` requires a human approval event bound to candidate SHA + evidence digest; not tamper-evident, approver not authenticated |
+| Stub Omega workflow + crash recovery (no Tirion) | IMPLEMENTED in M1 (`src/workflow/`); SIGKILL at 5 boundaries vs uninterrupted golden run; deterministic stubs only |
 | Deterministic investigator + fixture | PLANNED (M2) |
 | Tirion repair adapter + patch policy | PLANNED (M3) |
 | Independent verifier + evidence bundle | PLANNED (M3/M4) |

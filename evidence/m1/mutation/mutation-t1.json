@@ -1,0 +1,297 @@
+[
+  {
+    "id": "T01",
+    "name": "attempt budget off-by-one",
+    "result": "KILLED"
+  },
+  {
+    "id": "T02",
+    "name": "attempt must be exactly next",
+    "result": "KILLED"
+  },
+  {
+    "id": "T03",
+    "name": "start allowed with pending candidate",
+    "result": "KILLED"
+  },
+  {
+    "id": "T04",
+    "name": "start allowed while in flight",
+    "result": "KILLED"
+  },
+  {
+    "id": "T05",
+    "name": "approval ignores evidence digest",
+    "result": "KILLED"
+  },
+  {
+    "id": "T06",
+    "name": "approval ignores candidate sha",
+    "result": "KILLED"
+  },
+  {
+    "id": "T07",
+    "name": "verification ignores attempt binding",
+    "result": "KILLED"
+  },
+  {
+    "id": "T08",
+    "name": "verification ignores sha binding",
+    "result": "KILLED"
+  },
+  {
+    "id": "T09",
+    "name": "approval allowed from VERIFYING",
+    "result": "KILLED"
+  },
+  {
+    "id": "T10",
+    "name": "rejection becomes SUCCEEDED",
+    "result": "KILLED"
+  },
+  {
+    "id": "T11",
+    "name": "approval binding removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "T12",
+    "name": "rejection binding removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "T13",
+    "name": "finish does not mark terminal",
+    "result": "KILLED"
+  },
+  {
+    "id": "T14",
+    "name": "finish keeps in-flight marker",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "T15",
+    "name": "BLOCK not allowed from QUEUED",
+    "result": "KILLED"
+  },
+  {
+    "id": "T16",
+    "name": "ESCALATE allowed from QUEUED",
+    "result": "KILLED"
+  },
+  {
+    "id": "T17",
+    "name": "FAIL allowed from BLOCKED",
+    "result": "KILLED"
+  },
+  {
+    "id": "T18",
+    "name": "CANCEL not allowed from AWAITING_REVIEW",
+    "result": "KILLED"
+  },
+  {
+    "id": "T19",
+    "name": "CANCEL allowed from SUCCEEDED",
+    "result": "KILLED"
+  },
+  {
+    "id": "T20",
+    "name": "resume does not clear block",
+    "result": "KILLED"
+  },
+  {
+    "id": "T21",
+    "name": "verification failure keeps candidate",
+    "result": "KILLED"
+  },
+  {
+    "id": "T22",
+    "name": "pass keeps in-flight",
+    "result": "KILLED"
+  },
+  {
+    "id": "T23",
+    "name": "implementing guard ignores attempt",
+    "result": "KILLED"
+  },
+  {
+    "id": "T24",
+    "name": "implementing guard ignores step",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "T25",
+    "name": "plan without completed investigation",
+    "result": "KILLED"
+  },
+  {
+    "id": "T26",
+    "name": "investigating guard always true",
+    "result": "KILLED"
+  },
+  {
+    "id": "T27",
+    "name": "investigation completed flag not set",
+    "result": "KILLED"
+  },
+  {
+    "id": "T28",
+    "name": "attemptsStarted not recorded",
+    "result": "KILLED"
+  },
+  {
+    "id": "T29",
+    "name": "verification start without candidate",
+    "result": "KILLED"
+  },
+  {
+    "id": "T30",
+    "name": "guard result inverted",
+    "result": "KILLED"
+  },
+  {
+    "id": "T31",
+    "name": "RUN_CREATED accepted when run exists",
+    "result": "KILLED"
+  },
+  {
+    "id": "T32",
+    "name": "event accepted without a run",
+    "result": "KILLED"
+  },
+  {
+    "id": "T33",
+    "name": "decision actor not recorded",
+    "result": "KILLED"
+  },
+  {
+    "id": "T34",
+    "name": "decision timestamp not recorded",
+    "result": "KILLED"
+  },
+  {
+    "id": "S01",
+    "name": "runId mismatch ignored",
+    "result": "KILLED"
+  },
+  {
+    "id": "S02",
+    "name": "sequence gaps allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "S03",
+    "name": "duplicate eventId ignored",
+    "result": "KILLED"
+  },
+  {
+    "id": "S04",
+    "name": "state not frozen",
+    "result": "KILLED"
+  },
+  {
+    "id": "S05",
+    "name": "nested values not frozen",
+    "result": "KILLED"
+  },
+  {
+    "id": "S06",
+    "name": "empty history returns null",
+    "result": "KILLED"
+  },
+  {
+    "id": "S07",
+    "name": "state aliasing: no structuredClone",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "E01",
+    "name": "attempt may be zero",
+    "result": "KILLED"
+  },
+  {
+    "id": "E02",
+    "name": "maxAttempts upper bound off-by-one",
+    "result": "KILLED"
+  },
+  {
+    "id": "E03",
+    "name": "reserved actor 'workflow' allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "E04",
+    "name": "reserved actors case-sensitive",
+    "result": "KILLED"
+  },
+  {
+    "id": "E05",
+    "name": "sha length 63 accepted",
+    "result": "KILLED"
+  },
+  {
+    "id": "E06",
+    "name": "timestamp calendar round-trip removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "E07",
+    "name": "extra keys allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "E08",
+    "name": "own-property check removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "E09",
+    "name": "unknown type via prototype chain",
+    "result": "KILLED"
+  },
+  {
+    "id": "E10",
+    "name": "RUN_RESUMED not human-only",
+    "result": "KILLED"
+  },
+  {
+    "id": "E11",
+    "name": "secret check disabled",
+    "result": "KILLED"
+  },
+  {
+    "id": "E12",
+    "name": "schemaVersion accepts 2",
+    "result": "KILLED"
+  },
+  {
+    "id": "E13",
+    "name": "accessor properties accepted",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "E14",
+    "name": "event size limit disabled",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "E15",
+    "name": "secret precedence after format checks",
+    "result": "KILLED"
+  },
+  {
+    "id": "E16",
+    "name": "secret threshold sk- lowered",
+    "result": "KILLED"
+  },
+  {
+    "id": "E17",
+    "name": "secret threshold ghp raised",
+    "result": "KILLED"
+  },
+  {
+    "id": "E18",
+    "name": "secret left boundary removed",
+    "result": "KILLED"
+  }
+]

@@ -1,6 +1,6 @@
 # progress.md — single source of project handoff
 
-Last recorded: 2026-12-17 (IST) — see "Phase 2 — M0 execution". Maintainer: owner-designated coordinator (not yet assigned). Status: **M0 (repository foundation, runtime baseline, Omega/Tirion + crash/resume spikes, TypeScript scaffold with `doctor`) executed under owner approval O1–O7. STOPPED after M0; Regression Night Watch (M1+) NOT started.** Older "implementation locked" statements below are historical Dec 15/17-morning records. This file records observed state, not aspirations. Do not mark a task done without exact evidence. Coordinator alone edits this shared file; concurrent workers send handoff notes.
+Last recorded: 2026-12-17 (IST) — see "Phase 2 — M0 execution". Maintainer: owner-designated coordinator (not yet assigned). Status: **M1 (run model, JSONL ledger, stub Omega workflow, SIGKILL recovery) implemented and verified on branch `m1-run-model`; STOPPED, M2 NOT started.** Earlier: **M0 (repository foundation, runtime baseline, Omega/Tirion + crash/resume spikes, TypeScript scaffold with `doctor`) executed under owner approval O1–O7. STOPPED after M0; Regression Night Watch (M1+) NOT started.** Older "implementation locked" statements below are historical Dec 15/17-morning records. This file records observed state, not aspirations. Do not mark a task done without exact evidence. Coordinator alone edits this shared file; concurrent workers send handoff notes.
 
 ## Current snapshot
 - Product: DawnOps. Proposed slug: `dawnops`. Tagline: Find tomorrow’s failures tonight.
@@ -513,6 +513,28 @@ Backlog: T01 (repo/license/pins/doctor) DONE except Sonar project + Vortex (defe
 4. Tirion launcher module (disposable tight HOME, fixed argv, receipts, fail-closed on auth/quota) as a separate task after 1–3 pass.
 Task contract for the first M1 task (proposed): **M1-T1 state machine + approval boundary**; actor/tool: Tirion under Omega; base SHA `4715fba`; write allowlist `src/run/**`, `test/unit/run/**`; acceptance: exhaustive transition tests + zero-warning lint/typecheck + coverage of all guard branches; Cursor reviews, runs mutation checks, and verifies scope hashes. Sonar/Vortex remain out of the critical path until M3 passes.
 Owner decisions needed for M1: (a) approve M1 scope above; (b) storage choice (default: JSONL/files first, SQLite only if `node:sqlite` is verified stable); (c) what to do with the old `DawnOps` repo.
+
+## Phase 3 — M1 execution (2026-12-17, IST afternoon/evening)
+
+Task IDs: M1-T1 state machine; M1-T2 ledger + replay; M1-T3 stub Omega workflow; M1-T4 real-ledger restart/recovery. Branch `m1-run-model`, base SHA `bc4b5609732a94546210d984dcc85a69f31d93df` (`origin/main`). Nothing pushed yet. Actors: Tirion 0.4.0.980 under Omega 1.3.0 authored all of `src/{run,ledger,workflow}` and `test/unit/{run,ledger,workflow,recovery}`; Cursor reviewed, mutation-tested, verified scope/test hashes, wrote harnesses, evidence and docs. Method per task: red tests (Tirion) -> independent review -> green implementation (Tirion) -> independent verification (scope check, test hash diff, lint/typecheck/build/tests) -> mutation testing -> regression-first fixes.
+
+Commits (code): `830d091` scope-check harness; `ca3e4cc`/`62a8fa5`/`19430b9`/`1dc610f` T1; `d2ba5a8`/`862cb31`/`2906375`/`cce52ed` T2; `691d8d4` omega-core 1.3.0 dependency; `528183a` T3/T4 red; `bf50c96` T3/T4 green; `36ba995` workflow mutation-gap tests.
+
+Result: 261 tests green; lint (0 warnings), typecheck, build, `npm audit` (0 vulnerabilities) all exit 0; recovery suite run 3x green. Mutation: run model 54/59, ledger 36/48, workflow 37/41 killed; all survivors classified (see `evidence/m1/README.md`); the three `fsync` survivors are UNKNOWN. Security review: `evidence/m1/security-review.md`.
+
+Decisions made inside M1 (reviewable): JSONL ledger authoritative with state derived by replay; 18 event types and no `AWAITING_REVIEW` event (derived from `VERIFICATION_PASSED`); approval binds `candidateSha` AND `evidenceDigest`; checkpoint is a hint, ledger is authority; effect store is a per-run stand-in for an external idempotency key.
+
+Deviations (honest): (1) A3 overlapping Tirion run after an approval-card UI error; first run's Omega receipt overwritten; state re-derived independently. (2) B4 orphaned Tirion started by the same UI error, killed. (3) Omega reported `failed` for A1/A4/B1/C1 with valid deliverables. (4) A1 first launch lost to a `nohup` launch (infra failure). (5) Cursor-authored non-product artifacts: scope-check harness, mutation harness, dependency install/pin, prompts, evidence, docs. (6) SIGKILL tests do not interrupt a single `write()`; torn tails are simulated. (7) M0 carry-over: Node 26 reinstall, repo-name collision.
+
+Limitations: single machine; stubs only (no Tirion repair worker, no investigator, no real verifier); approver identity is attested, not authenticated; ledger not tamper-evident; power-loss durability UNKNOWN; no CI; Sonar/Vortex not started (by decision D23).
+
+### Handoff (AGENTS.md section 8)
+- Task: M1-T1..T4. Actor: Tirion (implementation), Cursor (review/verification). Status: verified, STOPPED.
+- Base SHA `bc4b5609732a94546210d984dcc85a69f31d93df`; head SHA: see `evidence/m1/verification/final.txt` and the final report (documentation commit follows `36ba995`).
+- Worktree: main checkout `<REPO>`, branch `m1-run-model` (no extra worktrees).
+- Verified commands: `evidence/m1/verification/final.txt`. NOT RUN: Sonar/Vortex, CI, push/PR/merge.
+- Budget: ChatGPT-plan quota only (subscription billing); no purchases.
+- Owner decisions needed: approve pushing `m1-run-model` and fast-forwarding `main`; approve M2 scope.
 
 ## Handoff template (append per completed/blocked task)
 

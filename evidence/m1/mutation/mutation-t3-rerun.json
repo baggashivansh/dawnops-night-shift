@@ -1,0 +1,72 @@
+[
+  {
+    "id": "W05",
+    "name": "create: maxAttempts mismatch not detected",
+    "result": "KILLED"
+  },
+  {
+    "id": "W07",
+    "name": "terminal does not skip when halted",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W08",
+    "name": "invalid terminal not converted to FAILED",
+    "result": "KILLED"
+  },
+  {
+    "id": "W12",
+    "name": "investigation skip check removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "W13",
+    "name": "plan skip check removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "W19",
+    "name": "verify uses stale candidate attempt",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "W20",
+    "name": "verify passes without evidence binding attempt",
+    "result": "KILLED"
+  },
+  {
+    "id": "W21",
+    "name": "awaiting-review hook fires on resume too",
+    "result": "KILLED"
+  },
+  {
+    "id": "W22",
+    "name": "reachedReview ignores duplicate",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "R02",
+    "name": "resume ordinal constant",
+    "result": "KILLED"
+  },
+  {
+    "id": "O01",
+    "name": "checkpoint always usable",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "O02",
+    "name": "checkpoint skipping ahead allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "E03",
+    "name": "duplicate receipt key allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "K01",
+    "name": "checkpoint run-id binding removed",
+    "result": "KILLED"
+  }
+]

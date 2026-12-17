@@ -1,0 +1,39 @@
+{
+  "label": "t1-a3-run2-verify-only.attempt",
+  "kind": "archived attempt (not the final receipt)",
+  "runner": "omega subagent run --command tirion (minimal disposable HOME: tight variant)",
+  "omegaStatus": "succeeded",
+  "omegaCode": null,
+  "workerStatus": "succeeded",
+  "workerExitCode": 0,
+  "startedAt": "2026-12-17T08:42:36.898Z",
+  "endedAt": "2026-12-17T08:45:09.666Z",
+  "durationMs": 152774,
+  "timedOut": false,
+  "cancelled": false,
+  "omegaSubagentSessionId": "subagent_session_43d0deda-71bf-491a-a4aa-c146386e1cba",
+  "tirion": {
+    "session_id": "sess_712e33595c01a708",
+    "outcome": "completed",
+    "exit_classification": "success",
+    "stop_reason": "end_turn",
+    "sandbox_degraded": false,
+    "approval_bypass": false,
+    "tools": {
+      "calls": 6,
+      "successes": 4,
+      "errors": 1,
+      "denials": 0
+    },
+    "permissions": {
+      "mode": "fail-on-ask",
+      "auto_approved": 0,
+      "denied": 0
+    },
+    "model_steps": 7,
+    "provider": "openai_codex",
+    "model": "gpt-6.3-astra",
+    "billing": "subscription"
+  },
+  "note": "Derived by Cursor from the raw Omega receipt (retained in scratch). Omega may report failed/incomplete while the deliverable is valid; the independent verification is authoritative."
+}

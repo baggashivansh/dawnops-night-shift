@@ -1,0 +1,27 @@
+[
+  {
+    "id": "L02",
+    "name": "idempotency ignores type",
+    "result": "KILLED"
+  },
+  {
+    "id": "L14",
+    "name": "run dir created for any event type",
+    "result": "KILLED"
+  },
+  {
+    "id": "L16",
+    "name": "recover on missing file returns clean",
+    "result": "KILLED"
+  },
+  {
+    "id": "K02",
+    "name": "EPERM treated as dead",
+    "result": "KILLED"
+  },
+  {
+    "id": "K05",
+    "name": "release ownership check removed",
+    "result": "KILLED"
+  }
+]

@@ -1,0 +1,289 @@
+[
+ {
+  "id": "W01",
+  "name": "halted ignores AWAITING_REVIEW",
+  "file": "src/workflow/steps.ts",
+  "from": " || state.status === 'AWAITING_REVIEW';",
+  "to": ";"
+ },
+ {
+  "id": "W02",
+  "name": "halted ignores BLOCKED",
+  "file": "src/workflow/steps.ts",
+  "from": " || state.status === 'BLOCKED'",
+  "to": ""
+ },
+ {
+  "id": "W03",
+  "name": "halted ignores terminal",
+  "file": "src/workflow/steps.ts",
+  "from": "return state.terminal || ",
+  "to": "return "
+ },
+ {
+  "id": "W04",
+  "name": "create: input mismatch not detected (ref)",
+  "file": "src/workflow/steps.ts",
+  "from": "|| state.signal.ref !== input.signal.ref",
+  "to": ""
+ },
+ {
+  "id": "W05",
+  "name": "create: maxAttempts mismatch not detected",
+  "file": "src/workflow/steps.ts",
+  "from": "state.maxAttempts !== input.maxAttempts || ",
+  "to": ""
+ },
+ {
+  "id": "W06",
+  "name": "blocked ordinal dropped",
+  "file": "src/workflow/steps.ts",
+  "from": "const ordinal = type === 'RUN_BLOCKED' ? `:${String(context(history).blockCycles + 1)}` : '';",
+  "to": "const ordinal = '';"
+ },
+ {
+  "id": "W07",
+  "name": "terminal does not skip when halted",
+  "file": "src/workflow/steps.ts",
+  "from": "if (halted(history.state)) return;\n    const ordinal",
+  "to": "const ordinal"
+ },
+ {
+  "id": "W08",
+  "name": "invalid terminal not converted to FAILED",
+  "file": "src/workflow/steps.ts",
+  "from": "if (!(error instanceof LedgerError && error.code === 'EVENT_REJECTED')) throw error;\n      await append('terminal:RUN_FAILED'",
+  "to": "throw error;\n      await append('terminal:RUN_FAILED'"
+ },
+ {
+  "id": "W09",
+  "name": "stage exception rethrown instead of blocked",
+  "file": "src/workflow/steps.ts",
+  "from": "return { outcome: 'blocked' as const, reasonCode: 'STAGE_ERROR' };",
+  "to": "throw error;"
+ },
+ {
+  "id": "W10",
+  "name": "effect cache bypassed (always produce)",
+  "file": "src/workflow/steps.ts",
+  "from": "const result = await effects.perform(key, async () => {",
+  "to": "const result = await ((_k: string, p: () => Promise<any>) => p())(key, async () => {"
+ },
+ {
+  "id": "W11",
+  "name": "ledger-rejected output not failed",
+  "file": "src/workflow/steps.ts",
+  "from": "if (!(error instanceof LedgerError && error.code === 'EVENT_REJECTED')) throw error;\n      return terminal('RUN_FAILED', 'STAGE_OUTPUT_INVALID');",
+  "to": "throw error;"
+ },
+ {
+  "id": "W12",
+  "name": "investigation skip check removed",
+  "file": "src/workflow/steps.ts",
+  "from": "if (halted(history.state) || history.state.investigationCompleted) return;",
+  "to": "if (halted(history.state)) return;"
+ },
+ {
+  "id": "W13",
+  "name": "plan skip check removed",
+  "file": "src/workflow/steps.ts",
+  "from": "if (halted(history.state) || history.state.planDigest) return;",
+  "to": "if (halted(history.state)) return;"
+ },
+ {
+  "id": "W14",
+  "name": "clean not distinguished",
+  "file": "src/workflow/steps.ts",
+  "from": "const clean = r.outcome === 'clean';",
+  "to": "const clean = false;"
+ },
+ {
+  "id": "W15",
+  "name": "escalate becomes blocked",
+  "file": "src/workflow/steps.ts",
+  "from": "if (r.outcome === 'escalate') return terminal('RUN_ESCALATED', r.reasonCode);",
+  "to": "if (r.outcome === 'escalate') return terminal('RUN_BLOCKED', r.reasonCode);"
+ },
+ {
+  "id": "W16",
+  "name": "plan failure becomes blocked",
+  "file": "src/workflow/steps.ts",
+  "from": "terminal(r.outcome === 'blocked' ? 'RUN_BLOCKED' : 'RUN_FAILED', r.reasonCode)",
+  "to": "terminal('RUN_BLOCKED', r.reasonCode)"
+ },
+ {
+  "id": "W17",
+  "name": "attempts bound off-by-one",
+  "file": "src/workflow/steps.ts",
+  "from": "if (attempt > state.maxAttempts)",
+  "to": "if (attempt >= state.maxAttempts)"
+ },
+ {
+  "id": "W18",
+  "name": "attempt counter ignores inFlight",
+  "file": "src/workflow/steps.ts",
+  "from": "state.attemptsStarted + (state.inFlight ? 0 : 1)",
+  "to": "state.attemptsStarted + 1"
+ },
+ {
+  "id": "W19",
+  "name": "verify uses stale candidate attempt",
+  "file": "src/workflow/steps.ts",
+  "from": "await verify(history, state.candidate.attempt, state.candidate.sha);",
+  "to": "await verify(history, state.attemptsStarted, state.candidate.sha);"
+ },
+ {
+  "id": "W20",
+  "name": "verify passes without evidence binding attempt",
+  "file": "src/workflow/steps.ts",
+  "from": "await complete(key, 'passed', { type: 'VERIFICATION_PASSED', payload: { ...binding, evidenceDigest: r.evidenceDigest } });",
+  "to": "await complete(key, 'passed', { type: 'VERIFICATION_PASSED', payload: { ...binding, evidenceDigest: 'a'.repeat(64) } });"
+ },
+ {
+  "id": "W21",
+  "name": "awaiting-review hook fires on resume too",
+  "file": "src/workflow/steps.ts",
+  "from": "&& reachedReview)",
+  "to": ")"
+ },
+ {
+  "id": "W22",
+  "name": "reachedReview ignores duplicate",
+  "file": "src/workflow/steps.ts",
+  "from": "=== 'AWAITING_REVIEW' && !result.duplicate;",
+  "to": "=== 'AWAITING_REVIEW';"
+ },
+ {
+  "id": "W23",
+  "name": "before-step hook skipped",
+  "file": "src/workflow/steps.ts",
+  "from": "await hooks?.at('before-step', key);",
+  "to": ""
+ },
+ {
+  "id": "W24",
+  "name": "after-effect hook skipped",
+  "file": "src/workflow/steps.ts",
+  "from": "await hooks?.at('after-effect', key);",
+  "to": ""
+ },
+ {
+  "id": "W25",
+  "name": "after-step-started hook skipped",
+  "file": "src/workflow/steps.ts",
+  "from": "await hooks?.at('after-step-started', key);",
+  "to": ""
+ },
+ {
+  "id": "W26",
+  "name": "implement failure treated as completion path",
+  "file": "src/workflow/steps.ts",
+  "from": "if (r.outcome === 'failed') return complete(key, 'failed', {\n      type: 'IMPLEMENTATION_FAILED'",
+  "to": "if (false) return complete(key, 'failed', {\n      type: 'IMPLEMENTATION_FAILED'"
+ },
+ {
+  "id": "R01",
+  "name": "reject uses approval event type",
+  "file": "src/workflow/review.ts",
+  "from": "type: 'HUMAN_REJECTED'",
+  "to": "type: 'HUMAN_APPROVED'"
+ },
+ {
+  "id": "R02",
+  "name": "resume ordinal constant",
+  "file": "src/workflow/review.ts",
+  "from": "`${id}:human:resumed:${String(blocks)}`",
+  "to": "`${id}:human:resumed:1`"
+ },
+ {
+  "id": "R03",
+  "name": "approve drops evidence digest binding",
+  "file": "src/workflow/review.ts",
+  "from": "payload: { actor, candidateSha, evidenceDigest } });\n\nexport const reject",
+  "to": "payload: { actor, candidateSha, evidenceDigest: '0'.repeat(64) } });\n\nexport const reject"
+ },
+ {
+  "id": "O01",
+  "name": "checkpoint always usable",
+  "file": "src/workflow/workflow.ts",
+  "from": "if (halted(state) || hint.graphFingerprint !== workflowGraphFingerprint(workflow)) return false;",
+  "to": "if (hint.graphFingerprint === '') return false;"
+ },
+ {
+  "id": "O02",
+  "name": "checkpoint skipping ahead allowed",
+  "file": "src/workflow/workflow.ts",
+  "from": "return index <= names.indexOf(required);",
+  "to": "return true;"
+ },
+ {
+  "id": "O03",
+  "name": "checkpoint fingerprint ignored",
+  "file": "src/workflow/workflow.ts",
+  "from": "|| hint.graphFingerprint !== workflowGraphFingerprint(workflow)",
+  "to": ""
+ },
+ {
+  "id": "O04",
+  "name": "checkpoint never removed",
+  "file": "src/workflow/workflow.ts",
+  "from": "await deps.checkpoints.remove(runId);",
+  "to": ""
+ },
+ {
+  "id": "O05",
+  "name": "checkpoint never used",
+  "file": "src/workflow/workflow.ts",
+  "from": "const checkpoint = history && hint && usable(hint, history.state) ? hint : null;",
+  "to": "const checkpoint = null;"
+ },
+ {
+  "id": "O06",
+  "name": "step failure swallowed",
+  "file": "src/workflow/workflow.ts",
+  "from": "if (failure) throw failure.error;",
+  "to": ""
+ },
+ {
+  "id": "E01",
+  "name": "effect cache lookup removed",
+  "file": "src/workflow/effects.ts",
+  "from": "if (seen.has(key)) return seen.get(key) as T;",
+  "to": ""
+ },
+ {
+  "id": "E02",
+  "name": "effect receipt never written",
+  "file": "src/workflow/effects.ts",
+  "from": "if ((await file.write(line)).bytesWritten !== line.length) throw new Error('SHORT_EFFECT_WRITE');",
+  "to": ""
+ },
+ {
+  "id": "E03",
+  "name": "duplicate receipt key allowed",
+  "file": "src/workflow/effects.ts",
+  "from": "|| seen.has(row.key)",
+  "to": ""
+ },
+ {
+  "id": "E04",
+  "name": "blocked results cached",
+  "file": "src/workflow/effects.ts",
+  "from": "if (!cacheable(key, result)) return result;",
+  "to": ""
+ },
+ {
+  "id": "E05",
+  "name": "torn tail not truncated",
+  "file": "src/workflow/effects.ts",
+  "from": "if (offset !== bytes.length) await file.truncate(offset);",
+  "to": ""
+ },
+ {
+  "id": "K01",
+  "name": "checkpoint run-id binding removed",
+  "file": "src/workflow/checkpoint.ts",
+  "from": "v.state.input.runId === id && ",
+  "to": ""
+ }
+]

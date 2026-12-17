@@ -1,0 +1,37 @@
+[
+  {
+    "id": "L02",
+    "name": "idempotency ignores type",
+    "file": "src/ledger/ledger.ts",
+    "from": "if (prior.type !== type || !isDeepStrictEqual(prior.payload, payload)) {",
+    "to": "if (!isDeepStrictEqual(prior.payload, payload)) {"
+  },
+  {
+    "id": "L14",
+    "name": "run dir created for any event type",
+    "file": "src/ledger/ledger.ts",
+    "from": "await prepareRun(root, dir, type === 'RUN_CREATED');",
+    "to": "await prepareRun(root, dir, true);"
+  },
+  {
+    "id": "L16",
+    "name": "recover on missing file returns clean",
+    "file": "src/ledger/ledger.ts",
+    "from": "if (recover) throw new LedgerError('LEDGER_NOT_FOUND');\n    return null;",
+    "to": "return null;"
+  },
+  {
+    "id": "K02",
+    "name": "EPERM treated as dead",
+    "file": "src/ledger/lock.ts",
+    "from": "if (hasCode(error, 'EPERM')) return false;",
+    "to": "if (hasCode(error, 'EPERM')) return true;"
+  },
+  {
+    "id": "K05",
+    "name": "release ownership check removed",
+    "file": "src/ledger/lock.ts",
+    "from": "if (current.ino !== ino || (expected && !expected.equals(current.bytes))) {",
+    "to": "if (false) {"
+  }
+]

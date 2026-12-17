@@ -23,7 +23,7 @@ DawnOps is **early**. Nothing below is claimed beyond what `progress.md` evidenc
 | Repository foundation, license, architecture, security policy | **Implemented** (M0) |
 | `doctor` capability/preflight report (no secrets printed) | **Implemented** (M0) |
 | Omega ⇄ Tirion supervision and Omega checkpoint/resume feasibility | **Experimental** — spike results in `progress.md` / `evidence/` |
-| Run lifecycle state machine, durable run ledger | Planned (M1) |
+| Run lifecycle state machine, durable JSONL run ledger, stub Omega workflow with SIGKILL recovery tests | **Implemented** (M1; stubs only, no repair; see `evidence/m1/`) |
 | Regression Night Watch: deterministic investigation on a synthetic fixture | Planned (M2) |
 | Tirion repair worker, patch policy gate, independent verification | Planned (M3) |
 | Evidence bundles, human approval command, morning report | Planned |
@@ -31,7 +31,7 @@ DawnOps is **early**. Nothing below is claimed beyond what `progress.md` evidenc
 | Scheduled ≥6 h unattended operation | Planned |
 | Tech Debt Night Crew, PR Babysitter | Not started (deferred until the first slice works end to end) |
 
-There is no working autonomous repair yet. Do not run DawnOps against anything but disposable, authorized, synthetic targets.
+There is no working autonomous repair yet: the M1 workflow runs deterministic stubs and contains no Tirion worker. Do not run DawnOps against anything but disposable, authorized, synthetic targets.
 
 ## How it works (design)
 
@@ -59,7 +59,7 @@ Input: an explicitly authorized synthetic target, immutable baseline and candida
 - **Omega** (`@future-agi/omega` CLI 1.3.0; library pins 1.3.0) — orchestration, checkpoints, supervision.
 - **Tirion** (0.4.0.980, ChatGPT subscription) — coding/repair worker and primary build tool for scored implementation.
 - **SonarQube Cloud / Vortex** — quality gate (planned; not yet integrated).
-- **Cursor** (auxiliary only, per the event FAQ) — repository cockpit: planning documents, configuration, command execution, review and spike harnesses. Which files are Cursor-authored versus Tirion-authored is recorded honestly in `progress.md`; Cursor output is never represented as Tirion output.
+- **Cursor** (auxiliary only, per the event FAQ) — repository cockpit: planning documents, configuration, command execution, review and spike harnesses. Which files are Cursor-authored versus Tirion-authored is recorded honestly in `progress.md`; Cursor output is never represented as Tirion output. In M1 every file under `src/` and `test/` was authored by Tirion under Omega supervision; Cursor wrote only the scope-check and mutation harnesses, prompts, the dependency pin, evidence and docs, and reviewed/verified (`evidence/m1/README.md`).
 
 No Google Gemini. No purchased model API credits. No scripted/`echo` models as repair evidence.
 

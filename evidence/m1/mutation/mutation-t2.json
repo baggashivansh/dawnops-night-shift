@@ -1,0 +1,242 @@
+[
+  {
+    "id": "L01",
+    "name": "human/machine path split removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "L02",
+    "name": "idempotency ignores type",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "L03",
+    "name": "idempotency ignores payload",
+    "result": "KILLED"
+  },
+  {
+    "id": "L04",
+    "name": "duplicate reported as new",
+    "result": "KILLED"
+  },
+  {
+    "id": "L05",
+    "name": "event cap off-by-one",
+    "result": "KILLED"
+  },
+  {
+    "id": "L06",
+    "name": "non-creation event on empty ledger allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "L07",
+    "name": "duplicates appended again",
+    "result": "KILLED"
+  },
+  {
+    "id": "L08",
+    "name": "torn tail not refused",
+    "result": "KILLED"
+  },
+  {
+    "id": "L09",
+    "name": "recover does not truncate",
+    "result": "KILLED"
+  },
+  {
+    "id": "L10",
+    "name": "recover truncates everything",
+    "result": "KILLED"
+  },
+  {
+    "id": "L11",
+    "name": "recover fsync removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "L12",
+    "name": "read torn retry condition inverted",
+    "result": "KILLED"
+  },
+  {
+    "id": "L13",
+    "name": "early creation validation removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "L14",
+    "name": "run dir created for any event type",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "L15",
+    "name": "run id validation removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "L16",
+    "name": "recover on missing file returns clean",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "L17",
+    "name": "replay failure not reported",
+    "result": "KILLED"
+  },
+  {
+    "id": "J01",
+    "name": "line limit off-by-one",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "J02",
+    "name": "line count limit off-by-one",
+    "result": "KILLED"
+  },
+  {
+    "id": "J03",
+    "name": "canonical form check removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "J04",
+    "name": "runId binding of lines removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "J05",
+    "name": "lenient UTF-8 decoding",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "J06",
+    "name": "BOM silently stripped",
+    "result": "KILLED"
+  },
+  {
+    "id": "J07",
+    "name": "total size limit off-by-one",
+    "result": "KILLED"
+  },
+  {
+    "id": "J08",
+    "name": "torn tail not reported",
+    "result": "KILLED"
+  },
+  {
+    "id": "J09",
+    "name": "serialization key order changed",
+    "result": "KILLED"
+  },
+  {
+    "id": "J10",
+    "name": "run error code dropped from corrupt",
+    "result": "KILLED"
+  },
+  {
+    "id": "J11",
+    "name": "serialization lacks newline",
+    "result": "KILLED"
+  },
+  {
+    "id": "F01",
+    "name": "group-writable root allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "F02",
+    "name": "O_NOFOLLOW dropped",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "F03",
+    "name": "pre-open regular-file check removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "F04",
+    "name": "post-open regular-file check removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "F05",
+    "name": "read size bound loosened",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "F06",
+    "name": "run dir symlink check removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "F07",
+    "name": "file fsync removed on append",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "F08",
+    "name": "dir fsync removed on append",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "F09",
+    "name": "ledger file mode widened",
+    "result": "KILLED"
+  },
+  {
+    "id": "F10",
+    "name": "run dir mode widened",
+    "result": "KILLED"
+  },
+  {
+    "id": "F11",
+    "name": "root dir mode widened",
+    "result": "KILLED"
+  },
+  {
+    "id": "F12",
+    "name": "relative root accepted",
+    "result": "KILLED"
+  },
+  {
+    "id": "K01",
+    "name": "dead pid never stale",
+    "result": "KILLED"
+  },
+  {
+    "id": "K02",
+    "name": "EPERM treated as dead",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "K03",
+    "name": "fresh unparsable lock immediately stale",
+    "result": "KILLED"
+  },
+  {
+    "id": "K04",
+    "name": "stale unlink recheck removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "K05",
+    "name": "release ownership check removed",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "K06",
+    "name": "lock token not required",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "K07",
+    "name": "lock file mode widened",
+    "result": "KILLED"
+  },
+  {
+    "id": "K08",
+    "name": "poll never waits (busy)",
+    "result": "SURVIVED"
+  }
+]
