@@ -157,7 +157,7 @@ function snapshot(input: unknown): unknown {
   return copy(input);
 }
 
-const secret = /gh[pousr]_|sk-|-----BEGIN|AKIA|eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/;
+const secret = /(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|AKIA[A-Z0-9]{16,})|-----BEGIN|eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/;
 
 export function validateEvent(input: unknown): RunEvent {
   let sequence: number | undefined;

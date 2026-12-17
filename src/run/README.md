@@ -4,7 +4,15 @@
 
 ## Envelope and event table
 
-Exactly `schemaVersion: 1`, `eventId`, `runId`, `sequence` (integer ≥1), `type`, `timestamp` (valid calendar UTC `YYYY-MM-DDTHH:MM:SS.mmmZ`), `payload`. Maximum 8192 UTF-8 bytes of JSON.stringify(event). Only own enumerable data fields are accepted, with exact keys at every level. Integer fields must be JavaScript safe integers. No free text, logs, prompts or model output. Reject secret-shaped strings anywhere (GitHub gh[pousr]_, sk-, three-part eyJ JWT, -----BEGIN, AKIA) as `SECRET_SHAPED_VALUE` before field format checks. Unknown string type: `UNKNOWN_EVENT_TYPE`; other schema errors: `MALFORMED_EVENT`.
+Exactly `schemaVersion: 1`, `eventId`, `runId`, `sequence` (integer ≥1), `type`, `timestamp` (valid calendar UTC `YYYY-MM-DDTHH:MM:SS.mmmZ`), `payload`. Maximum 8192 UTF-8 bytes of JSON.stringify(event). Only own enumerable data fields are accepted, with exact keys at every level. Integer fields must be JavaScript safe integers. No free text, logs, prompts or model output. Reject secret-shaped strings anywhere in the serialized event as `SECRET_SHAPED_VALUE` before type and field format checks. Unknown string type: `UNKNOWN_EVENT_TYPE`; other schema errors: `MALFORMED_EVENT`.
+
+The following prefixes must not be immediately preceded by `[A-Za-z0-9]`:
+
+- GitHub: `gh[pousr]_` followed by at least 30 `[A-Za-z0-9]` characters.
+- `sk-` followed by at least 20 `[A-Za-z0-9_-]` characters.
+- AWS: `AKIA` followed by at least 16 `[A-Z0-9]` characters.
+
+The PEM marker `-----BEGIN` and JWT pattern `eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+` match without a left boundary.
 
 | Field | Full match / constraint |
 |---|---|
