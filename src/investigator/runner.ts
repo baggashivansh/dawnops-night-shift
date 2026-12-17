@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 
 export interface RunSpec {
+  onSpawn?: (pid: number | undefined) => void;
   command: string; args: readonly string[]; cwd: string; timeoutMs: number;
   maxStdoutBytes: number; maxStderrBytes: number; env: Readonly<Record<string, string>>;
 }
@@ -23,6 +24,7 @@ export function runBounded(spec: RunSpec): Promise<RunResult> {
     const child = spawn(spec.command, runtimeArgs(spec), {
       shell: false, detached: true, cwd: spec.cwd, env: spec.env, stdio: ['ignore', 'pipe', 'pipe'],
     });
+    spec.onSpawn?.(child.pid);
     let failure: RunResult | undefined;
     function stop(result: RunResult) {
       if (failure) return;

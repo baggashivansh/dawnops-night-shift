@@ -110,6 +110,10 @@ export function makeSteps(deps: WorkflowDeps, id: string, input?: RunInput) {
   async function verify(history: ReadResult, attempt: number, candidateSha: string) {
     const key = `verify:${String(attempt)}`;
     const binding = { attempt, candidateSha };
+    if (deps.stopAt === 'VERIFYING') {
+      await append(`${key}:started`, { type: 'VERIFICATION_STARTED', payload: binding });
+      return;
+    }
     const r = await effect(key, { type: 'VERIFICATION_STARTED', payload: binding },
       () => stages.verify({ ...context(history, attempt), candidateSha }));
     if (r.outcome === 'blocked') return terminal('RUN_BLOCKED', r.reasonCode);

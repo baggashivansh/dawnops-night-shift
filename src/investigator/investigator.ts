@@ -39,7 +39,21 @@ export function createInvestigator(config: InvestigatorConfig): Stages['investig
   };
 }
 
-async function execute(config: InvestigatorConfig, dir: string) {
+type CheckConfig = Omit<InvestigatorConfig, 'now' | 'evidenceRoot'>;
+export async function runTrustedCheck(config: CheckConfig) {
+  const inspect = () => inspectFixture(config.fixturesRoot, config.fixtureName).catch(() => null);
+  const fixture = await inspect();
+  if (!fixture) return blocked('FIXTURE_INVALID');
+  const check = await execute(config, fixture.dir).catch(() => null);
+  if (!check) return blocked('RUNTIME_UNAVAILABLE');
+  const after = await inspect();
+  if (!after) return blocked('FIXTURE_INVALID');
+  if (after.dir !== fixture.dir || after.treeSha256 !== fixture.treeSha256) return blocked('FIXTURE_CHANGED');
+  const result = classify(check.result, check.sha256, fixture);
+  return 'reasonCode' in result ? result : { outcome: result.verdict };
+}
+
+async function execute(config: CheckConfig, dir: string) {
   const script = `./checks/checkout-total${extname(import.meta.filename)}`;
   const check = await realpath(config.checkPath ?? fileURLToPath(new URL(script, import.meta.url)));
   const sha256 = createHash('sha256').update(await readFile(check)).digest('hex');
