@@ -117,10 +117,15 @@ const schemas: Record<EventType, Schema> = {
   RUN_CANCELLED: { actor, reasonCode },
 };
 
+const checkRunId = text(/^[a-z0-9][a-z0-9-]{7,63}$/);
+export function isRunId(value: unknown): value is string {
+  return checkRunId(value);
+}
+
 const envelope: Schema = {
   schemaVersion: value => value === 1,
   eventId: text(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/),
-  runId: text(/^[a-z0-9][a-z0-9-]{7,63}$/),
+  runId: isRunId,
   sequence: positive,
   timestamp: value => typeof value === 'string'
     && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value)
