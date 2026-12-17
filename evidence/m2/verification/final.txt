@@ -1,0 +1,13 @@
+Clean clone of m2-night-watch at 63414cd02337b9058990cf79cd021d2561ad632c (macOS arm64, node v22.24.0, npm 10.9.9; default TMPDIR). Run by Cursor. Single machine; no CI.
+(This file is committed after that SHA; it is the only addition.)
+
+npm ci                       exit=0  (0 vulnerabilities)
+npm run lint                 exit=0  (--max-warnings 0)
+npm run typecheck            exit=0
+npm run build                exit=0  (dist/investigator/checks/ contains the compiled check; running the COMPILED investigator end-to-end is NOT tested)
+npm test                     exit=0  # tests 284 # pass 284 # fail 0 # cancelled 0 # skipped 0
+npm audit                    exit=0  (found 0 vulnerabilities)
+node --test investigator/*   exit=0  # pass 22 # fail 0 (~4.2 s)
+node --test recovery/*       exit=0  # pass 28 # fail 0
+Known: `npm run test:coverage` exits 1 (2 environment-isolation tests see NODE_V8_COVERAGE injected by Node coverage mode); not fixed.
+NOT RUN: Sonar/Vortex, CI, push of the M2 branch.
