@@ -1,6 +1,6 @@
-# M1-T3 / M1-T4 — deterministic stub workflow (C1 RED)
+# M1-T3 / M1-T4 — deterministic stub workflow
 
-This is a design contract, not working orchestration. The public entry points throw or reject `Error('not implemented')`. The tests specify the future behavior; they are not evidence of successful recovery.
+**Stages are deterministic stubs. No Tirion worker, no investigation, no repair, no real verification exists in M1.** Omega runs the graph and checkpoints it; the ledger determines which work remains.
 
 ## What is a stub
 
@@ -41,10 +41,12 @@ Only `appendHuman` writes decisions. Approve and reject require explicit actor, 
 
 ## Not implemented
 
-No workflow behavior in C1. No Tirion dispatch, actual investigation, repair, verification, regression fixture, Sonar/Vortex, GitHub/PR integration, scheduler, dashboard or reporting. No model calls. Actor strings do not authenticate humans.
+No Tirion dispatch, actual investigation, repair, verification, regression fixture, Sonar/Vortex, GitHub/PR integration, scheduler, dashboard or reporting. No model calls. Actor strings do not authenticate humans.
 
-## Contract clarifications and deviations
+## Deviations from the contract
+
+- `load` returns `Promise<AgentWorkflowCheckpoint | null>` after validation. Both stores read compact JSON in the format written by the implementation. Effect files are capped at 8 MiB. Callers must supply one private effect path per run and a single process writer; the in-process queue serializes the whole file.
 
 - `Stages.investigate` has no `failed` variant. Keep the specified union; the general failed-investigation rule is not directly expressible through this API. Test explicit failure via plan and implementation instead.
-- `load` uses `Promise<unknown>` because TypeScript absorbs `null` into `unknown` and lint rejects the redundant union. Null remains the miss sentinel. Tests assume one raw checkpoint file per run in an isolated hint directory, a 1 MiB effect-line ceiling, and one-based block ordinals.
+- Tests assume one raw checkpoint file per run in an isolated hint directory, a 1 MiB effect-line ceiling, and one-based block ordinals.
 - The plain thrown stub Error has no code; test its exact constructor and assert the durable STAGE_ERROR reason in the workflow. The no-provider check requires an empty registry rather than Omega's default echo. The network spy covers fetch, not OS-level isolation.
