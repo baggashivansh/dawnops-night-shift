@@ -123,9 +123,10 @@ function sameOrigin(req: IncomingMessage, port: number) {
   const [authority] = headers.host ?? [];
   const [origin] = headers.origin ?? [];
   const sites = headers['sec-fetch-site'];
-  const suffix = ':' + String(port);
-  return headers.host?.length === 1 && (authority === host + suffix || authority === 'localhost' + suffix)
-    && (!headers.origin || (headers.origin.length === 1 && origin === 'http://' + authority))
+  const isLoopbackIp = authority === `127.0.0.1:${String(port)}`;
+  const expectedOrigin = isLoopbackIp ? `http://127.0.0.1:${String(port)}` : `http://localhost:${String(port)}`;
+  return headers.host?.length === 1 && (isLoopbackIp || authority === `localhost:${String(port)}`)
+    && (!headers.origin || (headers.origin.length === 1 && origin === expectedOrigin))
     && (!sites || (sites.length === 1 && (sites[0] === 'same-origin' || sites[0] === 'none')));
 }
 
@@ -237,5 +238,5 @@ export async function startControlServer(options: Options) {
       });
     });
   }
-  return { url: 'http://' + host + ':' + String(port), port, close };
+  return { url: `http://127.0.0.1:${String(port)}`, port, close };
 }
