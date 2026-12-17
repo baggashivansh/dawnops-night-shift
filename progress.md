@@ -486,8 +486,35 @@ No secrets were found in the staged tree (see closeout for the exact scans).
 5. Spike harnesses are Cursor-authored (not Tirion) and are labelled as such.
 6. Initial commit is followed by one documentation commit recording its SHA and the clean-clone verification (a commit cannot contain its own SHA).
 
-### Next (proposed M1 — not started)
-See the M0 closeout section at the end of this phase.
+### M0 closeout (VERIFIED after push)
+| Item | Value |
+|---|---|
+| Repository | `https://github.com/baggashivansh/dawnops-night-shift` (public; GitHub detects license `Apache-2.0`) |
+| Repo created | 2026-12-17T06:42:35Z (12:12:35 IST) — 12:11:35 after event start |
+| Initial commit | **`4715fba25c832082c8a7c32709b976fc68a92090`**, authored 2026-12-17T12:37:05+05:30 (07:07:05Z), 72 files, 24 min 30 s after repo creation, 12 h 36 min after event start |
+| Push | `main` pushed 07:07:07Z (GitHub `pushed_at`); push to protected `main` required and received explicit approval via the approval card |
+| Staging gate | Exact staged list inspected (72 files; no `.omega`, `.tirion`, env files, `node_modules`, `dist`, logs). Real-credential needle scan on a `checkout-index` export of the staged tree: 72 files, 0 leaks; extra secret/PII regexes: 0 relevant hits |
+| Clean-clone verification of the pushed SHA | Node v22.24.0, `npm ci --ignore-scripts`; lint 0, typecheck 0, test 0 (11/11), build 0, `npm audit` 0, `doctor --json` 0 (16 ok / 4 warn / 0 fail / 0 unknown). Evidence: `evidence/m0/verification/clean-clone.*` |
+| Worker HOMEs | Deleted from scratch after use (symlinks removed first); host Tirion auth verified intact afterwards (`chatgpt + ok`) |
+| Old repo | `baggashivansh/DawnOps` untouched (public, empty, pre-event). **Owner action: archive/rename/delete when convenient.** |
+| Budget | ₹0 incremental infra; model use = ChatGPT-plan quota via Tirion: spike 2 successful calls (~19k in/45 out tokens each) + scaffold (~247k/6.8k) + fix attempt 1 (failed) + fix attempt 2 (~164k/1.1k); `subscription_covered` billing, no purchases |
+| Not done (by design) | Sonar project/Vortex, Regression Night Watch, run state machine, any M1+ work |
+
+7th deviation: the local repository (created during the Dec 15 preflight) was SHA-256 and GitHub rejected the push (`the receiving end does not support this repository's hash algorithm`). The `.git` directory (one unpushed commit, identical tree) was moved to scratch as a backup, the repository re-initialised as SHA-1, restaged, content verified byte-identical to the already-scanned export, and re-committed. Nothing SHA-256 was ever pushed.
+
+Gate tracker: G0 PASS (owner approval O1–O7); G1 tools/isolation PARTIAL→ **minimal-HOME + supervised Tirion verified**, Sonar project still absent; G2–G6 NOT RUN.
+Backlog: T01 (repo/license/pins/doctor) DONE except Sonar project + Vortex (deferred by D23); T02 (Omega resume + Tirion under minimal HOME) DONE as feasibility spikes (SIGKILL+resume, minimal HOME, fail-closed empty HOME). T02 residual: Tirion-in-the-loop crash, `confineShell`, tool journal → fold into M1/M3.
+
+### Next — proposed M1 (NOT started; awaiting owner approval)
+**M1 = run model, state machine, durable ledger, Omega workflow skeleton — no Tirion, no fixture yet.**
+1. Encode the ARCHITECTURE.md §4 transition table as data with an exhaustive test: every illegal transition rejected; `SUCCEEDED` unreachable without a recorded human-approval record; `AWAITING_REVIEW` is the machine ceiling.
+2. Durable run store: append-only event log with monotonic sequence + hashes, single-writer lease with fencing, startup consistency check (corruption stops the run, never resets). Decide storage (JSON/JSONL files vs Node's `node:sqlite`; verify availability/stability on Node 22.24 first).
+3. Omega workflow skeleton (`@future-agi/omega-core` 1.3.0 as a root dependency, exact pin) driving the state machine with deterministic stub steps, write-through checkpoints, and a SIGKILL-between-states recovery test; evaluate Omega's tool journal for the in-flight re-run problem.
+4. Tirion launcher module (disposable tight HOME, fixed argv, receipts, fail-closed on auth/quota) as a separate task after 1–3 pass.
+Task contract for the first M1 task (proposed): **M1-T1 state machine + approval boundary**; actor/tool: Tirion under Omega; base SHA `4715fba`; write allowlist `src/run/**`, `test/unit/run/**`; acceptance: exhaustive transition tests + zero-warning lint/typecheck + coverage of all guard branches; Cursor reviews, runs mutation checks, and verifies scope hashes. Sonar/Vortex remain out of the critical path until M3 passes.
+Owner decisions needed for M1: (a) approve M1 scope above; (b) storage choice (default: JSONL/files first, SQLite only if `node:sqlite` is verified stable); (c) what to do with the old `DawnOps` repo.
+
+## Handoff template (append per completed/blocked task)
 
 ## Handoff template (append per completed/blocked task)
 ```

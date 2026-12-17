@@ -1,0 +1,8 @@
+Clean clone of https://github.com/baggashivansh/dawnops-night-shift at HEAD=4715fba25c832082c8a7c32709b976fc68a92090
+node v22.24.0 / npm 10.9.9; npm ci --ignore-scripts; # tests 11 # pass 11 # fail 0 
+npm run lint => exit 0
+npm run typecheck => exit 0
+npm run test => exit 0
+npm run build => exit 0
+npm audit => exit 0
+doctor --json => exit 0

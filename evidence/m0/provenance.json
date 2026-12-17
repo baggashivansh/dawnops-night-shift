@@ -17,6 +17,14 @@
     "state": "public, empty, zero commits, pre-event; NOT used (owner decision O3); left untouched",
     "note": "Name 'DawnOps' is unavailable for the new repo (GitHub names are case-insensitive per owner). Owner may archive/rename/delete the old repository."
   },
-  "initialCommit": "recorded in progress.md after the commit exists (a commit cannot contain its own SHA)",
+  "initialCommit": {
+    "sha": "4715fba25c832082c8a7c32709b976fc68a92090",
+    "authoredAtUtc": "2026-12-17T07:07:05Z",
+    "authoredAtIst": "2026-12-17T12:37:05+05:30",
+    "pushedAtUtc": "2026-12-17T07:07:07Z (GitHub pushed_at)",
+    "sinceRepoCreation": "00:24:30",
+    "sinceEventStart": "12:36:05",
+    "note": "Local repo had to be re-initialised as SHA-1 (it was SHA-256, which GitHub rejects); a SHA-256 commit with identical tree existed locally and was never pushed. Staged content was verified byte-identical before re-commit."
+  },
   "planningDocumentsNote": "AGENTS.md, SECURITY.md, FLOW.md, README.md (original) and progress.md were drafted on 2026-12-15, before the event, as planning only. They contain no application code. Application code, tests, spikes and evidence in this repository were created on 2026-12-17 after event start."
 }
