@@ -15,6 +15,7 @@ Base `65e96587c9a85758d914c5ef7d77a6ce5d9d4239` (accepted M2 = `main`). Branch `
 | Post-repair tree digest | `5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4` |
 | Patch digest | `335dc2cbaecdc85224e710cd6bb8fe2a34f5cc9f155e6e56e8dd5435ed98e648` |
 | Candidate SHA (bound into the ledger) | `8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19` |
+| Candidate source (stored as `.txt` so the linter does not treat evidence as code) | `demo/attempt-1/candidate-src/checkout.ts.txt` |
 | Changed paths / lines | `src/checkout.ts`; +1 / -1 (`natural(subtotalCents * 8)` -> `natural(taxable * 8)`) |
 | Policy decision | accepted, 0 violations (`demo/attempt-1/candidate.json`) |
 | Worker | Omega `succeeded` / worker `succeeded` / exit 0; Tirion `completed` / `success`, 4 tool calls; 22,993 ms; external watchdog deadline 900 s + 0.25 s grace, **not fired**; 1 leftover process killed by the post-exit sweep (identity not recorded: UNKNOWN) |
