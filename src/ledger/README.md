@@ -1,4 +1,4 @@
-# FileLedger v1 — RED design contract
+# FileLedger v1 — design contract
 
 `open` requires an absolute root, creates missing directories recursively (0700), and retains the realpath of a directory not writable by group or others. Reject unsafe paths with `UNSAFE_PATH`. Before I/O every run operation checks `isRunId` (`INVALID_RUN_ID`). Require a real directory at `<root>/<runId>` via lstat, never a symlink. `events.jsonl` and `events.lock` must be regular files, opened with O_NOFOLLOW, created 0600; reject symlinks, directories and FIFOs. Report unexpected I/O as `IO_ERROR`; messages omit paths, contents and payloads.
 
@@ -24,8 +24,10 @@ Report committedBytes and the offset and byte count of any nonempty suffix witho
 
 ## Trust model
 
+Use a trusted private root. Between lstat and open, another process could swap a parent directory. O_NOFOLLOW protects the final component only; O_NONBLOCK and descriptor checks prevent blocking on FIFOs but do not eliminate path races or defend against hard links.
+
 No authenticity: anyone with file write access can edit history. A forged schema-valid HUMAN_APPROVED bound to the verified candidate and evidence replays as approved. Actor IDs are attested, not authenticated. Separate producer paths guard against workflow mistakes, not hostile callers.
 
 ## Deviations from the contract
 
-None intended. B1 specifies behavior with failing tests and API stubs only. The concurrency test races identical draft sets; the multibyte cut fixture is an uncommitted fragment because valid v1 fields are ASCII.
+The run directory is synced after every fresh append, not only on creation. Recovery also replays the committed prefix before truncating; an illegal history fails with `REPLAY_FAILED`. Lock reads use the same 8 MiB bound as ledger reads; oversized locks fail closed with `LEDGER_CORRUPT`. Lock age uses the host clock for comparison with filesystem mtime; only event timestamps use the injected clock. The concurrency test races identical draft sets; the multibyte cut fixture is an uncommitted fragment because valid v1 fields are ASCII.
