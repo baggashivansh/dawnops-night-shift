@@ -60,7 +60,7 @@ async function load(path: string, runId: string, recover = false) {
   }
 }
 
-function decide(runId: string, draft: EventDraft, history: Awaited<ReturnType<typeof load>>, now: () => Date): AppendResult {
+function decide(runId: string, draft: EventDraft, history: { events: readonly RunEvent[]; state: RunState | null }, now: () => Date): AppendResult {
   const { events, state } = history;
   const { eventId, type, payload } = draft;
   if (!state && type !== 'RUN_CREATED') throw new LedgerError('LEDGER_NOT_FOUND');
@@ -110,10 +110,14 @@ export class FileLedger {
       const { dir, file, lock } = paths(root, runId);
       const { type, eventId, payload } = input;
       if (HUMAN_EVENT_TYPES.has(type) !== human) throw new LedgerError('WRONG_APPEND_PATH');
+      const draft = { type, eventId, payload };
+      if (type === 'RUN_CREATED') {
+        decide(runId, draft, { events: [], state: null }, this.#now);
+      }
       await prepareRun(root, dir, type === 'RUN_CREATED');
       return withLock(lock, this.#options, async () => {
         const history = await load(file, runId);
-        const result = decide(runId, { type, eventId, payload }, history, this.#now);
+        const result = decide(runId, draft, history, this.#now);
         if (!result.duplicate) await appendLine(file, dir, serializeEvent(result.event));
         return result;
       });
@@ -123,9 +127,12 @@ export class FileLedger {
   read(runId: string): Promise<ReadResult> {
     return guard(async () => {
       const { root } = this.#options;
-      const { dir, file } = paths(root, runId);
+      const { dir, file, lock } = paths(root, runId);
       await prepareRun(root, dir, false);
-      const { events, state } = await load(file, runId);
+      const { events, state } = await load(file, runId).catch((error: unknown) => {
+        if (!(error instanceof LedgerError) || error.code !== 'TORN_TAIL') throw error;
+        return withLock(lock, this.#options, () => load(file, runId));
+      });
       if (!state) throw new LedgerError('LEDGER_NOT_FOUND');
       return { events, state };
     });

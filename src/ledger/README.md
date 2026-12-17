@@ -1,8 +1,8 @@
 # FileLedger v1 — design contract
 
-`open` requires an absolute root, creates missing directories recursively (0700), and retains the realpath of a directory not writable by group or others. Reject unsafe paths with `UNSAFE_PATH`. Before I/O every run operation checks `isRunId` (`INVALID_RUN_ID`). Require a real directory at `<root>/<runId>` via lstat, never a symlink. `events.jsonl` and `events.lock` must be regular files, opened with O_NOFOLLOW, created 0600; reject symlinks, directories and FIFOs. Report unexpected I/O as `IO_ERROR`; messages omit paths, contents and payloads.
+`open` requires an absolute root, creates missing directories recursively (0700), and retains the realpath of a directory not writable by group or others. Reject unsafe paths with `UNSAFE_PATH`. Before I/O every run operation checks `isRunId` (`INVALID_RUN_ID`). Require a real directory at `<root>/<runId>` via lstat, never a symlink. `events.jsonl` and `events.lock` must be regular files, opened with O_NOFOLLOW, created 0600; reject symlinks, directories and FIFOs. Report unexpected I/O as `IO_ERROR`; `LedgerError.errno` exposes only the string error code (for example `EACCES`) or `undefined`. The raw `cause` is discarded so diagnostics omit filesystem paths, contents and payloads.
 
-Machine appends exclude `HUMAN_EVENT_TYPES`; human appends require membership (`WRONG_APPEND_PATH`). Under lock parse and replay before deduplication. Replay errors become `REPLAY_FAILED` with runErrorCode. Missing or empty history permits only RUN_CREATED; otherwise `LEDGER_NOT_FOUND`, including on read. Reads need no lock and return events and replayed state only for clean histories. For a fresh key enforce 1000 events (`LEDGER_FULL`), build v1 with next contiguous sequence from 1 and `now().toISOString()`, then applyEvent before writing. Wrap RunError as `EVENT_REJECTED` with runErrorCode and leave bytes unchanged. Return event, resulting state and duplicate false.
+Machine appends exclude `HUMAN_EVENT_TYPES`; human appends require membership (`WRONG_APPEND_PATH`). Before any write, validate RUN_CREATED as a first event against null state. Rejection leaves the root listing unchanged. Under lock parse and replay before deduplication and make the authoritative decision against actual history. Replay errors become `REPLAY_FAILED` with runErrorCode. Missing or empty history permits only RUN_CREATED; otherwise `LEDGER_NOT_FOUND`, including on read. Clean reads return events and replayed state without locking. If a read sees a partial line, it acquires the writer lock and reloads once. It returns the completed history if clean, reports `TORN_TAIL` if still torn, or `LOCKED` if acquisition times out. For a fresh key enforce 1000 events (`LEDGER_FULL`), build v1 with next contiguous sequence from 1 and `now().toISOString()`, then applyEvent before writing. Wrap RunError as `EVENT_REJECTED` with runErrorCode and leave bytes unchanged. Return event, resulting state and duplicate false.
 
 ## Durability guarantee (and what is NOT guaranteed)
 
@@ -14,7 +14,7 @@ Within a run, check eventId before legality, even after terminal states. Same ty
 
 ## Single-writer and locking
 
-Append and recover create events.lock exclusively (O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW), storing JSON with numeric pid and random token, and remove their lock in finally. On EEXIST, kill(pid, 0) success or EPERM means live: poll every lockPollMs (10 ms) until lockTimeoutMs (2000 ms), then `LOCKED`. ESRCH means stale. Empty or unparsable locks are stale only when mtime age exceeds unparsableLockStaleMs (5000 ms); otherwise wait as for live owners. Re-read before stale unlink, remove only unchanged content, then retry. Advisory protection against accidental concurrent writers on one machine only: PID reuse and races between simultaneous stale-lock recoverers remain possible. No distributed locking.
+Append, recover and torn-read retries create events.lock exclusively (O_CREAT|O_EXCL|O_WRONLY|O_NOFOLLOW), storing JSON with numeric pid and random token, and remove their lock in finally. On EEXIST, kill(pid, 0) success or EPERM means live: poll every lockPollMs (10 ms) until lockTimeoutMs (2000 ms), then `LOCKED`. ESRCH means stale. Empty or unparsable locks are stale only when mtime age exceeds unparsableLockStaleMs (5000 ms); otherwise wait as for live owners. Re-read before stale unlink, remove only unchanged content, then retry. Advisory protection against accidental concurrent writers on one machine only: PID reuse and races between simultaneous stale-lock recoverers remain possible. No distributed locking.
 
 ## Torn tail and recovery
 
@@ -24,7 +24,7 @@ Report committedBytes and the offset and byte count of any nonempty suffix witho
 
 ## Trust model
 
-Use a trusted private root. Between lstat and open, another process could swap a parent directory. O_NOFOLLOW protects the final component only; O_NONBLOCK and descriptor checks prevent blocking on FIFOs but do not eliminate path races or defend against hard links.
+Use a trusted private root. A torn read needs permission to create and remove the lock. `TORN_TAIL` rules out an active cooperating writer only at the locked recheck; it does not reserve the run for recovery. Between lstat and open, another process could swap a parent directory. O_NOFOLLOW protects the final component only; O_NONBLOCK and descriptor checks prevent blocking on FIFOs but do not eliminate path races or defend against hard links.
 
 No authenticity: anyone with file write access can edit history. A forged schema-valid HUMAN_APPROVED bound to the verified candidate and evidence replays as approved. Actor IDs are attested, not authenticated. Separate producer paths guard against workflow mistakes, not hostile callers.
 
