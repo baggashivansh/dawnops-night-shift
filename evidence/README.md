@@ -4,7 +4,7 @@ Sanitized, committed evidence for DawnOps. Raw run data (full tool transcripts, 
 
 Rules: no secrets, no raw logs, no invented results. Paths are rewritten to `<HOME>` / `<SCRATCH>`. A file here proves only what its "Limitations" entry says. Hashes detect accidental change; they are not tamper-proof.
 
-Layout: `runs/` (future per-run bundles), `screenshots/` (future), `logs/` (future), `m0/` (milestone 0 foundation evidence), `m1/` (run model, ledger, stub workflow), `m2/`, `m3/`.
+Layout: `runs/` (future per-run bundles), `screenshots/` (future), `logs/` (future), `m0/` (milestone 0 foundation evidence), `m1/` (run model, ledger, stub workflow), `m2/`, `m3/`, `m4/`, `m5/`.
 
 ## M0 evidence index
 
@@ -74,6 +74,22 @@ Details, canonical run, negative controls, honest attribution: `m4/README.md`. S
 | M4-SEC-001 | Security review (14 areas) and 5/5 mutants killed | Cursor | `m4/security-review.md`, `m4/mutation/` | VERIFIED with RESIDUALs | See file. |
 | M4-VERIFY-001 | lint, typecheck, build, tests, audit on a clean clone | Cursor ran scripts | `m4/verification/final.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI. |
 
+## M5 evidence index
+
+Details, Sonar mode and limits, attribution: `m5/README.md`. Security review: `m5/security-review.md`. Final clean-clone verification: `m5/verification/final.txt`.
+
+| ID | What it shows | Actor / tool | Artifact(s) | Classification | Limitations |
+|---|---|---|---|---|---|
+| M5-APPROVAL-001 | Approval accepted only for the exact verified candidate and evidence digest; candidate re-frozen immediately before the append; mutated, wrong-candidate, wrong-digest cases rejected with the ledger unchanged; rejection terminal | Tirion-authored code and tests (H1); canonical run NOT approved | `m5/proofs/approval-hardening.txt` | VERIFIED (test, copied ledgers) | Approver attested; freeze-to-append not atomic; library function only. |
+| M5-MANIFEST-001 | Committed manifest pins both trusted checks; replaced check -> `CHECK_REPLACED`; drift test | Tirion-authored; digests re-computed by Cursor | `m5/proofs/manifest-*.txt`, `src/verify/trusted-checks.json` | VERIFIED | Does not stop a commit that edits check and manifest together. |
+| M5-SONAR-001 | Real SonarQube analysis bound to the analysed SHA: source `3c71718` PASS (gate `DawnOps overall code`), verified candidate PASS; pre-fix `c31d0db` FAILED (S5850 bug, S8786 smell) and was fixed | Local SonarQube Community 26.12.0.136340 + scanner 8.5.0.16571; harness by Cursor | `m5/sonar/*`, `m5/sonar/pre-fix-c31d0db/*` | VERIFIED (local, one machine) | Not the event Sonar Cloud gate; `test/**` not analysed (cause UNKNOWN); 1 open minor smell; results unsigned. |
+| M5-VORTEX-001 | Vortex status `disabled`; recorded UNAVAILABLE, never PASS | `tirion vortex status` | `m5/vortex/*` | UNAVAILABLE | Setup not attempted. |
+| M5-GATE-001 | One deterministic gate (`candidateVerified`, `trustedChecks`, `patchPolicy`, `sonarCandidate`, `sonarSource`, optional `vortex`) -> `READY_FOR_REVIEW` / `BLOCKED`; UNAVAILABLE never PASS | Tirion-authored code | `m5/quality-gate.json`, `m5/proofs/quality-gate-tests.txt` | VERIFIED | |
+| M5-REPORT-001 | Static, deterministic Morning Report generated from the canonical M4 run + gate; a real BLOCKED rendering from the pre-fix Sonar failure | Tirion-authored generator; run by Cursor | `m5/report/*` | VERIFIED | Static; no approval UI; screenshot is headless Chrome. |
+| M5-BUILD-001 | Built by Tirion under Omega in two runs, both reported `failed` (`recovery_exhausted`), output verified independently | Tirion under Omega; Cursor review | `m5/receipts/`, `m5/prompts/` | VERIFIED | |
+| M5-SEC-001 | Security review (17 areas) and 5/5 mutants killed | Cursor | `m5/security-review.md`, `m5/mutation/` | VERIFIED with RESIDUALs | See file. |
+| M5-VERIFY-001 | lint, typecheck, build, tests, audit on a clean clone | Cursor ran scripts | `m5/verification/final.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI. |
+
 ## Not evidenced yet (do not infer)
 
-Sonar/Vortex integration, human approval of a run, Sonar/Vortex gate (M5), morning report, scheduled or unattended operation. All are future milestones.
+Human approval of a run, the event's SonarQube Cloud main-branch gate, Vortex, an interactive approval UI, scheduled or unattended operation.

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "command": "vortex.status",
+  "data": {
+    "phase": "disabled",
+    "message": "Vortex is off.",
+    "available_tools": [],
+    "source": "settings"
+  }
+}

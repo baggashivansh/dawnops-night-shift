@@ -57,13 +57,13 @@ interface Subject { subject: 'dawnops-source' | 'candidate'; key: string; sha: s
 // 3. exact sources: the tracked tree of <git-sha> (git archive), and the candidate file from the verified candidate
 const sourceDir = join(scratch, 'source');
 await mkdir(sourceDir);
-await run('/bin/sh', ['-c', `git -C ${JSON.stringify(repo)} archive ${JSON.stringify(gitSha)} src test spikes package.json tsconfig.json | tar -x -C ${JSON.stringify(sourceDir)}`]);
+await run('/bin/sh', ['-c', `git -C ${JSON.stringify(repo)} archive ${JSON.stringify(gitSha)} src test spikes package.json tsconfig.json tsconfig.build.json | tar -x -C ${JSON.stringify(sourceDir)}`]);
 if (lcovArg) await cp(resolve(lcovArg), join(sourceDir, 'lcov.info'));
 const candidateDir = join(scratch, 'candidate');
 await mkdir(join(candidateDir, 'src'), { recursive: true });
 await cp(resolve(candidateFile), join(candidateDir, 'src/checkout.ts'));
 const subjects: Subject[] = [
-  { subject: 'dawnops-source', key: 'dawnops-night-shift-source', sha: gitSha, dir: sourceDir, sources: 'src,spikes', tests: 'test',
+  { subject: 'dawnops-source', key: 'dawnops-night-shift-source', sha: gitSha, dir: sourceDir, sources: 'src,spikes', tests: process.env.SONAR_SKIP_TESTS === '1' ? undefined : 'test',
     extra: lcovArg ? ['-Dsonar.javascript.lcov.reportPaths=lcov.info'] : [] },
   { subject: 'candidate', key: 'dawnops-night-watch-candidate', sha: candidateSha, dir: candidateDir, sources: 'src', extra: [] },
 ];
@@ -85,9 +85,12 @@ for (const s of subjects) {
     'run', '--rm', '-e', `SONAR_HOST_URL=http://host.docker.internal:9000`, '-e', `SONAR_TOKEN=${token}`,
     '-v', `${s.dir}:/usr/src`, 'sonarsource/sonar-scanner-cli:latest',
     `-Dsonar.projectKey=${s.key}`, `-Dsonar.sources=${s.sources}`, ...(s.tests ? [`-Dsonar.tests=${s.tests}`] : []),
-    `-Dsonar.scm.revision=${s.sha}`, '-Dsonar.sourceEncoding=UTF-8', '-Dsonar.exclusions=**/node_modules/**,**/*.json',
+    `-Dsonar.scm.revision=${s.sha}`, '-Dsonar.sourceEncoding=UTF-8', '-Dsonar.typescript.tsconfigPaths=tsconfig.build.json', '-Dsonar.exclusions=**/node_modules/**,**/*.json',
     ...s.extra,
-  ], { maxBuffer: 16 * 1024 * 1024, timeout: 15 * 60_000 }).catch((error: { stdout?: string; stderr?: string }) => { throw new Error('scanner failed: ' + String(error.stderr ?? error.stdout ?? '').slice(-600)); });
+  ], { maxBuffer: 16 * 1024 * 1024, timeout: 15 * 60_000 }).catch(async (error: { stdout?: string; stderr?: string }) => {
+    await writeFile(join(out, `${s.subject}.scanner-failure.log`), String(error.stdout ?? '') + String(error.stderr ?? ''));
+    throw new Error('scanner failed; see ' + `${s.subject}.scanner-failure.log`);
+  });
   await writeFile(join(scratch, `${s.subject}.scanner.log`), scanner.stdout, { mode: 0o600 });
   // the scanner container does not persist report-task.txt on the bind mount; the CE task id is printed in its log
   const ceTaskId = /api\/ce\/task\?id=([0-9a-f-]{36})/.exec(scanner.stdout)?.[1] ?? '';

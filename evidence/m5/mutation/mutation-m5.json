@@ -1,0 +1,27 @@
+[
+  {
+    "id": "A1",
+    "name": "evidence digest binding dropped at approval",
+    "result": "KILLED"
+  },
+  {
+    "id": "A2",
+    "name": "candidate change at approval time ignored",
+    "result": "KILLED"
+  },
+  {
+    "id": "Q1",
+    "name": "stale Sonar analysis (SHA mismatch) accepted",
+    "result": "KILLED"
+  },
+  {
+    "id": "Q2",
+    "name": "UNAVAILABLE treated as PASS for required signals",
+    "result": "KILLED"
+  },
+  {
+    "id": "R1",
+    "name": "HTML escaping of < removed",
+    "result": "KILLED"
+  }
+]

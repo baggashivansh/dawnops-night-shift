@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "shift": {
+    "status": "AWAITING REVIEW",
+    "headline": "Your engineering team went home. DawnOps didn't."
+  },
+  "run": {
+    "runId": "m4-night-watch-canonical",
+    "startedAt": "2026-12-17T16:17:22.665Z",
+    "lastEventAt": "2026-12-17T16:17:42.724Z",
+    "attempt": 1
+  },
+  "incident": {
+    "checkId": "checkout-total-v1",
+    "fixture": "checkout-regression/broken",
+    "failingCases": [
+      {
+        "id": "ten-percent-discount-tax-on-discounted-subtotal",
+        "expected": {
+          "subtotalCents": 10000,
+          "discountCents": 1000,
+          "taxCents": 720,
+          "shippingCents": 0,
+          "totalCents": 9720
+        },
+        "observed": {
+          "subtotalCents": 10000,
+          "discountCents": 1000,
+          "taxCents": 800,
+          "shippingCents": 0,
+          "totalCents": 9800
+        }
+      },
+      {
+        "id": "discount-drops-order-below-free-shipping",
+        "expected": {
+          "subtotalCents": 5500,
+          "discountCents": 1100,
+          "taxCents": 352,
+          "shippingCents": 500,
+          "totalCents": 5252
+        },
+        "observed": {
+          "subtotalCents": 5500,
+          "discountCents": 1100,
+          "taxCents": 440,
+          "shippingCents": 500,
+          "totalCents": 5340
+        }
+      }
+    ],
+    "primaryCase": {
+      "id": "ten-percent-discount-tax-on-discounted-subtotal",
+      "expected": {
+        "subtotalCents": 10000,
+        "discountCents": 1000,
+        "taxCents": 720,
+        "shippingCents": 0,
+        "totalCents": 9720
+      },
+      "observed": {
+        "subtotalCents": 10000,
+        "discountCents": 1000,
+        "taxCents": 800,
+        "shippingCents": 0,
+        "totalCents": 9800
+      }
+    }
+  },
+  "timeline": [
+    {
+      "label": "Run created",
+      "type": "RUN_CREATED",
+      "timestamp": "2026-12-17T16:17:22.665Z",
+      "offsetMs": 0
+    },
+    {
+      "label": "Investigation started",
+      "type": "INVESTIGATION_STARTED",
+      "timestamp": "2026-12-17T16:17:22.680Z",
+      "offsetMs": 15
+    },
+    {
+      "label": "Regression detected",
+      "type": "INVESTIGATION_COMPLETED",
+      "timestamp": "2026-12-17T16:17:22.815Z",
+      "offsetMs": 150
+    },
+    {
+      "label": "Plan created",
+      "type": "PLAN_CREATED",
+      "timestamp": "2026-12-17T16:17:22.836Z",
+      "offsetMs": 171
+    },
+    {
+      "label": "Repair started",
+      "type": "IMPLEMENTATION_STARTED",
+      "timestamp": "2026-12-17T16:17:22.851Z",
+      "offsetMs": 186
+    },
+    {
+      "label": "Candidate produced",
+      "type": "IMPLEMENTATION_COMPLETED",
+      "timestamp": "2026-12-17T16:17:42.484Z",
+      "offsetMs": 19819
+    },
+    {
+      "label": "Independent verification started",
+      "type": "VERIFICATION_STARTED",
+      "timestamp": "2026-12-17T16:17:42.490Z",
+      "offsetMs": 19825
+    },
+    {
+      "label": "Independent verification passed",
+      "type": "VERIFICATION_PASSED",
+      "timestamp": "2026-12-17T16:17:42.724Z",
+      "offsetMs": 20059
+    }
+  ],
+  "repair": {
+    "worker": {
+      "omegaStatus": "succeeded",
+      "tirionOutcome": "completed",
+      "tirionExitClassification": "success",
+      "durationMs": 19482,
+      "toolCalls": 4,
+      "watchdogFired": false,
+      "sweptProcesses": 1
+    },
+    "changedPaths": [
+      "src/checkout.ts"
+    ],
+    "changes": [
+      {
+        "path": "src/checkout.ts",
+        "addedLines": 1,
+        "removedLines": 1
+      }
+    ],
+    "totalChangedLines": 2,
+    "policyAccepted": true,
+    "policyViolationCodes": [],
+    "diff": "--- a/src/checkout.ts\n+++ b/src/checkout.ts\n@@ -22,1 +22,1 @@\n-  const taxCents = Math.round(natural(subtotalCents * 8) / 100);\n+  const taxCents = Math.round(natural(taxable * 8) / 100);\n"
+  },
+  "verification": {
+    "regression": {
+      "checkId": "checkout-total-v1",
+      "passCount": 4,
+      "caseCount": 4,
+      "pass": true,
+      "checkSha256": "3842a4a738298061625ce4ab1b8c2323b7fa1ec878ed78dddab1cd253a2320ea"
+    },
+    "suite": {
+      "checkId": "checkout-suite-v1",
+      "passCount": 16,
+      "caseCount": 16,
+      "pass": true,
+      "checkSha256": "c2a0b90ce1eecacdb33464c998c2ce8091a55f1270b8c5bbd659fbcdb24a1639"
+    },
+    "previouslyFailingNowPass": true,
+    "candidateUnchanged": true,
+    "detectedToVerifiedMs": 19909
+  },
+  "quality": {
+    "schemaVersion": 1,
+    "overall": "READY_FOR_REVIEW",
+    "policy": {
+      "requiredSignals": [
+        "candidateVerified",
+        "trustedChecks",
+        "patchPolicy",
+        "sonarCandidate",
+        "sonarSource"
+      ],
+      "optionalSignals": [
+        "vortex"
+      ]
+    },
+    "signals": {
+      "candidateVerified": {
+        "status": "PASS",
+        "reasonCode": null
+      },
+      "trustedChecks": {
+        "status": "PASS",
+        "reasonCode": null
+      },
+      "patchPolicy": {
+        "status": "PASS",
+        "reasonCode": null
+      },
+      "sonarCandidate": {
+        "status": "PASS",
+        "reasonCode": null,
+        "analyzedSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+        "detail": "SonarQube Community Build 26.12.0.136340 · gate \"DawnOps overall code\" OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0",
+        "conditions": []
+      },
+      "sonarSource": {
+        "status": "PASS",
+        "reasonCode": null,
+        "analyzedSha": "3c7171836ab739fe2af9748d7edba5d2a9dada99",
+        "detail": "SonarQube Community Build 26.12.0.136340 · gate \"DawnOps overall code\" OK · bugs 0 · vulnerabilities 0 · code smells 1 · hotspots 0",
+        "conditions": []
+      },
+      "vortex": {
+        "status": "UNAVAILABLE",
+        "reasonCode": "VORTEX_NOT_CONFIGURED",
+        "analyzedSha": null,
+        "detail": "tirion vortex status reports phase disabled (Vortex is off). Setup needs a SonarQube project whose organization offers Vortex and persists a token in host Tirion config; not attempted."
+      }
+    },
+    "blockedBy": [],
+    "optionalUnavailable": [
+      "vortex"
+    ],
+    "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+    "qualityGateSha256": "d8ef380f65a24cbe7b01738db960f36c418180a00859fdde78433a4bea534cf0",
+    "labels": {
+      "overall": "READY FOR REVIEW",
+      "sonarCandidate": "Sonar candidate",
+      "sonarSource": "Sonar source",
+      "vortex": "Vortex"
+    }
+  },
+  "review": {
+    "status": "awaiting-review",
+    "approvalRequired": true,
+    "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+    "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13",
+    "approvalRule": "Approval is accepted only for the exact verified candidate and evidence digest"
+  },
+  "digests": {
+    "summarySha256": "d94799444ab464d66a2d5f82db00eeed3b5374aed103a479e2ac7968be2463b7",
+    "qualityGateSha256": "d8ef380f65a24cbe7b01738db960f36c418180a00859fdde78433a4bea534cf0",
+    "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13",
+    "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+    "reportDataSha256": "50fa14fa4c26566a66c1eddedf0b8e8c1cfa6c2595d421cc0f62ab6c510609e2"
+  }
+}

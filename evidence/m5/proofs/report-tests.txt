@@ -1,0 +1,15 @@
+✔ canonical report with synthetic test Sonar signals (7.029084ms)
+✔ banner facts, repair grammar, revisions and neutral diff metadata (0.919916ms)
+✔ Sonar ERROR names the blocker in the banner and failing metrics on the card (0.972791ms)
+✔ cross-binding and event order (1.705333ms)
+✔ hostile visible text never becomes markup; failure labels stay distinct (0.84675ms)
+✔ atomic public outputs only after validation (21.118625ms)
+✔ formatters (0.080792ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1177.112667

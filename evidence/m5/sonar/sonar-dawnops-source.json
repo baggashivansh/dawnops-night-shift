@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "SonarQube Community Build",
+    "version": "26.12.0.136340",
+    "mode": "local-community"
+  },
+  "subject": "dawnops-source",
+  "projectKey": "dawnops-night-shift-source",
+  "analyzedSha": "3c7171836ab739fe2af9748d7edba5d2a9dada99",
+  "analysisId": "e8905f67-a130-4b8d-9ff4-f0fe33d8246a",
+  "analyzedAt": "2026-12-17T17:27:07.000Z",
+  "ceTaskStatus": "SUCCESS",
+  "qualityGate": {
+    "name": "DawnOps overall code",
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "reliability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metric": "security_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metric": "sqale_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metric": "bugs",
+        "status": "OK",
+        "actualValue": "0",
+        "errorThreshold": "0"
+      },
+      {
+        "metric": "vulnerabilities",
+        "status": "OK",
+        "actualValue": "0",
+        "errorThreshold": "0"
+      }
+    ]
+  },
+  "issues": {
+    "bugs": 0,
+    "vulnerabilities": 0,
+    "codeSmells": 1,
+    "securityHotspots": 0
+  },
+  "measures": {
+    "ncloc": 4128
+  }
+}

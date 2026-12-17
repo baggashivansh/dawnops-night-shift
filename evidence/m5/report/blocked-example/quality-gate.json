@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "overall": "BLOCKED",
+  "policy": {
+    "requiredSignals": [
+      "candidateVerified",
+      "trustedChecks",
+      "patchPolicy",
+      "sonarCandidate",
+      "sonarSource"
+    ],
+    "optionalSignals": [
+      "vortex"
+    ]
+  },
+  "signals": {
+    "candidateVerified": {
+      "status": "PASS",
+      "reasonCode": null
+    },
+    "trustedChecks": {
+      "status": "PASS",
+      "reasonCode": null
+    },
+    "patchPolicy": {
+      "status": "PASS",
+      "reasonCode": null
+    },
+    "sonarCandidate": {
+      "status": "PASS",
+      "reasonCode": null,
+      "analyzedSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "detail": "SonarQube Community Build 26.12.0.136340 · gate \"DawnOps overall code\" OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0",
+      "conditions": []
+    },
+    "sonarSource": {
+      "status": "FAIL",
+      "reasonCode": "QUALITY_GATE_ERROR",
+      "analyzedSha": "c31d0dbabfbb880c503f228d4f3f2300a346f3f2",
+      "detail": "SonarQube Community Build 26.12.0.136340 · gate \"DawnOps overall code\" ERROR · bugs 1 · vulnerabilities 0 · code smells 1 · hotspots 0",
+      "conditions": [
+        {
+          "metric": "reliability_rating",
+          "status": "ERROR",
+          "actualValue": "3",
+          "errorThreshold": "1"
+        },
+        {
+          "metric": "bugs",
+          "status": "ERROR",
+          "actualValue": "1",
+          "errorThreshold": "0"
+        }
+      ]
+    },
+    "vortex": {
+      "status": "UNAVAILABLE",
+      "reasonCode": "VORTEX_NOT_CONFIGURED",
+      "analyzedSha": null,
+      "detail": "tirion vortex status reports phase disabled (Vortex is off). Setup needs a SonarQube project whose organization offers Vortex and persists a token in host Tirion config; not attempted."
+    }
+  },
+  "blockedBy": [
+    "sonarSource"
+  ],
+  "optionalUnavailable": [
+    "vortex"
+  ],
+  "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+  "qualityGateSha256": "ce8f2b99c0820084d43b3ae1c8fff60e09266121bcd64016ef5d686e27709c8a"
+}

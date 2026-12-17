@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "status": "UNAVAILABLE",
+  "reasonCode": "VORTEX_NOT_CONFIGURED",
+  "detail": "tirion vortex status reports phase disabled (Vortex is off). Setup needs a SonarQube project whose organization offers Vortex and persists a token in host Tirion config; not attempted.",
+  "tool": { "name": "tirion vortex status", "version": "0.4.0.980" },
+  "analyzedSha": null
+}

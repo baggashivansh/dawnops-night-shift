@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>DawnOps · Night Shift Report</title><style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1440px;padding:0 3% 36px;background:#0a1017;color:#dbe5ee;font:15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header,.banner{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,footer{padding:20px 0;color:#acbfce;font-size:14px}
+header{border-bottom:1px solid #304050}
+header code,.banner p{margin-left:auto}
+b,h2{color:#6de4d5;letter-spacing:.12em}
+main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+section{grid-column:span 4;background:#111c27;border:1px solid #2b3b4a;border-radius:9px;padding:20px;min-width:0}
+.wide{grid-column:span 8}.full{grid-column:1/-1}
+.banner{border-left:4px solid #6de4d5;background:#13232e}
+.headline{font-size:24px;color:#c7d8e7;margin:16px 0 0}
+.meta{color:#93a8ba}
+.blocked{border-left-color:#ff7984;background:#311c26}
+.blocked p{color:#ffb8bb}
+.glance{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid #475462;padding-top:12px;font-variant-numeric:tabular-nums}
+.glance h2{margin:0;flex-basis:100%}
+h1{margin:0;font-size:clamp(24px,3vw,40px);letter-spacing:-.03em}
+h2{margin:0 0 15px;font-size:13px;text-transform:uppercase}
+h3{margin:14px 0 4px;font-size:17px}p{margin:10px 0;color:#bdd0df}
+strong{display:inline-block;padding:2px 8px;font-size:12px;border-radius:4px;letter-spacing:.04em}
+.good,.add{background:#10352f;color:#97f2c3}.bad,.remove{background:#411f2a;color:#ffb8bb}.warn{background:#403018;color:#ffda8f}
+code,pre,time{font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#b4cedf}
+pre{margin:0;overflow:auto;background:#09121a;padding:14px}pre span{display:inline-block;min-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-top:1px solid #324657;padding:8px 4px}th:first-child{text-align:left;font-weight:500;width:52%}
+ol,ul{padding:0;margin:0;list-style:none}li{padding:5px 0}ol li{border-left:2px solid #417771;padding-left:14px}
+ol code{display:inline-block;width:84px;color:#6de4d5}time{float:right}
+button{background:#23303e;color:#b0c0ce;border:1px dashed #8297aa;border-radius:5px;padding:8px 24px;cursor:not-allowed}
+dl{display:grid;grid-template-columns:180px 1fr}dd{margin:0}
+@media(max-width:1050px){section{grid-column:span 6}.wide{grid-column:1/-1}time{float:none}}
+@media(max-width:700px){section{grid-column:1/-1}header code,.banner p{margin:0}dl{display:block}}
+</style></head>
+<body><header><b>DAWNOPS</b> Night Shift Report <code>m4-night-watch-canonical</code> Based on events through 2026-12-17T16:17:42.724Z</header>
+<main><p class="full headline">Your engineering team went home. DawnOps didn&#39;t.</p>
+<section class="full banner blocked"><h1>AWAITING REVIEW</h1><strong class="bad">BLOCKED</strong>
+<p>Blocked by: sonarSource</p>
+<div class="glance"><h2>At a glance</h2><span>Expected 9720 · Observed 9800 cents</span><span>Regression 4/4 · Suite 16/16</span><span>Tirion 1 file · 1 line</span><span>Detected → verified 19.9 s</span></div></section>
+<section class="wide"><h2>Incident</h2><code>checkout-total-v1 · checkout-regression/broken</code>
+    <h3>Expected 9720 / Observed 9800 cents</h3>
+    <p>$97.20 expected · $98.00 observed</p>
+    <table><thead><tr><th>Failing case</th><th>Expected (¢)</th><th>Observed (¢)</th></tr></thead><tbody><tr><th scope="row">ten-percent-discount-tax-on-discounted-subtotal</th>
+    <td>9720</td><td>9800</td></tr><tr><th scope="row">discount-drops-order-below-free-shipping</th>
+    <td>5252</td><td>5340</td></tr></tbody></table></section>
+    <section><h2>Investigation</h2><h3>Regression reproduced deterministically</h3><code>checkout-total-v1 · checkout-regression/broken</code></section><section><h2>Repair</h2><h3>Tirion · 1 file changed · 1 line</h3><ul><li><code>src/checkout.ts</code> +1/-1</li></ul>
+    <p>Omega: succeeded<br>Tirion: completed / success
+    <br>Watchdog fired: no</p>
+    <h3>Patch policy <strong class="good">PASS</strong></h3></section><section><h2>Independent verification</h2><p>Regression check 4/4 <strong class="good">PASS</strong><br>
+      <code>checkout-total-v1 · 3842a4a73829</code></p><p>Full suite 16/16 <strong class="good">PASS</strong><br>
+      <code>checkout-suite-v1 · c2a0b90ce1ee</code></p>
+    <p>Previously failing cases now pass: yes</p></section><section><h2>Quality</h2><ul><li>Sonar candidate <strong class="good">PASS</strong>
+      <br>SonarQube Community Build 26.12.0.136340 · gate &quot;DawnOps overall code&quot; OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0
+      
+      
+      <br><code>analyzed 8b26dc3e43ee</code></li>
+<li>Sonar source <strong class="bad">FAIL</strong>
+      <br>SonarQube Community Build 26.12.0.136340 · gate &quot;DawnOps overall code&quot; ERROR · bugs 1 · vulnerabilities 0 · code smells 1 · hotspots 0
+      <br>QUALITY_GATE_ERROR
+      <br>Failing metrics: reliability_rating, bugs
+      <br><code>analyzed c31d0dbabfbb</code></li>
+<li>Vortex <strong class="warn">UNAVAILABLE</strong>
+      <br>tirion vortex status reports phase disabled (Vortex is off). Setup needs a SonarQube project whose organization offers Vortex and persists a token in host Tirion config; not attempted.
+      <br>VORTEX_NOT_CONFIGURED
+      
+      <br><code>analyzed unknown</code></li></ul><p>Optional unavailable: vortex</p>
+    <p>Blocked by: sonarSource</p></section><section><h2>Safety checklist</h2><ul>
+    <li>Candidate unchanged during verification: yes</li>
+    <li>Exact candidate verified: yes</li>
+    <li>Human approval required: yes</li>
+    <li>Decision: not approved · awaiting-review</li></ul></section><section class="wide"><h2>Timeline</h2><ol><li><code>+0.0 s</code> Run created <time>2026-12-17T16:17:22.665Z</time></li><li><code>+0.0 s</code> Investigation started <time>2026-12-17T16:17:22.680Z</time></li><li><code>+0.1 s</code> Regression detected <time>2026-12-17T16:17:22.815Z</time></li><li><code>+0.2 s</code> Plan created <time>2026-12-17T16:17:22.836Z</time></li><li><code>+0.2 s</code> Repair started <time>2026-12-17T16:17:22.851Z</time></li><li><code>+19.8 s</code> Candidate produced <time>2026-12-17T16:17:42.484Z</time></li><li><code>+19.8 s</code> Independent verification started <time>2026-12-17T16:17:42.490Z</time></li><li><code>+20.1 s</code> Independent verification passed <time>2026-12-17T16:17:42.724Z</time></li></ol></section>
+    <section class="full"><h2>Exact diff</h2><pre><span class="meta">--- a/src/checkout.ts</span>
+<span class="meta">+++ b/src/checkout.ts</span>
+<span class="meta">@@ -22,1 +22,1 @@</span>
+<span class="remove">-  const taxCents = Math.round(natural(subtotalCents * 8) / 100);</span>
+<span class="add">+  const taxCents = Math.round(natural(taxable * 8) / 100);</span>
+<span class="context"></span></pre></section><section class="full"><h2>Decision</h2><button disabled>Approve</button> <button disabled>Reject</button>
+    <p>Candidate SHA: <code>8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19</code><br>Evidence digest: <code>7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13</code></p>
+    Approval is accepted only for the exact verified candidate and evidence digest. The candidate is re-frozen immediately before approval.</section></main>
+    <footer><dl><dt>summarySha256</dt><dd><code>d94799444ab464d66a2d5f82db00eeed3b5374aed103a479e2ac7968be2463b7</code></dd><dt>qualityGateSha256</dt><dd><code>ce8f2b99c0820084d43b3ae1c8fff60e09266121bcd64016ef5d686e27709c8a</code></dd><dt>evidenceDigest</dt><dd><code>7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13</code></dd><dt>candidateSha</dt><dd><code>8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19</code></dd><dt>reportDataSha256</dt><dd><code>eb5ac0070b47a1505b207c646f8beaf4b762712a2767338220457c301248735e</code></dd></dl>DawnOps Morning Report generator · Static report: no action is performed from this page</footer></body></html>

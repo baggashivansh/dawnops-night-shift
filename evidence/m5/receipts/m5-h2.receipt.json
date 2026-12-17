@@ -1,0 +1,44 @@
+{
+ "label": "m5-h2",
+ "omegaStatus": "failed",
+ "omegaWorkerStatus": "failed",
+ "omegaExitCode": 1,
+ "omegaDurationMs": 448171,
+ "omegaTimedOut": false,
+ "tirionOutcome": {
+  "status": "incomplete",
+  "reason": "recovery_exhausted"
+ },
+ "tirionExitClassification": "incomplete",
+ "tirionIncomplete": {
+  "reason": "recovery_exhausted",
+  "had_tool_successes": true
+ },
+ "tirionSessionId": "sess_16fce79e8089564d",
+ "tools": {
+  "calls": 21,
+  "successes": 18,
+  "errors": 3,
+  "denials": 0
+ },
+ "permissions": {
+  "mode": "fail-on-ask",
+  "auto_approved": 0,
+  "denied": 0
+ },
+ "provider": "openai_codex",
+ "billing": null,
+ "watchdog": {
+  "command": "run-tirion-task.sh",
+  "pid": 43792,
+  "startedAt": "2026-12-17T17:04:16.646Z",
+  "deadline": "2026-12-17T17:34:16.646Z",
+  "deadlineSeconds": 1800,
+  "leftoverGroupKilled": false,
+  "outcome": "exited",
+  "exitCode": 1,
+  "endedAt": "2026-12-17T17:11:45.905Z",
+  "durationMs": 449259
+ },
+ "tirionFinalText": "**M5 H2 implemented** on `m5-report`, base `b80927c`. No Git mutations.\n\n### Part A\nCharacterised the original regex through eight `evaluatePatch` tests before replacing it with a linear, regex-free scanner. Only `lines()` changed in `policy.ts`.\n\n- Original: **8/8**, exit 0; 30 KiB case 6.64 ms.\n- Replacement: **8/8**, exit 0; 30 KiB case 3.67 ms.\n\n### Parts B and C\nAdded Sonar evidence summaries, failing conditions, optional source SHA binding, strict gate validation, and the requested report presentation changes.\n\nSignal key order:\n- Sonar: `status`, `reasonCode`, `analyzedSha`, `detail`, `conditions`\n- Vortex: `status`, `reasonCode`, `analyzedSha`, `detail`\n- Internal: `status`, `reasonCode`\n\n### Verification\n\n| Check | Observed result | Exit |\n|---|---|---:|\n| Lint | Pass, zero warnings | 0 |\n| Typecheck | Pass | 0 |\n| Focused suite | 33/33 | 0 |\n| Full suite #1 | 372/373 | 1 |\n| Full suite #2 | 372/373 | 1 |\n| Build | NOT RUN | — |\n\nBoth full runs failed only the known `garbage exit and detached orphan sweep` assertion. Left unchanged.\n\nBuild was not run because `tsconfig.build.json` emits into `dist/`, outside the explicit write allowlist.\n\n### Changed files\n\n- `src/repair/policy.ts`\n- `src/quality/{gate,sonar}.ts`\n- `src/report/{html,style}.ts`\n- `test/unit/repair/lines.test.ts` (new)\n- `test/unit/quality/gate.test.ts`\n- `test/unit/report/report.test.ts`\n\n### Decisions and remaining risks\n\n- Repair line counts sum each file’s maximum added/removed count.\n- Missing analysis retains its unavailable reason; stale analysis discards its detail and conditions.\n- **Weak coverage:** C1/C8 visual presentation, C2 plural forms, C4 every humanised reason, and C6 all missing-value combinations.\n- Browser rendering, real SonarQube rescanning, build output, and independent verification remain unverified.\n\nH2 is implemented. Neither full-suite run exposed a failure caused by the changes.\n\n- **Lint and typecheck:** passed.\n- **Focused tests:** 33/33 passed.\n- **Full tests, twice:** 372/373 passed each time. Both failed only the known sandbox-dependent orphan-sweep assertion in `worker.test.ts`. I left that unrelated code unchanged.\n- **Build:** not run because it writes to `dist/`, outside the authorized paths.\n\nRemaining verification requires running the full suite outside the sandbox and permitting build output in `dist/`. Real SonarQube rescanning remains unverified."
+}

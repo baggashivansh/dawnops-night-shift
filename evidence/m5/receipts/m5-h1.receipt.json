@@ -1,0 +1,44 @@
+{
+ "label": "m5-h1",
+ "omegaStatus": "failed",
+ "omegaWorkerStatus": "failed",
+ "omegaExitCode": 1,
+ "omegaDurationMs": 751886,
+ "omegaTimedOut": false,
+ "tirionOutcome": {
+  "status": "incomplete",
+  "reason": "recovery_exhausted"
+ },
+ "tirionExitClassification": "incomplete",
+ "tirionIncomplete": {
+  "reason": "recovery_exhausted",
+  "had_tool_successes": true
+ },
+ "tirionSessionId": "sess_39192ec8347226b0",
+ "tools": {
+  "calls": 36,
+  "successes": 29,
+  "errors": 7,
+  "denials": 0
+ },
+ "permissions": {
+  "mode": "fail-on-ask",
+  "auto_approved": 0,
+  "denied": 0
+ },
+ "provider": "openai_codex",
+ "billing": null,
+ "watchdog": {
+  "command": "run-tirion-task.sh",
+  "pid": 18457,
+  "startedAt": "2026-12-17T16:43:55.370Z",
+  "deadline": "2026-12-17T17:28:55.370Z",
+  "deadlineSeconds": 2700,
+  "leftoverGroupKilled": false,
+  "outcome": "exited",
+  "exitCode": 1,
+  "endedAt": "2026-12-17T16:56:28.811Z",
+  "durationMs": 753441
+ },
+ "tirionFinalText": "**All 21 M5/H1 tests pass consistently.** The full suite remains red solely on an existing worker test that also failed at the TDD red checkpoint.\n\n### Verification\n\n| Check | Exit | Result |\n|---|---:|---|\n| TDD red checkpoint | 1 | 339 passed, 22 failed |\n| Lint | 0 | Zero warnings |\n| Typecheck | 0 | Passed |\n| Build | 0 | Passed |\n| Full suite 1 | 1 | 360/361 passed — 62.65 s |\n| Full suite 2 | 1 | 360/361 passed — 56.86 s |\n| Focused run 1 | 0 | 21/21 — 6.67 s |\n| Focused run 2 | 0 | 21/21 — 6.57 s |\n| Focused run 3 | 0 | 21/21 — 6.74 s |\n\n**Remaining failure:** `test/unit/repair/worker.test.ts:47`, `garbage exit and detached orphan sweep`, asserting `r.sweptProcesses >= 1`. Both full runs reported sandbox permission failures. The exact causal relationship remains unconfirmed. I left the immutable worker implementation and tests unchanged.\n\nImplemented approval hardening, committed manifest pins, strict quality signals and gate, deterministic report data, static HTML rendering and atomic report generation. Fixed shared-data mutation affecting the report generation test.\n\nNo further task-specific failures were observed. No Git mutations or evidence modifications.\n\n**Status:** M5/H1 focused verification passed; repository-wide green remains blocked by the unrelated worker failure."
+}

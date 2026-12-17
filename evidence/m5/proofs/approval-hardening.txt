@@ -1,0 +1,15 @@
+(node:72135) [OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT] Warning: tool calls re-run on resume: no durable tool journal. Set up a tool journal, or move effects after the last workflowInterrupt() call; see https://docs.futureagi.com/docs/omega/orchestration/workflows-execution#pause-inside-a-tool-step
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified decision: exact (1160.002166ms)
+✔ verified decision: restored (992.021125ms)
+✔ verified decision: mutations (1009.002375ms)
+✔ verified decision: reject (994.195334ms)
+✔ verified decision: stop (761.22575ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6318.337459

@@ -1,0 +1,7 @@
+[
+ {"id":"A1","name":"evidence digest binding dropped at approval","file":"src/workflow/approval.ts","from":"if (evidenceDigest !== verified.evidenceDigest) throw new ApprovalRejectedError('EVIDENCE_MISMATCH');","to":""},
+ {"id":"A2","name":"candidate change at approval time ignored","file":"src/workflow/approval.ts","from":"throw new ApprovalRejectedError('CANDIDATE_CHANGED');","to":"void 0;"},
+ {"id":"Q1","name":"stale Sonar analysis (SHA mismatch) accepted","file":"src/quality/sonar.ts","from":"if (analyzedSha !== expectedSha) return signal('UNAVAILABLE','STALE_ANALYSIS');","to":""},
+ {"id":"Q2","name":"UNAVAILABLE treated as PASS for required signals","file":"src/quality/gate.ts","from":"policy.requiredSignals.includes(k) && signals[k].status!=='PASS'","to":"policy.requiredSignals.includes(k) && signals[k].status==='FAIL'"},
+ {"id":"R1","name":"HTML escaping of < removed","file":"src/report/html.ts","from":".replaceAll('<','&lt;')","to":""}
+]

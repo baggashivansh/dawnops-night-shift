@@ -1,0 +1,10 @@
+[
+  {
+    "rule": "typescript:S7737",
+    "severity": "MINOR",
+    "type": "CODE_SMELL",
+    "component": "src/quality/gate.ts",
+    "line": 13,
+    "message": "Do not use an object literal as default for parameter `policy`."
+  }
+]

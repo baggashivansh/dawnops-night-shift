@@ -1,0 +1,2 @@
+3842a4a738298061625ce4ab1b8c2323b7fa1ec878ed78dddab1cd253a2320ea  src/investigator/checks/checkout-total.ts
+c2a0b90ce1eecacdb33464c998c2ce8091a55f1270b8c5bbd659fbcdb24a1639  src/investigator/checks/checkout-suite.ts

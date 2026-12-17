@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "SonarQube Community Build",
+    "version": "26.12.0.136340",
+    "mode": "local-community"
+  },
+  "subject": "candidate",
+  "projectKey": "dawnops-night-watch-candidate",
+  "analyzedSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+  "analysisId": "4642c1ed-ee6c-4e11-80db-01c7b08415e8",
+  "analyzedAt": "2026-12-17T17:02:50.000Z",
+  "ceTaskStatus": "SUCCESS",
+  "qualityGate": {
+    "name": "DawnOps overall code",
+    "status": "OK",
+    "conditions": [
+      {
+        "metric": "reliability_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metric": "security_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metric": "sqale_rating",
+        "status": "OK",
+        "actualValue": "1",
+        "errorThreshold": "1"
+      },
+      {
+        "metric": "bugs",
+        "status": "OK",
+        "actualValue": "0",
+        "errorThreshold": "0"
+      },
+      {
+        "metric": "vulnerabilities",
+        "status": "OK",
+        "actualValue": "0",
+        "errorThreshold": "0"
+      }
+    ]
+  },
+  "issues": {
+    "bugs": 0,
+    "vulnerabilities": 0,
+    "codeSmells": 0,
+    "securityHotspots": 0
+  },
+  "measures": {
+    "ncloc": 23
+  }
+}

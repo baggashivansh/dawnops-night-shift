@@ -1,0 +1,18 @@
+[
+  {
+    "rule": "typescript:S8786",
+    "severity": "MAJOR",
+    "type": "CODE_SMELL",
+    "component": "src/repair/policy.ts",
+    "line": 32,
+    "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+  },
+  {
+    "rule": "typescript:S5850",
+    "severity": "MAJOR",
+    "type": "BUG",
+    "component": "src/repair/policy.ts",
+    "line": 32,
+    "message": "Group parts of the regex together to make the intended operator precedence explicit."
+  }
+]

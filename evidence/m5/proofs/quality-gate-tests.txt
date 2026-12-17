@@ -1,0 +1,17 @@
+✔ optional source binding rejects stale evidence and invalid revisions (2.761292ms)
+✔ only the first ten failing conditions survive and are digest bound (0.498458ms)
+✔ UNAVAILABLE !== PASS; optional absence and deterministic digest (0.640458ms)
+✔ Sonar classification fails closed (0.425917ms)
+✔ Vortex PASS requires tool and SHA; optional FAIL blocks (0.342917ms)
+✔ blocks candidateVerified (0.22325ms)
+✔ blocks trustedChecks (0.0935ms)
+✔ blocks patchPolicy (0.077416ms)
+✔ blocks sonarCandidate (0.16575ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.771791

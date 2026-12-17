@@ -568,6 +568,18 @@ Deviations: (1) G1 Omega status `failed` though work valid. (2) Tirion cannot ru
 
 NOT RUN: Sonar/Vortex, CI, push of M4, human approval, M5. Owner decisions needed: accept/reject M4; push/integrate `m4-verify`; M5 scope.
 
+## Phase 7 — M4 accepted, integrated; M5 execution (2026-12-17, evening IST)
+
+M4 ACCEPTED. `m4-verify` pushed (remote SHA verified `c31d0dbabfbb880c503f228d4f3f2300a346f3f2`); file list inspected, token-pattern scan clean, `evidence/m4` present, no worker HOME or candidate workspace committed; `main` fast-forwarded to it (no force push, no history rewrite). **Final main SHA after M4 integration: `c31d0dbabfbb880c503f228d4f3f2300a346f3f2`.** The canonical M4 run remains **unapproved** (no `HUMAN_APPROVED`); its evidence is untouched.
+
+M5 (owner-authorized, branch `m5-report` from that SHA, start 16:30:48Z): quality gate, hardened human review, Morning Report. Tirion under Omega with the external watchdog authored the product code in two runs (H1: approval hardening, manifest, quality-gate model, report data + HTML; H2: Sonar-driven `lines()` fix, signal detail/conditions, presentation). Both runs: Omega `failed`, Tirion `incomplete (recovery_exhausted)`, output independently verified (scope check, lint, typecheck, build, `npm test` 373/373 outside the sandbox) and recorded as observed. Cursor wrote only harnesses (`spikes/m5-sonar/run-sonar.ts`, `spikes/m5-demo/build-quality-gate.ts`), mutants, evidence and docs, ran SonarQube, generated the report and reviewed. Source analysed by Sonar: `3c7171836ab739fe2af9748d7edba5d2a9dada99`.
+
+Results: real local SonarQube Community Build 26.12.0.136340 analysis, SHA-bound. The first analysis (`c31d0db`) FAILED the stricter overall-code gate on a real finding (`src/repair/policy.ts` super-linear regex, S5850/S8786); fixed by Tirion; re-analysis of `3c71718` passes (1 open minor smell S7737). Verified candidate analysis passes. Vortex `disabled` -> UNAVAILABLE (optional). Quality gate `READY_FOR_REVIEW`. Morning Report and compact report data generated deterministically from the canonical run. 5/5 targeted mutants killed. Details: `evidence/m5/README.md`, `evidence/m5/security-review.md`.
+
+Deviations: (1) both Tirion runs Omega `failed` though work valid. (2) Sonar ran locally, not the event SonarQube Cloud project (owner action still BLOCKED); `test/**` not scanned because the scanner's JS bridge crashed with tests included (cause UNKNOWN, four attempts, logs not kept). (3) Default "Sonar way" gate passes first analyses vacuously, so a stricter overall-code gate was configured by the harness (stricter, not weaker). (4) Vortex setup not attempted (host Tirion config mutation; not an independent signal). (5) M5 not pushed.
+
+NOT RUN: SonarQube Cloud main gate, Vortex, CI, push of M5, human approval of the canonical run, interactive approval UI. Owner decisions needed: accept/reject M5; push/integrate `m5-report`; create the event Sonar Cloud org/project; final product/demo milestone scope.
+
 ## Handoff template (append per completed/blocked task)
 
 ## Handoff template (append per completed/blocked task)
