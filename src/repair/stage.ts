@@ -22,6 +22,9 @@ export interface RepairConfig {
 }
 const blocked = (reasonCode: string) => ({outcome:'blocked' as const,reasonCode});
 const failed = (reasonCode: string) => ({outcome:'failed' as const,reasonCode});
+export const readValidatedInvestigation = investigation as (
+  config: { evidenceRoot: string; investigator: Pick<InvestigatorConfig, 'fixtureName'> }, runId: string,
+) => ReturnType<typeof investigation>;
 async function investigation(c: RepairConfig, runId: string) {
   if (!isRunId(runId)) return null;
   const dir = join(c.evidenceRoot,runId), path = join(dir,'investigation.json');

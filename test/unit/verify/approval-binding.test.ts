@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { appendFile, cp } from 'node:fs/promises';
+import { review, id, temp, ledgerAt, eventsPath } from '../workflow/helpers.ts';
+import { approve } from '../../../src/workflow/review.ts';
+import { freezeCandidate } from '../../../src/verify/index.ts';
+import { scenario } from './helpers.ts';
+await test('only exact binding accepted in a separate test ledger',async t=>{
+  const r = await scenario(t,'pass');
+  const binding = review(r.state);
+  const copy = await temp(t);
+  await cp(eventsPath(r.deps.root),eventsPath(copy));
+  const ledger = await ledgerAt(copy);
+  await assert.rejects(approve(ledger,id,{...binding,candidateSha:'a'.repeat(64)}));
+  await assert.rejects(approve(ledger,id,{...binding,evidenceDigest:'a'.repeat(64)}));
+  assert.equal((await approve(ledger,id,binding)).state.status,'SUCCEEDED');
+  await appendFile(r.file,' ');
+  await assert.rejects(freezeCandidate(r.freeze),{code:'CANDIDATE_CHANGED'});
+  await r.bind((_,clean)=>clean);
+  assert.notEqual(r.ctx.candidateSha,binding.candidateSha);
+  await assert.rejects(approve(r.deps.ledger,id,{...binding,candidateSha:r.ctx.candidateSha}));
+});
