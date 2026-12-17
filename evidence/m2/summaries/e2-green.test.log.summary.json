@@ -1,0 +1,15 @@
+{
+  "totals": [
+    "# tests 281",
+    "# suites 1",
+    "# pass 279",
+    "# fail 2",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0"
+  ],
+  "failingTopLevel": [
+    "default permissions deny a sibling canary",
+    "night watch resumes CHECK_TIMEOUT without cached block"
+  ]
+}

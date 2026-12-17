@@ -1,0 +1,62 @@
+[
+  {
+    "id": "N01",
+    "name": "post-run tree digest not compared",
+    "result": "KILLED"
+  },
+  {
+    "id": "N02",
+    "name": "exit/verdict consistency check removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "N03",
+    "name": "unexpected exit codes accepted",
+    "result": "KILLED"
+  },
+  {
+    "id": "N04",
+    "name": "timeout misclassified",
+    "result": "KILLED"
+  },
+  {
+    "id": "N05",
+    "name": "non-UTF8 output reported as runtime unavailable",
+    "result": "KILLED"
+  },
+  {
+    "id": "N06",
+    "name": "clean verdict reported as issue",
+    "result": "KILLED"
+  },
+  {
+    "id": "N07",
+    "name": "pass flag not cross-checked with values",
+    "result": "KILLED"
+  },
+  {
+    "id": "N08",
+    "name": "output cap off by a megabyte",
+    "result": "KILLED"
+  },
+  {
+    "id": "N09",
+    "name": "kill child only, not process group",
+    "result": "KILLED"
+  },
+  {
+    "id": "N10",
+    "name": "non-regular fixture entries accepted",
+    "result": "KILLED(timeout)"
+  },
+  {
+    "id": "N11",
+    "name": "parent environment inherited",
+    "result": "SURVIVED"
+  },
+  {
+    "id": "N12",
+    "name": "permission restriction never applied",
+    "result": "KILLED"
+  }
+]

@@ -1,6 +1,6 @@
 # progress.md — single source of project handoff
 
-Last recorded: 2026-12-17 (IST) — see "Phase 2 — M0 execution". Maintainer: owner-designated coordinator (not yet assigned). Status: **M1 (run model, JSONL ledger, stub Omega workflow, SIGKILL recovery) implemented and verified on branch `m1-run-model`; STOPPED, M2 NOT started.** Earlier: **M0 (repository foundation, runtime baseline, Omega/Tirion + crash/resume spikes, TypeScript scaffold with `doctor`) executed under owner approval O1–O7. STOPPED after M0; Regression Night Watch (M1+) NOT started.** Older "implementation locked" statements below are historical Dec 15/17-morning records. This file records observed state, not aspirations. Do not mark a task done without exact evidence. Coordinator alone edits this shared file; concurrent workers send handoff notes.
+Last recorded: 2026-12-17 (IST) — see "Phase 2 — M0 execution". Maintainer: owner-designated coordinator (not yet assigned). Status: **M2 (deterministic regression detection: broken => ISSUE => PLANNED, clean => CLEAN, infra => BLOCKED) implemented and verified on branch `m2-night-watch`; STOPPED, M3 NOT started.** Earlier: **M1 (run model, JSONL ledger, stub Omega workflow, SIGKILL recovery) implemented and verified on branch `m1-run-model`; STOPPED, M2 NOT started.** Earlier: **M0 (repository foundation, runtime baseline, Omega/Tirion + crash/resume spikes, TypeScript scaffold with `doctor`) executed under owner approval O1–O7. STOPPED after M0; Regression Night Watch (M1+) NOT started.** Older "implementation locked" statements below are historical Dec 15/17-morning records. This file records observed state, not aspirations. Do not mark a task done without exact evidence. Coordinator alone edits this shared file; concurrent workers send handoff notes.
 
 ## Current snapshot
 - Product: DawnOps. Proposed slug: `dawnops`. Tagline: Find tomorrow’s failures tonight.
@@ -535,6 +535,18 @@ Limitations: single machine; stubs only (no Tirion repair worker, no investigato
 - Verified commands: `evidence/m1/verification/final.txt`. NOT RUN: Sonar/Vortex, CI, push/PR/merge.
 - Budget: ChatGPT-plan quota only (subscription billing); no purchases.
 - Owner decisions needed: approve pushing `m1-run-model` and fast-forwarding `main`; approve M2 scope.
+
+## Phase 4 — M1 accepted, integrated; M2 execution (2026-12-17, evening IST)
+
+M1 ACCEPTED by owner (residual risks accepted: attested approver, no tamper evidence, power-loss durability UNKNOWN, PID reuse/stale-lock race, fsync mutants UNKNOWN, array-level Proxy, per-run effect file, stray checkpoint temp, Omega tool-journal warning). `m1-run-model` pushed to origin (remote SHA verified equal to local `a29ee99342239014aae9bd9e200505cf58935cb1`), `evidence/m1` present on the remote, staged file list and token-shape scan inspected. `main` fast-forwarded `bc4b560 -> a29ee99342239014aae9bd9e200505cf58935cb1` with `git push origin a29ee99:refs/heads/main` (no force). **Final main SHA after M1 integration: `a29ee99342239014aae9bd9e200505cf58935cb1`.**
+
+M2 (owner-authorized): branch `m2-night-watch` from that main SHA. Tasks: T1 fixture, T2 trusted check, T3 investigator, T4 issue evidence, T5 workflow integration (`stopAt:'PLANNED'`), T6 security review. Tirion under Omega authored all `src/investigator/**`, `fixtures/**`, new tests and the `stopAt` change (E1 red, E2 green, E3 symlink-path fix found by independent verification, E4 env-isolation test for a surviving mutant). Cursor authored the demo runner `spikes/m2-demo/run-demo.ts`, mutation harness/mutants, prompts, evidence and docs. Details, receipts, digests and honest notes: `evidence/m2/README.md`.
+
+Result: 284 tests (`npm test`), lint/typecheck/build/audit exit 0 (final record: `evidence/m2/verification/final.txt`). Targeted mutation 11/12 killed, the survivor closed by E4. Security review: `evidence/m2/security-review.md` (network egress of the check not denied; first-party check only).
+
+Deviations: (1) E1 Omega run `timed_out` after 2 h 13 min although the limit was 50 min; Tirion's deliverable existed; cause UNKNOWN; leftover process killed; deliverable verified independently. This pushed total wall-clock past the 2 h ceiling (see report: ~1 h 20 min active work plus the E1 hang); no owner review requested because there was no functional blocker. (2) Tirion's E2 report (281/281) did not hold in my shell (2 failures under symlinked macOS `TMPDIR`); fixed in E3. (3) `npm run test:coverage` fails 2 env tests due to `NODE_V8_COVERAGE`; not fixed. (4) The auto-review layer blocked an implementation Tirion launch as out of scope; retried through the approval card. (5) M2 branch not pushed (only M1 push was authorized).
+
+Handoff: base `a29ee99342239014aae9bd9e200505cf58935cb1`; head SHA in the report; NOT RUN: Sonar/Vortex, CI, push of M2, repair worker. Owner decisions needed: push/integrate `m2-night-watch`; M3 scope.
 
 ## Handoff template (append per completed/blocked task)
 

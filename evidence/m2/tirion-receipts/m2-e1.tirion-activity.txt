@@ -1,0 +1,32 @@
+tirion: session sess_12a09a465e539ec0
+tool: shell, cat src/run/README.md src/ledger/README.md src/workflow/README.md src/workflow/stages.ts src/workflow/steps.ts src/workflow/wor
+tool: shell, cat src/workflow/stages.ts src/workflow/steps.ts src/workflow/workflow.ts SECURITY.md; git status --short; git rev-parse HEAD; 
+tool: shell, tail -12 SECURITY.md; git status --short; git rev-parse HEAD; git branch --show-current; git log -1 --oneline; git worktree lis
+tool: shell, cat test/unit/workflow/helpers.ts test/unit/workflow/scenarios.test.ts test/unit/workflow/idempotency.test.ts; cat tsconfig.bui
+tool: apply_patch, test/unit/workflow/stopat.test.ts
+tool: write_file, src/investigator/checks/checkout-total.ts
+tool: shell, node --permission --allow-fs-read="$PWD/src/investigator/checks/checkout-total.ts" --allow-fs-read="$PWD/fixtures/checkout-regr
+tool: apply_patch, src/investigator/fixture.ts
+tool: shell, cat test/unit/ledger/helpers.ts
+tool: write_file, test/unit/investigator/helpers.ts
+tool: write_file, test/unit/investigator/trusted-check.test.ts
+tool: write_file, test/unit/investigator/fixture.test.ts
+tool: write_file, test/unit/investigator/runner.test.ts
+tool: write_file, test/unit/investigator/result.test.ts
+tool: write_file, test/unit/investigator/evidence.test.ts
+tool: write_file, test/unit/investigator/investigator.test.ts
+tool: write_file, test/unit/investigator/night-watch.integration.test.ts
+tool: shell, npm run lint
+tool: shell, npm run lint, failed: exit 1
+tool: apply_patch, fixtures/checkout-regression/broken/src/checkout.ts
+tool: shell, npm run lint && npm run typecheck && npm run build
+tool: write_file, src/investigator/README.md
+tool: shell, node src/investigator/checks/checkout-total.ts <REPO>/fixtures/checkout-regression/broke
+tool: shell, node src/investigator/checks/checkout-total.ts <REPO>/fixtures/checkout-regression/broke
+tool: shell, node src/investigator/checks/checkout-total.ts <REPO>/fixtures/checkout-regression/clean
+tool: shell, npm test
+tool: shell, npm test, failed: exit 1
+tool: read_tool_output, call_a41aa88b9b404456b5e56e6d81547fcd
+tool: read_tool_output, call_a41aa88b9b404456b5e56e6d81547fcd
+tool: shell, git status --short --untracked-files=all
+tirion: provider retry 1, stream idle timeout, retrying in 0s

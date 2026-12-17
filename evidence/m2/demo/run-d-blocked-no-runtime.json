@@ -1,0 +1,51 @@
+{
+  "label": "run-d-blocked-no-runtime",
+  "runId": "run-d-blocked-no-runtime",
+  "fixtureName": "checkout-regression/broken",
+  "wallMs": 135,
+  "finalStatus": "BLOCKED",
+  "terminal": false,
+  "halted": true,
+  "omega": {
+    "status": "succeeded",
+    "resumedFromCheckpoint": false
+  },
+  "terminalReasonCode": null,
+  "blocked": {
+    "from": "INVESTIGATING",
+    "reasonCode": "RUNTIME_UNAVAILABLE"
+  },
+  "eventSequence": [
+    {
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "eventId": "run-d-blocked-no-runtime:created",
+      "timestamp": "2026-12-17T14:57:15.286Z",
+      "payload": {
+        "signal": {
+          "kind": "night-watch",
+          "ref": "fixture:checkout-regression/broken"
+        },
+        "maxAttempts": 2
+      }
+    },
+    {
+      "sequence": 2,
+      "type": "INVESTIGATION_STARTED",
+      "eventId": "run-d-blocked-no-runtime:investigate:started",
+      "timestamp": "2026-12-17T14:57:15.309Z",
+      "payload": {}
+    },
+    {
+      "sequence": 3,
+      "type": "RUN_BLOCKED",
+      "eventId": "run-d-blocked-no-runtime:terminal:RUN_BLOCKED:1",
+      "timestamp": "2026-12-17T14:57:15.325Z",
+      "payload": {
+        "reasonCode": "RUNTIME_UNAVAILABLE"
+      }
+    }
+  ],
+  "effectReceiptKeys": [],
+  "investigationEvidence": null
+}

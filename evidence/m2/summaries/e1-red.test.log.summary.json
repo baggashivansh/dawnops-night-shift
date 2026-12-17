@@ -1,0 +1,29 @@
+{
+  "totals": [
+    "# tests 281",
+    "# suites 1",
+    "# pass 265",
+    "# fail 16",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0"
+  ],
+  "failingTopLevel": [
+    "PLANNED stop is inert until removed",
+    "canonical check protocol and strict rejection matrix",
+    "canonical facts and atomic private evidence",
+    "default permissions deny a sibling canary",
+    "infrastructure blocks without leaking details",
+    "literal argv, isolated env and exit capture",
+    "night watch isolates PLANNED and CLEAN histories",
+    "night watch resumes CHECK_TIMEOUT without cached block",
+    "night watch resumes RUNTIME_UNAVAILABLE without cached block",
+    "real investigation binds repeatable facts and detects a corrected copy",
+    "reap process group on stderr",
+    "reap process group on stdout",
+    "reap process group on timeout",
+    "reject special files and resource excess",
+    "reject unsafe fixture names and links",
+    "tree digest frames names and content, ignores metadata"
+  ]
+}

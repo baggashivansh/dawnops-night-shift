@@ -36,6 +36,17 @@ Details, limitations and mutation tables: `m1/README.md`. Security review: `m1/s
 | M1-SEC-001 | Security review of 10 areas | Cursor (manual) | `m1/security-review.md` | VERIFIED with RESIDUALs | Approver authentication, tamper evidence, power-loss durability and lock races are residual risks. |
 | M1-VERIFY-001 | lint, typecheck, build, tests, coverage, `npm audit` at the final head | Cursor ran project scripts | `m1/verification/final.txt`, `m1/summaries/coverage.report.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI run yet. |
 
+## M2 evidence index
+
+Judge-readable summary, receipts, honest notes: `m2/README.md`. Security review: `m2/security-review.md`. Final clean-clone verification: `m2/verification/final.txt`.
+
+| ID | What it shows | Actor / tool | Artifact(s) | Classification | Limitations |
+|---|---|---|---|---|---|
+| M2-FIXTURE-001 | Synthetic checkout fixtures (`broken` seeds one tax-on-undiscounted-subtotal bug; `clean` is the reference), differing by exactly one line | Tirion under Omega (E1) | `fixtures/checkout-regression/`, `m2/trusted-check/` | VERIFIED | Synthetic demo material. |
+| M2-DETECT-001 | Trusted deterministic check + bounded investigator: broken => ISSUE => `PLANNED`; clean => `CLEAN`; hung check / missing runtime => `BLOCKED`; identical digests across two independent runs | Tirion under Omega (E1-E4); Cursor demo runner | `m2/demo/*.json`, `m2/README.md` | VERIFIED | No repair worker; plan is a stub; permission flags are a guardrail, not a sandbox; network not denied; macOS arm64 only. |
+| M2-SEC-001 | Security review (injection, traversal, symlinks, env, caps, timeout/cleanup, network, malformed output) | Cursor (manual) | `m2/security-review.md` | VERIFIED with RESIDUALs | Network egress not prevented; escaped descendants; transient fixture swap. |
+| M2-VERIFY-001 | lint, typecheck, build, 284 tests, audit; targeted mutation 11/12 then 12/12 | Cursor ran scripts | `m2/verification/final.txt`, `m2/mutation/` | VERIFIED (single machine) | `npm run test:coverage` fails 2 env-isolation tests (Node coverage re-injects `NODE_V8_COVERAGE`). |
+
 ## Not evidenced yet (do not infer)
 
-Sonar/Vortex integration, investigation, patch policy, independent verifier, human approval, morning report, scheduled or unattended operation. All are future milestones.
+Sonar/Vortex integration, patch policy, independent verifier, human approval, morning report, scheduled or unattended operation. All are future milestones.

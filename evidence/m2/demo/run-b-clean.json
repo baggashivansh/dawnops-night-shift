@@ -1,0 +1,146 @@
+{
+  "label": "run-b-clean",
+  "runId": "run-b-clean",
+  "fixtureName": "checkout-regression/clean",
+  "wallMs": 272,
+  "finalStatus": "CLEAN",
+  "terminal": true,
+  "halted": true,
+  "omega": {
+    "status": "succeeded",
+    "resumedFromCheckpoint": false
+  },
+  "terminalReasonCode": null,
+  "blocked": null,
+  "eventSequence": [
+    {
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "eventId": "run-b-clean:created",
+      "timestamp": "2026-12-17T14:57:14.380Z",
+      "payload": {
+        "signal": {
+          "kind": "night-watch",
+          "ref": "fixture:checkout-regression/clean"
+        },
+        "maxAttempts": 2
+      }
+    },
+    {
+      "sequence": 2,
+      "type": "INVESTIGATION_STARTED",
+      "eventId": "run-b-clean:investigate:started",
+      "timestamp": "2026-12-17T14:57:14.396Z",
+      "payload": {}
+    },
+    {
+      "sequence": 3,
+      "type": "NO_ISSUE_FOUND",
+      "eventId": "run-b-clean:investigate:clean",
+      "timestamp": "2026-12-17T14:57:14.570Z",
+      "payload": {
+        "evidenceDigest": "7969a09d1574cd77788ee3f074dcd231899a4834f04382d2d9868d0f70d35b06"
+      }
+    }
+  ],
+  "effectReceiptKeys": [
+    "investigate"
+  ],
+  "investigationEvidence": {
+    "facts": {
+      "schemaVersion": 1,
+      "kind": "regression-investigation",
+      "checkId": "checkout-total-v1",
+      "checkSha256": "3842a4a738298061625ce4ab1b8c2323b7fa1ec878ed78dddab1cd253a2320ea",
+      "fixture": {
+        "name": "checkout-regression/clean",
+        "treeSha256": "136baca52be1d7017bac41a275e04bb0b2ba6635e2710f74323cd613f4f88b42"
+      },
+      "verdict": "clean",
+      "cases": [
+        {
+          "id": "no-discount-free-shipping",
+          "expected": {
+            "subtotalCents": 5000,
+            "discountCents": 0,
+            "taxCents": 400,
+            "shippingCents": 0,
+            "totalCents": 5400
+          },
+          "observed": {
+            "subtotalCents": 5000,
+            "discountCents": 0,
+            "taxCents": 400,
+            "shippingCents": 0,
+            "totalCents": 5400
+          },
+          "pass": true
+        },
+        {
+          "id": "small-order-pays-shipping",
+          "expected": {
+            "subtotalCents": 1500,
+            "discountCents": 0,
+            "taxCents": 120,
+            "shippingCents": 500,
+            "totalCents": 2120
+          },
+          "observed": {
+            "subtotalCents": 1500,
+            "discountCents": 0,
+            "taxCents": 120,
+            "shippingCents": 500,
+            "totalCents": 2120
+          },
+          "pass": true
+        },
+        {
+          "id": "ten-percent-discount-tax-on-discounted-subtotal",
+          "expected": {
+            "subtotalCents": 10000,
+            "discountCents": 1000,
+            "taxCents": 720,
+            "shippingCents": 0,
+            "totalCents": 9720
+          },
+          "observed": {
+            "subtotalCents": 10000,
+            "discountCents": 1000,
+            "taxCents": 720,
+            "shippingCents": 0,
+            "totalCents": 9720
+          },
+          "pass": true
+        },
+        {
+          "id": "discount-drops-order-below-free-shipping",
+          "expected": {
+            "subtotalCents": 5500,
+            "discountCents": 1100,
+            "taxCents": 352,
+            "shippingCents": 500,
+            "totalCents": 5252
+          },
+          "observed": {
+            "subtotalCents": 5500,
+            "discountCents": 1100,
+            "taxCents": 352,
+            "shippingCents": 500,
+            "totalCents": 5252
+          },
+          "pass": true
+        }
+      ]
+    },
+    "factsSha256": "7969a09d1574cd77788ee3f074dcd231899a4834f04382d2d9868d0f70d35b06",
+    "inspectedAt": "2026-12-17T14:57:14.561Z",
+    "durationMs": 158,
+    "command": {
+      "runtime": "node",
+      "script": "checks/checkout-total",
+      "argv": [
+        "checkout-regression/clean"
+      ]
+    }
+  }
+}

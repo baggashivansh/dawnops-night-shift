@@ -1,0 +1,15 @@
+{
+  "totals": [
+    "# tests 284",
+    "# suites 1",
+    "# pass 282",
+    "# fail 2",
+    "# cancelled 0",
+    "# skipped 0",
+    "# todo 0"
+  ],
+  "failingTopLevel": [
+    "investigator runs the check without inheriting the parent environment",
+    "literal argv, isolated env and exit capture"
+  ]
+}

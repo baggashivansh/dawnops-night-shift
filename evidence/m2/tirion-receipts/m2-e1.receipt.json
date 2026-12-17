@@ -1,0 +1,38 @@
+{
+  "label": "m2-e1",
+  "runner": "omega subagent run --command tirion (minimal disposable HOME: tight variant)",
+  "omegaStatus": "timed_out",
+  "omegaCode": null,
+  "workerStatus": "timed_out",
+  "workerExitCode": 1,
+  "startedAt": "2026-12-17T11:35:31.137Z",
+  "endedAt": "2026-12-17T13:48:48.703Z",
+  "durationMs": 7997822,
+  "timedOut": true,
+  "cancelled": false,
+  "omegaSubagentSessionId": "subagent_session_2e6c522f-59ea-49ed-8508-c807c2c3605d",
+  "tirion": {
+    "session_id": "sess_12a09a465e539ec0",
+    "outcome": "cancelled",
+    "exit_classification": "cancelled",
+    "stop_reason": null,
+    "sandbox_degraded": false,
+    "approval_bypass": false,
+    "tools": {
+      "calls": 27,
+      "successes": 24,
+      "errors": 3,
+      "denials": 0
+    },
+    "permissions": {
+      "mode": "fail-on-ask",
+      "auto_approved": 0,
+      "denied": 0
+    },
+    "model_steps": 22,
+    "provider": "openai_codex",
+    "model": null,
+    "billing": "subscription"
+  },
+  "note": "Derived by Cursor from the raw Omega receipt (kept in scratch). Failures are recorded as observed. E1: Tirion delivered its final report, but the Omega run only ended when Omega timed it out at 7,997,822 ms (2h13m) with status timed_out / Tirion outcome cancelled although the configured timeout was 3,000,000 ms; cause of the hang and of the late timeout is UNKNOWN. The deliverable was independently verified and used; the run is NOT presented as a clean success."
+}

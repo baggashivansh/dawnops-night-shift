@@ -1,0 +1,14 @@
+[
+ {"id":"N01","name":"post-run tree digest not compared","file":"src/investigator/investigator.ts","from":"if (after.dir !== fixture.dir || after.treeSha256 !== fixture.treeSha256) return","to":"if (after.dir !== fixture.dir) return"},
+ {"id":"N02","name":"exit/verdict consistency check removed","file":"src/investigator/investigator.ts","from":"if ((result.exitCode === 0) !== (facts.verdict === 'clean')) return blocked('CHECK_RESULT_MISMATCH');","to":""},
+ {"id":"N03","name":"unexpected exit codes accepted","file":"src/investigator/investigator.ts","from":"if (result.exitCode !== 0 && result.exitCode !== 1) return blocked('CHECK_EXIT_UNEXPECTED');","to":""},
+ {"id":"N04","name":"timeout misclassified","file":"src/investigator/investigator.ts","from":"case 'timeout': return blocked('CHECK_TIMEOUT');","to":"case 'timeout': return blocked('CHECK_EXIT_UNEXPECTED');"},
+ {"id":"N05","name":"non-UTF8 output reported as runtime unavailable","file":"src/investigator/investigator.ts","from":"blocked(result.code === 'OUTPUT_NOT_UTF8' ? 'CHECK_OUTPUT_MALFORMED' : 'RUNTIME_UNAVAILABLE')","to":"blocked('RUNTIME_UNAVAILABLE')"},
+ {"id":"N06","name":"clean verdict reported as issue","file":"src/investigator/investigator.ts","from":"return { outcome: result.verdict, evidenceDigest };","to":"return { outcome: 'issue', evidenceDigest };"},
+ {"id":"N07","name":"pass flag not cross-checked with values","file":"src/investigator/result.ts","from":"\n    || pass !== fields.every(key => expected[key] === observed[key])","to":""},
+ {"id":"N08","name":"output cap off by a megabyte","file":"src/investigator/runner.ts","from":"if (size > limit) stop","to":"if (size > limit + 1000000) stop"},
+ {"id":"N09","name":"kill child only, not process group","file":"src/investigator/runner.ts","from":"process.kill(-child.pid, 'SIGKILL')","to":"process.kill(child.pid, 'SIGKILL')"},
+ {"id":"N10","name":"non-regular fixture entries accepted","file":"src/investigator/fixture.ts","from":"if (!stat.isFile()) throw new FixtureError('INVALID_TYPE');","to":""},
+ {"id":"N11","name":"parent environment inherited","file":"src/investigator/investigator.ts","from":"cwd: dir, env: {},","to":"cwd: dir, env: process.env as Record<string, string>,"},
+ {"id":"N12","name":"permission restriction never applied","file":"src/investigator/investigator.ts","from":"config.restrictFs === false ? [] :","to":"true ? [] :"}
+]

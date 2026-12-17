@@ -1,0 +1,51 @@
+{
+  "label": "run-c-blocked-timeout",
+  "runId": "run-c-blocked-timeout",
+  "fixtureName": "checkout-regression/broken",
+  "wallMs": 630,
+  "finalStatus": "BLOCKED",
+  "terminal": false,
+  "halted": true,
+  "omega": {
+    "status": "succeeded",
+    "resumedFromCheckpoint": false
+  },
+  "terminalReasonCode": null,
+  "blocked": {
+    "from": "INVESTIGATING",
+    "reasonCode": "CHECK_TIMEOUT"
+  },
+  "eventSequence": [
+    {
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "eventId": "run-c-blocked-timeout:created",
+      "timestamp": "2026-12-17T14:57:14.653Z",
+      "payload": {
+        "signal": {
+          "kind": "night-watch",
+          "ref": "fixture:checkout-regression/broken"
+        },
+        "maxAttempts": 2
+      }
+    },
+    {
+      "sequence": 2,
+      "type": "INVESTIGATION_STARTED",
+      "eventId": "run-c-blocked-timeout:investigate:started",
+      "timestamp": "2026-12-17T14:57:14.667Z",
+      "payload": {}
+    },
+    {
+      "sequence": 3,
+      "type": "RUN_BLOCKED",
+      "eventId": "run-c-blocked-timeout:terminal:RUN_BLOCKED:1",
+      "timestamp": "2026-12-17T14:57:15.184Z",
+      "payload": {
+        "reasonCode": "CHECK_TIMEOUT"
+      }
+    }
+  ],
+  "effectReceiptKeys": [],
+  "investigationEvidence": null
+}
