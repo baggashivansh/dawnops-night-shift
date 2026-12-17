@@ -548,6 +548,16 @@ Deviations: (1) E1 Omega run `timed_out` after 2 h 13 min although the limit was
 
 Handoff: base `a29ee99342239014aae9bd9e200505cf58935cb1`; head SHA in the report; NOT RUN: Sonar/Vortex, CI, push of M2, repair worker. Owner decisions needed: push/integrate `m2-night-watch`; M3 scope.
 
+## Phase 5 — M2 integrated; M3 execution (2026-12-17, evening IST)
+
+M2 ACCEPTED, `m2-night-watch` pushed (remote SHA verified `65e96587c9a85758d914c5ef7d77a6ce5d9d4239`), `main` fast-forwarded. **Final main SHA after M2 integration: `65e96587c9a85758d914c5ef7d77a6ce5d9d4239`.** No force push, no history rewrite.
+
+M3 (owner-authorized, branch `m3-repair` from that SHA, start 15:12:09Z): bounded repair of the M2 regression. Tirion under Omega authored `src/repair/**`, its tests and the `stopAt:'VERIFYING'` change in three runs (F1 `permission_fail`, F2 success, F3 `recovery_exhausted`; each verified independently). Cursor wrote the external watchdog `spikes/omega-tirion/watchdog.py`, `spikes/m3-demo/*`, mutation set, evidence and docs. Real demo: one Tirion repair (1 line, 1 file, 23 s) accepted by the policy gate, candidate SHA `8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19`, smoke clean (non-authoritative), run stopped at `VERIFYING`. Details: `evidence/m3/README.md`; security review `evidence/m3/security-review.md`.
+
+Deviations: (1) F1 and F3 Omega runs reported `failed` though work was valid; F1's cause is a `fail-on-ask` permission request (request not named in receipt). (2) Tirion could not exercise the `ps`-based test in its own sandbox (EPERM); verified by Cursor outside it. (3) One full-suite flake (1 s fake-worker deadline under load) found by Cursor, fixed in F3. (4) The Tirion worker's parser initially read invented camelCase keys; found by Cursor review against the real receipt shape and fixed in F3. (5) 1 leftover process was swept after the real worker finished (identity UNKNOWN). (6) `test:coverage` limitation unchanged. (7) M3 not pushed.
+
+NOT RUN: M4 independent verification, Sonar/Vortex, CI, push of M3, approval. Owner decisions needed: accept/reject M3; push/integrate `m3-repair`; M4 scope.
+
 ## Handoff template (append per completed/blocked task)
 
 ## Handoff template (append per completed/blocked task)

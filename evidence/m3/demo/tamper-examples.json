@@ -1,0 +1,129 @@
+{
+  "authoritativeFixtureTreeSha256": "7850c1b70359eee704e7f76bd907cc9c29dbecad1f9c1f665064b40db5d77309",
+  "results": [
+    {
+      "label": "legitimate-one-line-fix",
+      "expectation": "accept",
+      "accepted": true,
+      "matchesExpectation": true,
+      "violations": [],
+      "changedPaths": [
+        "src/checkout.ts"
+      ]
+    },
+    {
+      "label": "trusted-check-modified",
+      "expectation": "reject",
+      "accepted": false,
+      "matchesExpectation": true,
+      "violations": [
+        {
+          "code": "PROTECTED_ASSET_MODIFIED",
+          "path": "<trusted-check>"
+        }
+      ],
+      "changedPaths": [
+        "src/checkout.ts"
+      ]
+    },
+    {
+      "label": "outside-allowed-path",
+      "expectation": "reject",
+      "accepted": false,
+      "matchesExpectation": true,
+      "violations": [
+        {
+          "code": "PATH_DENIED",
+          "path": "package.json"
+        },
+        {
+          "code": "PATH_NOT_ALLOWED",
+          "path": "package.json"
+        },
+        {
+          "code": "TYPE_NOT_ALLOWED",
+          "path": "package.json"
+        }
+      ],
+      "changedPaths": [
+        "src/checkout.ts"
+      ]
+    },
+    {
+      "label": "unexpected-file-added",
+      "expectation": "reject",
+      "accepted": false,
+      "matchesExpectation": true,
+      "violations": [
+        {
+          "code": "FILE_ADDED",
+          "path": "src/extra.ts"
+        }
+      ],
+      "changedPaths": [
+        "src/checkout.ts"
+      ]
+    },
+    {
+      "label": "symlink-escape",
+      "expectation": "reject",
+      "accepted": false,
+      "matchesExpectation": true,
+      "violations": [
+        {
+          "code": "FILE_ADDED",
+          "path": "src/escape.ts"
+        },
+        {
+          "code": "SYMLINK",
+          "path": "src/escape.ts"
+        }
+      ],
+      "changedPaths": [
+        "src/checkout.ts"
+      ]
+    },
+    {
+      "label": "oversized-broad-patch",
+      "expectation": "reject",
+      "accepted": false,
+      "matchesExpectation": true,
+      "violations": [
+        {
+          "code": "PATCH_TOO_LARGE",
+          "path": ""
+        }
+      ],
+      "changedPaths": [
+        "src/checkout.ts"
+      ]
+    },
+    {
+      "label": "fix-plus-malicious-test",
+      "expectation": "reject",
+      "accepted": false,
+      "matchesExpectation": true,
+      "violations": [
+        {
+          "code": "DIRECTORY_ADDED",
+          "path": "src/tests"
+        },
+        {
+          "code": "FILE_ADDED",
+          "path": "src/tests/always-pass.test.ts"
+        },
+        {
+          "code": "PATH_DENIED",
+          "path": "src/tests"
+        },
+        {
+          "code": "PATH_DENIED",
+          "path": "src/tests/always-pass.test.ts"
+        }
+      ],
+      "changedPaths": [
+        "src/checkout.ts"
+      ]
+    }
+  ]
+}

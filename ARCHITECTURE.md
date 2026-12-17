@@ -137,6 +137,7 @@ Structured, redacted JSON logging with run/job/attempt IDs; every state transiti
 | Omega checkpoint/resume after SIGKILL | Spike PASSED in M0 (`evidence/m0/omega-resume-spike/`); in-flight step re-runs; not product code |
 | Run record + state machine + durable JSONL ledger | IMPLEMENTED in M1 (`src/run/`, `src/ledger/`); evidence `evidence/m1/`; ledger is authoritative, state derived by replay, `SUCCEEDED` requires a human approval event bound to candidate SHA + evidence digest; not tamper-evident, approver not authenticated |
 | Stub Omega workflow + crash recovery (no Tirion) | IMPLEMENTED in M1 (`src/workflow/`); SIGKILL at 5 boundaries vs uninterrupted golden run; deterministic stubs only |
+| Bounded repair worker + patch policy gate + candidate identity | IMPLEMENTED in M3 (`src/repair/`); real Omega -> Tirion worker in a disposable candidate copy, deterministic diff inspection, digest-bound candidate, run stops at `VERIFYING`; evidence `evidence/m3/`; NOT independently verified; first-party/demo targets only; worker network not denied |
 | Deterministic investigator + synthetic fixture | IMPLEMENTED in M2 (`src/investigator/`, `fixtures/checkout-regression/`); trusted check in a bounded child, ISSUE/CLEAN/BLOCKED, digest-only ledger facts; evidence `evidence/m2/`; plan is a stub, no repair; network egress of the check not denied |
 | Tirion repair adapter + patch policy | PLANNED (M3) |
 | Independent verifier + evidence bundle | PLANNED (M3/M4) |

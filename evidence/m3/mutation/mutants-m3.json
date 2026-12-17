@@ -1,0 +1,10 @@
+[
+ {"id":"P01","name":"test-file infix deny removed","file":"src/repair/policy.ts","from":"\n    || /\\.(?:test|spec|check)\\./i.test(basename(path));","to":";"},
+ {"id":"P02","name":"mode change allowed","file":"src/repair/policy.ts","from":"if (a && b && a.mode !== b.mode) reject('MODE_CHANGED');","to":""},
+ {"id":"P03","name":"file count budget inflated","file":"src/repair/policy.ts","from":"if (files > policy.maxFilesChanged)","to":"if (files > policy.maxFilesChanged + 100)"},
+ {"id":"P04","name":"symlink rejection removed","file":"src/repair/policy.ts","from":"if (e?.kind === 'symlink') reject('SYMLINK');","to":""},
+ {"id":"P05","name":"patch digest dropped from candidate identity","file":"src/repair/identity.ts","from":"preTreeSha256, postTreeSha256, patchSha256, changedPaths: [...changedPaths]","to":"preTreeSha256, postTreeSha256, changedPaths: [...changedPaths]"},
+ {"id":"P06","name":"candidate mutation not detected","file":"src/repair/identity.ts","from":"if (fixture?.treeSha256 !== identity.postTreeSha256) throw","to":"if (fixture === null) throw"},
+ {"id":"P07","name":"path allowlist bypass","file":"src/repair/policy.ts","from":"policy.allowedPrefixes.some(p => path.startsWith(p))","to":"policy.allowedPrefixes.some(() => true)"},
+ {"id":"P08","name":"protected asset check disabled","file":"src/repair/policy.ts","from":"if (await assetDigest(asset).catch(() => null) !== asset.sha256) violations.push","to":"if (false) violations.push"}
+]

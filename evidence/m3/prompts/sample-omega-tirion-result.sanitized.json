@@ -1,0 +1,13 @@
+{
+ "status": "succeeded",
+ "code": null,
+ "message": null,
+ "result": {
+  "status": "succeeded",
+  "exitCode": 0,
+  "durationMs": 460137,
+  "timedOut": false,
+  "cancelled": false,
+  "stdout": "{\"schema_version\": 1, \"session_id\": \"sess_29472e0c1476e1fd\", \"outcome\": {\"status\": \"completed\"}, \"exit_code\": 0, \"exit_classification\": \"success\", \"tools\": {\"calls\": 30, \"successes\": 25, \"errors\": 5, \"denials\": 0}, \"permissions\": {\"mode\": \"fail-on-ask\", \"auto_approved\": 0, \"denied\": 0}, \"provider\": \"openai_codex\", \"final_text\": \"redacted\"}"
+ }
+}

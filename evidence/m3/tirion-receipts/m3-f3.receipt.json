@@ -1,0 +1,44 @@
+{
+ "label": "m3-f3",
+ "omegaStatus": "failed",
+ "omegaWorkerStatus": "failed",
+ "omegaExitCode": 1,
+ "omegaDurationMs": 336550,
+ "omegaTimedOut": false,
+ "tirionOutcome": {
+  "status": "incomplete",
+  "reason": "recovery_exhausted"
+ },
+ "tirionExitClassification": "incomplete",
+ "tirionIncomplete": {
+  "reason": "recovery_exhausted",
+  "had_tool_successes": true
+ },
+ "tirionSessionId": "sess_e4aa9b7d5c250b69",
+ "tools": {
+  "calls": 16,
+  "successes": 11,
+  "errors": 5,
+  "denials": 0
+ },
+ "permissions": {
+  "mode": "fail-on-ask",
+  "auto_approved": 0,
+  "denied": 0
+ },
+ "provider": "openai_codex",
+ "billing": "subscription",
+ "tirionError": null,
+ "watchdog": {
+  "command": "run-tirion-task.sh",
+  "pid": 47226,
+  "startedAt": "2026-12-17T15:37:53.582Z",
+  "deadline": "2026-12-17T16:02:53.582Z",
+  "deadlineSeconds": 1500.0,
+  "leftoverGroupKilled": false,
+  "outcome": "exited",
+  "exitCode": 1,
+  "endedAt": "2026-12-17T15:43:31.177Z",
+  "durationMs": 337594
+ }
+}

@@ -1,0 +1,94 @@
+{
+  "runId": "m3-repair-demo",
+  "fixtureName": "checkout-regression/broken",
+  "startedAt": "2026-12-17T15:46:00.575Z",
+  "endedAt": "2026-12-17T15:46:24.086Z",
+  "wallMs": 23511,
+  "authoritativeFixtureTreeSha256": "7850c1b70359eee704e7f76bd907cc9c29dbecad1f9c1f665064b40db5d77309",
+  "finalStatus": "VERIFYING",
+  "terminal": false,
+  "halted": true,
+  "omega": {
+    "status": "succeeded",
+    "resumedFromCheckpoint": false
+  },
+  "candidate": {
+    "attempt": 1,
+    "sha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19"
+  },
+  "blocked": null,
+  "eventSequence": [
+    {
+      "sequence": 1,
+      "type": "RUN_CREATED",
+      "eventId": "m3-repair-demo:created",
+      "timestamp": "2026-12-17T15:46:00.610Z",
+      "payload": {
+        "signal": {
+          "kind": "night-watch",
+          "ref": "fixture:checkout-regression/broken"
+        },
+        "maxAttempts": 2
+      }
+    },
+    {
+      "sequence": 2,
+      "type": "INVESTIGATION_STARTED",
+      "eventId": "m3-repair-demo:investigate:started",
+      "timestamp": "2026-12-17T15:46:00.625Z",
+      "payload": {}
+    },
+    {
+      "sequence": 3,
+      "type": "INVESTIGATION_COMPLETED",
+      "eventId": "m3-repair-demo:investigate:completed",
+      "timestamp": "2026-12-17T15:46:00.754Z",
+      "payload": {
+        "evidenceDigest": "f2c2fafcfc8f3a6309e12d1aca45c0749474a17be3b7524aa8ea7fa9199efd35"
+      }
+    },
+    {
+      "sequence": 4,
+      "type": "PLAN_CREATED",
+      "eventId": "m3-repair-demo:plan:created",
+      "timestamp": "2026-12-17T15:46:00.770Z",
+      "payload": {
+        "planDigest": "1516002f5593034d36b7f70a24693cbd1692ae9428066670c3aa1cb0cd3166e8"
+      }
+    },
+    {
+      "sequence": 5,
+      "type": "IMPLEMENTATION_STARTED",
+      "eventId": "m3-repair-demo:implement:1:started",
+      "timestamp": "2026-12-17T15:46:00.785Z",
+      "payload": {
+        "attempt": 1
+      }
+    },
+    {
+      "sequence": 6,
+      "type": "IMPLEMENTATION_COMPLETED",
+      "eventId": "m3-repair-demo:implement:1:completed",
+      "timestamp": "2026-12-17T15:46:23.985Z",
+      "payload": {
+        "attempt": 1,
+        "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19"
+      }
+    },
+    {
+      "sequence": 7,
+      "type": "VERIFICATION_STARTED",
+      "eventId": "m3-repair-demo:verify:1:started",
+      "timestamp": "2026-12-17T15:46:23.999Z",
+      "payload": {
+        "attempt": 1,
+        "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19"
+      }
+    }
+  ],
+  "effectReceiptKeys": [
+    "investigate",
+    "plan",
+    "implement:1"
+  ]
+}

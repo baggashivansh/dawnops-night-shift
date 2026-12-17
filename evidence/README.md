@@ -4,7 +4,7 @@ Sanitized, committed evidence for DawnOps. Raw run data (full tool transcripts, 
 
 Rules: no secrets, no raw logs, no invented results. Paths are rewritten to `<HOME>` / `<SCRATCH>`. A file here proves only what its "Limitations" entry says. Hashes detect accidental change; they are not tamper-proof.
 
-Layout: `runs/` (future per-run bundles), `screenshots/` (future), `logs/` (future), `m0/` (milestone 0 foundation evidence), `m1/` (run model, ledger, stub workflow).
+Layout: `runs/` (future per-run bundles), `screenshots/` (future), `logs/` (future), `m0/` (milestone 0 foundation evidence), `m1/` (run model, ledger, stub workflow), `m2/`, `m3/`.
 
 ## M0 evidence index
 
@@ -47,6 +47,19 @@ Judge-readable summary, receipts, honest notes: `m2/README.md`. Security review:
 | M2-SEC-001 | Security review (injection, traversal, symlinks, env, caps, timeout/cleanup, network, malformed output) | Cursor (manual) | `m2/security-review.md` | VERIFIED with RESIDUALs | Network egress not prevented; escaped descendants; transient fixture swap. |
 | M2-VERIFY-001 | lint, typecheck, build, 284 tests, audit; targeted mutation 11/12 then 12/12 | Cursor ran scripts | `m2/verification/final.txt`, `m2/mutation/` | VERIFIED (single machine) | `npm run test:coverage` fails 2 env-isolation tests (Node coverage re-injects `NODE_V8_COVERAGE`). |
 
+## M3 evidence index
+
+Details, honest attribution, digests: `m3/README.md`. Security review: `m3/security-review.md`. Final clean-clone verification: `m3/verification/final.txt`.
+
+| ID | What it shows | Actor / tool | Artifact(s) | Classification | Limitations |
+|---|---|---|---|---|---|
+| M3-REPAIR-001 | Real Omega -> Tirion repair of the M2 regression in an isolated candidate copy: one-line change, policy accepted, identity bound, non-authoritative smoke clean, run stopped at `VERIFYING` (no `VERIFICATION_PASSED`) | Tirion 0.4.0.980 under Omega 1.3.0 (launched by product code); runner by Cursor | `m3/demo/*` | VERIFIED (one run) | Not independently verified; one synthetic task; worker network not denied; not an arbitrary-code sandbox. |
+| M3-POLICY-001 | Deterministic patch policy: tamper examples on real on-disk candidates all rejected; legitimate fix accepted; 8/8 mutants killed | Tirion-authored code; Cursor mutation/tamper harness | `m3/demo/tamper-examples.json`, `m3/mutation/` | VERIFIED | Structure/size policy, not semantic judgement. |
+| M3-BUILD-001 | How the code was built: three Tirion runs under Omega, two reported `failed` (permission_fail, recovery_exhausted) with verified-good work on disk | Tirion under Omega; Cursor review | `m3/tirion-receipts/`, `m3/prompts/` | VERIFIED | Denied permission request not named in the receipt. |
+| M3-WATCHDOG-001 | External wall-clock watchdog around every Omega/Tirion invocation | Cursor harness `spikes/omega-tirion/watchdog.py`; in-product `runBounded` process-group kill + orphan sweep | `m3/tirion-receipts/*.receipt.json`, `m3/demo/attempt-1/candidate.json` | VERIFIED (never fired in real runs; fake-hang tests kill group) | Path-less escaped descendants not swept. |
+| M3-SEC-001 | Security review (14 areas) | Cursor (manual) | `m3/security-review.md` | VERIFIED with RESIDUALs | See file. |
+| M3-VERIFY-001 | lint, typecheck, build, tests, audit on a clean clone of the final commit | Cursor ran scripts | `m3/verification/final.txt` | VERIFIED (single machine) | macOS arm64, Node 22.24.0; no CI. |
+
 ## Not evidenced yet (do not infer)
 
-Sonar/Vortex integration, patch policy, independent verifier, human approval, morning report, scheduled or unattended operation. All are future milestones.
+Sonar/Vortex integration, independent verifier (M4), human approval, morning report, scheduled or unattended operation. All are future milestones.

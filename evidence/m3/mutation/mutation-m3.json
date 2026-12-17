@@ -1,0 +1,42 @@
+[
+  {
+    "id": "P01",
+    "name": "test-file infix deny removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "P02",
+    "name": "mode change allowed",
+    "result": "KILLED"
+  },
+  {
+    "id": "P03",
+    "name": "file count budget inflated",
+    "result": "KILLED"
+  },
+  {
+    "id": "P04",
+    "name": "symlink rejection removed",
+    "result": "KILLED"
+  },
+  {
+    "id": "P05",
+    "name": "patch digest dropped from candidate identity",
+    "result": "KILLED"
+  },
+  {
+    "id": "P06",
+    "name": "candidate mutation not detected",
+    "result": "KILLED"
+  },
+  {
+    "id": "P07",
+    "name": "path allowlist bypass",
+    "result": "KILLED"
+  },
+  {
+    "id": "P08",
+    "name": "protected asset check disabled",
+    "result": "KILLED"
+  }
+]
