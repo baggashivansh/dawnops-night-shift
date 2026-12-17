@@ -1,16 +1,11 @@
-import { readFileSync } from 'node:fs';
-import { extname, join } from 'node:path';
+import { resolve } from 'node:path';
 import { createRepairStages, type RepairConfig } from '../repair/index.ts';
 import type { Stages } from '../workflow/stages.ts';
-import { hash } from './checks.ts';
+import { loadTrustedManifest, pinsFromManifest } from './manifest.ts';
 import { verifyCandidate, type VerifierConfig } from './verifier.ts';
 
 export function pinChecks() {
-  function pin(name: string) {
-    const path = join(import.meta.dirname,'../investigator/checks',name+extname(import.meta.filename));
-    return {path,sha256:hash(readFileSync(path)),checkId:name+'-v1'};
-  }
-  return {regression:pin('checkout-total'),suite:pin('checkout-suite')};
+  return pinsFromManifest(loadTrustedManifest(), resolve(import.meta.dirname,'../..'));
 }
 type Options = Omit<VerifierConfig,'checks'> & Partial<Pick<VerifierConfig,'checks'>>;
 export function createVerifiedStages(repairConfig: RepairConfig, options: Options): Stages {

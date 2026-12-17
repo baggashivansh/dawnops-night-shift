@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "checks": [
+    {
+      "id": "checkout-total-v1",
+      "path": "src/investigator/checks/checkout-total.ts",
+      "sha256": "3842a4a738298061625ce4ab1b8c2323b7fa1ec878ed78dddab1cd253a2320ea",
+      "version": 1,
+      "purpose": "Recheck checkout totals including the reproduced failures"
+    },
+    {
+      "id": "checkout-suite-v1",
+      "path": "src/investigator/checks/checkout-suite.ts",
+      "sha256": "c2a0b90ce1eecacdb33464c998c2ce8091a55f1270b8c5bbd659fbcdb24a1639",
+      "version": 1,
+      "purpose": "Check broader checkout behavior after repair"
+    }
+  ]
+}
