@@ -6,7 +6,7 @@
 AI writes the fix. DawnOps decides whether the fix deserves trust.</p>
 
 <p align="center">
-  <a href="#demo"><b>Watch Demo</b></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/zamvyaQ1fsI"><b>Watch Demo</b></a> &nbsp;·&nbsp;
   <a href="https://baggashivansh.github.io/dawnops-night-shift/"><b>Live Control Center</b></a> &nbsp;·&nbsp;
   <a href="https://sonarcloud.io/project/overview?id=baggashivansh_dawnops-night-shift"><b>SonarQube Cloud</b></a> &nbsp;·&nbsp;
   <a href="#architecture"><b>Architecture</b></a> &nbsp;·&nbsp;
@@ -159,11 +159,10 @@ Even after every check passes, the canonical run stops at **`AWAITING_REVIEW`**.
 
 ## Demo
 
-<!-- OWNER: replace DEMO_VIDEO_URL below with the public URL of video-output/dawnops-hackathon-final.mp4 (e.g. YouTube unlisted). -->
-**▶ Watch the 2:50 demo: `DEMO_VIDEO_URL` (link pending)**
+**▶ [Watch the 2:50 demo on YouTube](https://youtu.be/zamvyaQ1fsI)**
 
 <p align="center">
-  <img src="docs/media/demo-contact-sheet.png" alt="Nine frames from the final DawnOps demo video, from the Control Center hook to the architecture close" width="900">
+  <a href="https://youtu.be/zamvyaQ1fsI"><img src="docs/media/demo-contact-sheet.png" alt="Nine frames from the final DawnOps demo video, from the Control Center hook to the architecture close" width="900"></a>
   <br><sub>Frames from the final 2:50 video (1080p, narrated, captioned).</sub>
 </p>
 
