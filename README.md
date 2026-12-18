@@ -1,135 +1,228 @@
-# DawnOps
+<h1 align="center">DawnOps</h1>
 
-### The autonomous night shift for software teams
+<p align="center"><b>Your engineering team went home. DawnOps didn't.</b></p>
 
-> **Your engineering team went home. DawnOps didn't.**
+<p align="center">The autonomous night shift for software teams.<br>
+AI writes the fix. DawnOps decides whether the fix deserves trust.</p>
 
-DawnOps watches for regressions while the team is away, has a coding agent propose a bounded fix, and then **refuses to trust that fix**. It checks the patch against policy, freezes the exact candidate, re-verifies it independently, runs static analysis, and stops at **`AWAITING_REVIEW`**. A human stays the final authority.
+<p align="center">
+  <a href="#demo"><b>Watch Demo</b></a> &nbsp;·&nbsp;
+  <a href="https://baggashivansh.github.io/dawnops-night-shift/"><b>Live Control Center</b></a> &nbsp;·&nbsp;
+  <a href="https://sonarcloud.io/project/overview?id=baggashivansh_dawnops-night-shift"><b>SonarQube Cloud</b></a> &nbsp;·&nbsp;
+  <a href="#architecture"><b>Architecture</b></a> &nbsp;·&nbsp;
+  <a href="#evidence"><b>Evidence</b></a>
+</p>
 
-**Omega supervises. Tirion repairs. DawnOps verifies. A human decides.**
+<p align="center">
+  <img src="docs/media/control-center-hero.png" alt="DawnOps Control Center for the canonical run: Night Shift, Awaiting Review. Expected 9720, observed 9800. Tirion, 1 file, 1 line. Regression 4/4, suite 16/16." width="900">
+  <br><sub>The canonical run in the Control Center. Tirion fixed the bug, every machine check passed, and the patch is still marked untrusted until a human decides.</sub>
+</p>
 
-Built for the [WeMakeDevs Night Shift Hackathon](https://www.wemakedevs.org/hackathons/nightshift) (17-23 Dec 2026 IST). Apache-2.0.
-
-![DawnOps Night Shift Control Center](docs/screenshots/01-control-center.png)
+Built for the [WeMakeDevs Night Shift Hackathon](https://www.wemakedevs.org/hackathons/nightshift), 17–23 Dec 2026. Apache-2.0.
 
 ---
 
-## The problem
+## What is DawnOps?
 
-Software regressions do not care whether the team is awake. Coding agents can write a fix at 3 a.m., but a fix written by a model is only a claim. If the same agent that wrote the patch also says "tests pass", you have learned nothing.
+The team goes home. Overnight, a checkout regression shows up: the total should be 9720 cents and it comes out as 9800.
 
-## What DawnOps does
+DawnOps picks it up. It reproduces the failure with a trusted check. **Omega** supervises the run, and **Tirion** writes a repair in a disposable copy of the code.
 
-```
-Regression ─► Omega-supervised run ─► deterministic investigation ─► Tirion repair (UNTRUSTED)
-          ─► patch policy ─► candidate freeze ─► independent verification ─► quality gate
-          ─► AWAITING_REVIEW ─► human approves or rejects
-```
+Then DawnOps does the part most demos skip. It does not trust the repair. It checks the patch against policy, freezes the exact candidate, verifies it in a separate process, checks code quality and records the evidence.
 
-![Architecture](docs/architecture.svg)
+Then it stops and waits for a human.
 
-## Why this is different: the AI patch is untrusted by default
+**Omega supervises. Tirion repairs. DawnOps verifies. A human decides.**
 
-| Layer | Who owns it | What it does |
-|---|---|---|
-| Repair | **Tirion** (under **Omega** supervision) | Proposes a bounded change in a disposable copy of the code |
-| Patch policy | DawnOps (deterministic) | Allowed paths only, size caps, no test/config edits, protected assets re-hashed |
-| Candidate freeze | DawnOps | Exact identity (pre-tree, post-tree, patch digest); frozen private copy |
-| Independent verification | DawnOps | A fresh process re-runs a trusted regression check **and** a broader 16-case suite; proves the candidate did not change underneath |
-| Quality gate | SonarQube analysis bound to the exact analysed SHA | `UNAVAILABLE` never becomes `PASS` |
-| Decision | A human | `approveVerified` re-freezes the exact candidate immediately before the approval is recorded |
+## Why this exists
 
-Machine checks never promote a patch to "trusted". Only a human decision does, and approval means only that the exact verified candidate was approved: nothing is merged or deployed.
+Most AI coding demos stop when the test turns green.
 
-## Demo
+DawnOps starts asking questions there. A coding agent can make a failing test pass and still break something next to it. If the same agent that wrote the patch also reports "tests pass", you have learned very little.
 
-- **Judge view (static, read-only):** **<https://baggashivansh.github.io/dawnops-night-shift/>** — the Control Center and Morning Report generated from the real canonical run (source: [`site/`](site/)). View only: approval exists solely in the local loopback `dawnops serve`.
-- **Video:** link placeholder (script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)).
-- **Run it yourself:** see [Run locally](#run-locally).
+So DawnOps is built around verification and trust boundaries, not autonomous merging.
 
-| | |
-|---|---|
-| ![AI patch UNTRUSTED](docs/screenshots/02-untrusted-patch.png) | ![Verification](docs/screenshots/03-verification-pass.png) |
-| ![Negative control](docs/screenshots/04-negative-control.png) | ![Morning Report](docs/screenshots/05-morning-report.png) |
-| ![AWAITING_REVIEW / human decision](docs/screenshots/06-awaiting-review.png) | |
+## Green is not enough
 
-## Canonical run (real numbers, recorded in `evidence/m4/canonical-run/`)
+We wrote a candidate by hand that fixes the target test but changes rounding on the tax line. It is a controlled example, not model output and not the canonical run.
 
-A real Omega -> Tirion run on a synthetic checkout service with a seeded bug:
-
-| Fact | Value |
-|---|---|
-| Incident | checkout total regression: **expected 9720, observed 9800** (and 5252 / 5340) |
-| Repair | Tirion, **1 file / 1 line** (`natural(subtotalCents * 8)` -> `natural(taxable * 8)`) |
-| Patch policy | PASS |
-| Regression check `checkout-total-v1` | **4 / 4** PASS |
-| Independent suite `checkout-suite-v1` | **16 / 16** PASS |
-| Candidate integrity | unchanged during verification |
-| Detected -> verified | **19.9 s** (whole run 20.1 s) |
-| Static analysis | SonarQube Community Build (local), analysed SHA bound; Vortex **UNAVAILABLE** |
-| Final state | **`AWAITING_REVIEW`** (the canonical run was never approved) |
-
-## Negative control: "the original test is green" is not enough
-
-A hand-made controlled example (not model output, not the canonical run): a patch fixes the target test but changes rounding on the tax line.
+<table>
+<tr>
+<th width="50%">Negative control</th>
+<th width="50%">Canonical candidate (Tirion)</th>
+</tr>
+<tr>
+<td>
 
 | Check | Result |
 |---|---|
-| Regression check | **4 / 4 PASS** |
-| Independent suite | **14 / 16 FAIL** |
-| DawnOps verdict | **REJECTED** (`SUITE_FAILED`) |
+| Target regression | **4/4 PASS** |
+| Independent suite | **14/16 FAIL** |
+| Decision | **REJECTED** (`SUITE_FAILED`) |
 
-Other controls in `evidence/m4/negative-controls/`: unfixed candidate (2/4), comment-only change, candidate mutated after identity binding (`CANDIDATE_CHANGED`), a replaced trusted check (`CHECK_REPLACED`).
+</td>
+<td>
 
-## Omega + Tirion, precisely
+| Check | Result |
+|---|---|
+| Regression | **4/4 PASS** |
+| Independent suite | **16/16 PASS** |
+| Candidate integrity | unchanged |
+| State | **`AWAITING_REVIEW`** |
 
-- **Omega** (`@future-agi/omega` 1.3.0) is the runtime: workflow, checkpoints, crash recovery and supervision of the worker. DawnOps uses it as an autonomous orchestrator, not only as a library import. Omega needs no model of its own here.
-- **Tirion** (0.4.0.980, ChatGPT subscription) performs the repair inside a bounded disposable workspace with a task contract and a wall-clock limit.
-- **DawnOps** is the independent trust layer: ledger, patch policy, freeze, verification, quality gate, report, approval. It never accepts the worker's own claim of success.
+</td>
+</tr>
+</table>
 
-Omega and Tirion runs are recorded exactly as observed, including runs that Omega reported as `failed` while the files on disk were valid (`evidence/m*/receipts`).
+The target test passed. The broader system was still broken. DawnOps rejected the patch.
 
-## Safety
+That is the point.
 
-Human approval (bound to candidate + evidence digest, candidate re-frozen first) · patch policy · exact candidate identity · independent verification in a fresh bounded process with an empty environment · fail-closed semantics (unavailable, timed out, malformed or changed means `blocked`, never pass) · append-only event ledger, `SUCCEEDED` unreachable without a recorded human decision · static report, escaped output, no scripts. Details: [SECURITY.md](SECURITY.md).
+<p align="center">
+  <img src="docs/screenshots/04-negative-control.png" alt="Controlled negative example: regression check 4/4 PASS, independent suite 14/16 FAIL, REJECTED, SUITE_FAILED" width="900">
+  <br><sub>Making the original test green is not sufficient. The verifier rejects the hand-made candidate.</sub>
+</p>
 
-## Run locally
+`AWAITING_REVIEW` is not a success state. The workflow only reaches `SUCCEEDED` after a recorded human approval, and the canonical run was deliberately never approved.
 
-Requirements: Node.js 22 (`.nvmrc`), npm, git. Real mode additionally needs Omega CLI 1.3.0, Tirion 0.4.0.980 and a linked ChatGPT subscription; replay mode needs neither.
+The canonical repair: Tirion changed **1 file, 1 line** (`natural(subtotalCents * 8)` became `natural(taxable * 8)`), detection to verified took **19.9 s**, and a local SonarQube Community Build analysis bound to the candidate SHA passed. Other controls (unfixed candidate, comment-only change, candidate mutated after freeze, replaced trusted check) are in [`evidence/m4/negative-controls/`](evidence/m4/negative-controls/).
+
+## Architecture
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="DawnOps architecture: trigger and orchestration, untrusted Tirion zone, independent trust layer, awaiting human review" width="900">
+</p>
+
+```
+Signal ─► Omega supervision ─► investigation ─► Tirion repair (untrusted)
+       ─► patch policy ─► candidate freeze ─► independent verification
+       ─► quality gate ─► evidence ─► AWAITING_REVIEW ─► human decision
+```
+
+| Layer | Owner | Job |
+|---|---|---|
+| Repair | Tirion, supervised by Omega | Bounded change in a disposable copy |
+| Patch policy | DawnOps | Allowed paths, size caps, no test or config edits |
+| Candidate freeze | DawnOps | Exact identity: pre-tree, post-tree, patch digest |
+| Verification | DawnOps | Fresh process, trusted regression check plus a 16-case suite |
+| Quality gate | DawnOps | Sonar result bound to the analysed SHA. `UNAVAILABLE` never becomes `PASS` |
+| Decision | A human | Approval re-freezes the exact candidate first |
+
+More detail: [ARCHITECTURE.md](ARCHITECTURE.md) · [FLOW.md](FLOW.md).
+
+## Six hours. Unattended.
+
+DawnOps ran on its own for **6 h 05 m 22 s** of real wall-clock time.
+
+- **14 heartbeats**, roughly every 30 minutes
+- **A real Omega → Tirion Night Watch**: regression 4/4, suite 16/16, stopped at `AWAITING_REVIEW`
+- **A controlled interruption** of the scheduler, followed by a durable recovery
+- **A labelled deterministic replay** later in the window
+- **No automatic approval**: `humanApproved: false` at the end
+
+Tirion did not code for six hours. The window includes idle waiting, the real repair (about 12.5 minutes of Tirion work) and the replay. What ran unattended for 6 h 05 m was DawnOps.
+
+Evidence: [`long-run/README.md`](evidence/final/long-run/README.md) · [`heartbeat.jsonl`](evidence/final/long-run/heartbeat.jsonl) · [`timeline.jsonl`](evidence/final/long-run/timeline.jsonl) · [`real-night-watch/`](evidence/final/long-run/real-night-watch/)
+
+## Pull the plug
+
+We killed the scheduler on purpose while it was waiting for its run.
+
+1. The scheduler was waiting for the planned real Night Watch.
+2. `SIGTERM` was sent to it. It exited with code **143**.
+3. The schedule had already been saved in a durable `plan.json`. No run directory existed yet.
+4. A new scheduler was started from the saved plan one second later.
+5. At the planned time the real Night Watch ran and finished at `AWAITING_REVIEW`.
+
+Evidence: [`scheduler-sched-1.log`](evidence/final/long-run/scheduler-sched-1.log) · [`scheduler-sched-2-resumed.log`](evidence/final/long-run/scheduler-sched-2-resumed.log) · [`plan.json`](evidence/final/long-run/plan.json)
+
+## SonarQube Cloud
+
+| Quality Gate | Security | Reliability | Maintainability | Open issues | Security hotspots |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **PASS** | **A** | **A** | **A** | **0** | **0** |
+
+[Open the public SonarQube Cloud dashboard →](https://sonarcloud.io/project/overview?id=baggashivansh_dawnops-night-shift)
+
+This is the default "Sonar way" gate on `main`, analysed at revision `5f33415`. The scope is set in [`.sonarcloud.properties`](.sonarcloud.properties): product code in `src/` is analysed as source, and `test/` is classified as tests. Evidence, spikes, fixtures, docs and the generated site are not part of the Cloud analysis. The canonical candidate was checked separately by a local SonarQube Community Build.
+
+## The human stays in charge
+
+DawnOps does **not** merge or deploy a generated patch.
+
+Even after every check passes, the canonical run stops at **`AWAITING_REVIEW`**. A person approves or rejects it. Approval is bound to the exact candidate and evidence digest, and the candidate is re-frozen right before the decision is recorded. Approving still merges nothing.
+
+<p align="center">
+  <img src="docs/screenshots/06-awaiting-review.png" alt="Human decision panel: candidate identity, evidence digest, verification PASS, quality READY_FOR_REVIEW, approve and reject buttons" width="900">
+  <br><sub>The human decision panel. Approve and Reject only work in the local loopback server. The public site is view only.</sub>
+</p>
+
+## Demo
+
+<!-- OWNER: replace DEMO_VIDEO_URL below with the public URL of video-output/dawnops-hackathon-final.mp4 (e.g. YouTube unlisted). -->
+**▶ Watch the 2:50 demo: `DEMO_VIDEO_URL` (link pending)**
+
+<p align="center">
+  <img src="docs/media/demo-contact-sheet.png" alt="Nine frames from the final DawnOps demo video, from the Control Center hook to the architecture close" width="900">
+  <br><sub>Frames from the final 2:50 video (1080p, narrated, captioned).</sub>
+</p>
+
+The video covers the Tirion repair under Omega supervision, the negative control, independent verification, the pull-the-plug recovery, the six-hour evidence, SonarQube Cloud and the Morning Report. It replays recorded evidence. No new repair or experiment was run for it.
+
+You can also browse the **[live Control Center](https://baggashivansh.github.io/dawnops-night-shift/)** and the **[Morning Report](https://baggashivansh.github.io/dawnops-night-shift/morning-report.html)**, generated from the real canonical run.
+
+## Run it
+
+Requirements: Node.js 22 (see `.nvmrc`), npm and git. Real mode also needs Omega CLI 1.3.0, Tirion 0.4.0.980 and a linked ChatGPT subscription. Replay mode needs neither.
 
 ```bash
 npm ci
-npm run demo:replay                 # DETERMINISTIC REPLAY, ~2 s: replays the captured real Tirion candidate, re-executes everything downstream
-npm run demo                        # REAL NIGHT WATCH, ~25 s: real Omega -> Tirion repair, then independent verification
-npm run serve -- --dir .dawnops/demo/<run-id>    # live local Control Center with Approve / Reject (127.0.0.1 only)
-npm run schedule -- --at 23:00      # wait until the next 23:00 local time, then run unattended (add --mode replay, --dry-run)
-npm test                            # unit tests
+npm test                                          # unit tests
+npm run demo:replay                               # DETERMINISTIC REPLAY, about 2 s
+npm run demo                                      # REAL NIGHT WATCH, real Omega → Tirion repair
+npm run serve -- --dir .dawnops/demo/<run-id>     # local Control Center with Approve / Reject (127.0.0.1 only)
+npm run schedule -- --at 23:00                    # wait for 23:00 local time, then run unattended (--mode replay, --dry-run)
 ```
 
-`demo` stops at `AWAITING_REVIEW` and never approves. **Replay is not a new autonomous repair**: the worker record says `replayed`, and the Control Center labels the run `DETERMINISTIC REPLAY`. Everything except the Tirion step is executed for real.
+`demo` always stops at `AWAITING_REVIEW`. Replay re-runs everything except the Tirion step, which uses the captured real candidate, and it is labelled `DETERMINISTIC REPLAY` everywhere.
 
 ## Evidence
 
-Everything is committed and sanitized under [`evidence/`](evidence/README.md): `m0` foundation and Omega/Tirion spikes · `m1` run model, ledger, stub workflow · `m2` deterministic investigator · `m3` bounded repair and patch policy · `m4` independent verification, the canonical run and negative controls · `m5` quality gate, hardened approval, Morning Report · `final` competition-release verification. Failures are kept (`failed` Omega receipts, flaky-under-load tests, unavailable Vortex). Which files were written by Tirion and which by Cursor is recorded in [`progress.md`](progress.md); Cursor output is never represented as Tirion output.
+All evidence is sanitized and committed under [`evidence/`](evidence/README.md). The important pieces:
 
-## Limitations (honest)
+| What | Where |
+|---|---|
+| Canonical run | [`evidence/m4/canonical-run/`](evidence/m4/canonical-run/) |
+| Negative controls | [`m4-negative-controls.json`](evidence/m4/negative-controls/m4-negative-controls.json) |
+| Six-hour unattended run | [`evidence/final/long-run/`](evidence/final/long-run/README.md) |
+| Quality gate, approval, Morning Report | [`evidence/m5/`](evidence/m5/README.md) |
+| Release verification | [`evidence/final/`](evidence/final/README.md) |
+| Who wrote what (Tirion or Cursor) | [`progress.md`](progress.md) |
 
-- **Controlled first-party targets only.** The worker is not a sandbox for arbitrary code; network access is not denied; the worker can reach the linked ChatGPT credential. Do not point DawnOps at anything but disposable, authorised, synthetic targets.
-- **Local, not a service.** The competition build runs on one host. For a scheduled run the machine must be powered on and awake. DawnOps is not an always-on cloud SaaS.
+Failures are kept rather than hidden, including `failed` Omega receipts, flaky tests under load and the unavailable Vortex.
+
+## Tech
+
+Node.js 22 and TypeScript (strict). **Omega** 1.3.0 runs the workflow: checkpoints, recovery and worker supervision, without a model of its own. **Tirion** 0.4.0.980 on ChatGPT Plus is the repair worker and the primary build tool. **SonarQube Cloud** gates `main`, and a local SonarQube Community Build checks candidates. **GitHub Pages** hosts the static Control Center.
+
+Cursor was used as an auxiliary tool for review, harnesses, evidence and docs. Its work is recorded in `progress.md` and is never presented as Tirion output. No Google Gemini, no purchased API credits.
+
+## Limitations
+
+- **Controlled targets only.** The worker is not a sandbox for arbitrary code. Network access is not denied, and the worker can reach the linked ChatGPT credential. Use only disposable, synthetic targets.
+- **Local, not a service.** Everything runs on one machine, which must be on and awake for a scheduled run.
 - **Approver identity is attested, not authenticated.** The ledger is append-only but not tamper-evident.
-- **Sonar:** the result shown is from a **local SonarQube Community Build** with a stricter overall-code gate, not SonarQube Cloud (see `evidence/final/README.md` for current status). `test/**` is not scanned (scanner bridge crashed; cause unknown). Result files are unsigned.
-- **Vortex is unavailable** (disabled); it is shown as `UNAVAILABLE`, never as a pass.
-- **Load-sensitive tests:** the full suite passed 373/373 on a quiet machine, but under heavy host load several older process/timing tests have intermittently failed (the set varies between runs; the M5 tests were stable; load causation is suspected, not proven).
-- No ≥6 h unattended run log exists yet; the scheduler proves a run can start unattended, not endurance.
+- **Two Sonar results.** The Cloud gate covers the `main` source. The canonical candidate's result comes from a local Community Build. Local result files are unsigned.
+- **Vortex is unavailable.** It is shown as `UNAVAILABLE`, never as a pass.
+- **Load-sensitive tests.** The suite passes (397/397), but under heavy host load a few older timing tests have failed intermittently.
+- **One controlled run, not endurance at scale.** The six-hour run is a single run on a first-party fixture.
 
-## Future
+## Next
 
-Tech Debt Night Crew and PR Babysitter (other night-shift jobs on the same trust layer), authenticated approvers and signed analysis results, tamper-evident ledger, network-isolated workers, SonarQube Cloud gate on the default branch.
+Other night-shift jobs on the same trust layer (tech debt, PR babysitting), authenticated approvers, signed analysis results, a tamper-evident ledger and network-isolated workers.
 
-## Tools used
+---
 
-**Omega** 1.3.0 (orchestration) · **Tirion** 0.4.0.980 (primary build tool and repair worker, ChatGPT Plus) · **SonarQube** Community Build 26.12 (local analysis) · **Cursor** (auxiliary: review, verification, evidence, docs and harnesses; recorded in `progress.md`). No Google Gemini, no purchased API credits, no scripted/echo models as repair evidence.
-
-## More
-
-[ARCHITECTURE.md](ARCHITECTURE.md) · [SECURITY.md](SECURITY.md) · [FLOW.md](FLOW.md) · [AGENTS.md](AGENTS.md) · [progress.md](progress.md) · [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) · [LICENSE](LICENSE)
+<p align="center">
+<a href="ARCHITECTURE.md">Architecture</a> · <a href="SECURITY.md">Security</a> · <a href="FLOW.md">Flow</a> · <a href="AGENTS.md">Agents</a> · <a href="progress.md">Progress</a> · <a href="VIDEO_SCRIPT.md">Video script</a> · <a href="LICENSE">License</a>
+</p>
