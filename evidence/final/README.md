@@ -26,6 +26,15 @@ This folder is concise on purpose. Prior milestones stay under `evidence/m0`–`
 - **Tirion** (Omega-supervised): Control Center, demo pipeline/replay, scheduler, live server, S5337/S5332 fixes (`src/control/**`, `src/demo/**`, `src/schedule/**`, `src/cli/**` product paths, tests).
 - **Cursor**: docs (`README`, `VIDEO_SCRIPT.md`, `docs/architecture.svg`), npm script wiring, Sonar harness reuse, evidence assembly, screenshots, verification, review. Not represented as Tirion.
 
+## Public deployment (view only)
+
+- URL: <https://baggashivansh.github.io/dawnops-night-shift/>
+- Mechanism: GitHub Pages, source "GitHub Actions"; `.github/workflows/pages.yml` uploads `site/` unchanged (no build, no secrets, `contents: read`).
+- Deployed commit: `d3f6c4021695110c885f4e08e616ec0e8023b026` (site content identical to release `b90f294`); run `50214538801` succeeded.
+- Read-only check: `index.html`, `morning-report.html`, `architecture.svg`, both JSON files return 200; served `index.html` is byte-identical to `site/index.html`; 0 `<form>`, 0 `<script>`, CSP `form-action 'none'`, APPROVE/REJECT buttons rendered `disabled`; `POST /`, `POST|PUT|DELETE /approve` return 405. No `dawnops serve`, Omega, Tirion, Sonar, scheduler or localhost service is exposed.
+- Content check: AWAITING REVIEW, expected 9720 / observed 9800, UNTRUSTED UNTIL HUMAN-APPROVED, lifecycle ending at HUMAN REVIEW (current), regression 4/4 PASS, suite 16/16 PASS, Sonar Community Build PASS, negative control 4/4 PASS + 14/16 FAIL → REJECTED, Morning Report link, architecture visual.
+- Rendering: desktop 1440 px correct (headless Chrome). Mobile 390 px: layout stacks and is readable, but the hero heading overflows horizontally (clipped); not fixed because it requires a product CSS change.
+
 ## Honest limitations
 
 Controlled first-party fixture only · host must stay awake for schedule · network isolation incomplete · Vortex unavailable · approver identity attested not authenticated · load-sensitive process/timing tests under high host load · local Sonar unless Cloud configured · `test/**` not Sonar-scanned · no ≥6 h unattended run evidence yet · video not recorded (owner authorization required) · GitHub Pages not enabled by default.

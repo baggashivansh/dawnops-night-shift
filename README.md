@@ -43,7 +43,7 @@ Machine checks never promote a patch to "trusted". Only a human decision does, a
 
 ## Demo
 
-- **Judge view (static, read-only):** [`site/`](site/) holds the Control Center and Morning Report generated from the real canonical run. Open `site/index.html` locally (or the hosted copy, if the owner enabled it; see `evidence/final/README.md`).
+- **Judge view (static, read-only):** **<https://baggashivansh.github.io/dawnops-night-shift/>** — the Control Center and Morning Report generated from the real canonical run (source: [`site/`](site/)). View only: approval exists solely in the local loopback `dawnops serve`.
 - **Video:** link placeholder (script: [`VIDEO_SCRIPT.md`](VIDEO_SCRIPT.md)).
 - **Run it yourself:** see [Run locally](#run-locally).
 
