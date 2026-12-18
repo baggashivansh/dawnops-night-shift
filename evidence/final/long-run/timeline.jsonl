@@ -1,0 +1,9 @@
+{"utc":"2026-12-18T03:16:44Z","elapsedSec":0,"event":"START","caffeinatePid":2189}
+{"utc":"2026-12-18T03:16:44Z","elapsedSec":0,"event":"SCHEDULER_STARTED","label":"sched-1","pid":2202,"at":"10:47","mode":"real"}
+{"utc":"2026-12-18T04:16:52Z","elapsedSec":3609,"event":"CONTROLLED_INTERRUPTION","boundary":"scheduler waiting; no run state exists yet","signal":"SIGTERM","pid":2202}
+{"utc":"2026-12-18T04:16:53Z","elapsedSec":3609,"event":"SCHEDULER_TERMINATED","exitCode":143,"realOutExists":false}
+{"utc":"2026-12-18T04:16:53Z","elapsedSec":3609,"event":"SCHEDULER_STARTED","label":"sched-2-resumed","pid":4361,"at":"10:47","mode":"real"}
+{"utc":"2026-12-18T05:36:40Z","elapsedSec":8396,"event":"REAL_NIGHT_WATCH_FINISHED","exitCode":0,"state":{"present":true,"runs":[{"runId":"night-watch-20261218051700","events":8,"last":"VERIFICATION_PASSED","humanApproved":false,"ledgerSha256":"db0a8c29a2d355a083af841aade753de8d34e04a749d2a05792a5e5f710ea327"}]}}
+{"utc":"2026-12-18T08:06:58Z","elapsedSec":17414,"event":"REPLAY_SCHEDULER_STARTED","pid":10690,"at":"13:47","mode":"replay","label":"DETERMINISTIC REPLAY"}
+{"utc":"2026-12-18T08:17:29Z","elapsedSec":18045,"event":"REPLAY_FINISHED","exitCode":0,"state":{"present":true,"runs":[{"runId":"night-watch-20261218081700","events":8,"last":"VERIFICATION_PASSED","humanApproved":false,"ledgerSha256":"b879f2ee1cbccb31003f24380fbb0f54ef3af5c1c40f2af9fe6cd11aa8f6c918"}]}}
+{"utc":"2026-12-18T09:22:06Z","elapsedSec":21922,"event":"END","durationSec":21922,"real":{"present":true,"runs":[{"runId":"night-watch-20261218051700","events":8,"last":"VERIFICATION_PASSED","humanApproved":false,"ledgerSha256":"db0a8c29a2d355a083af841aade753de8d34e04a749d2a05792a5e5f710ea327"}]},"replay":{"present":true,"runs":[{"runId":"night-watch-20261218081700","events":8,"last":"VERIFICATION_PASSED","humanApproved":false,"ledgerSha256":"b879f2ee1cbccb31003f24380fbb0f54ef3af5c1c40f2af9fe6cd11aa8f6c918"}]}}

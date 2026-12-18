@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "runId": "night-watch-20261218081700",
+  "startedAt": "2026-12-18T08:17:00.080Z",
+  "lastEventAt": "2026-12-18T08:17:00.860Z",
+  "state": {
+    "status": "AWAITING_REVIEW",
+    "terminal": false,
+    "blockedReasonCode": null,
+    "attempt": 1
+  },
+  "issue": {
+    "checkId": "checkout-total-v1",
+    "fixture": "checkout-regression/broken",
+    "failingCases": [
+      {
+        "id": "ten-percent-discount-tax-on-discounted-subtotal",
+        "expected": {
+          "subtotalCents": 10000,
+          "discountCents": 1000,
+          "taxCents": 720,
+          "shippingCents": 0,
+          "totalCents": 9720
+        },
+        "observed": {
+          "subtotalCents": 10000,
+          "discountCents": 1000,
+          "taxCents": 800,
+          "shippingCents": 0,
+          "totalCents": 9800
+        }
+      },
+      {
+        "id": "discount-drops-order-below-free-shipping",
+        "expected": {
+          "subtotalCents": 5500,
+          "discountCents": 1100,
+          "taxCents": 352,
+          "shippingCents": 500,
+          "totalCents": 5252
+        },
+        "observed": {
+          "subtotalCents": 5500,
+          "discountCents": 1100,
+          "taxCents": 440,
+          "shippingCents": 500,
+          "totalCents": 5340
+        }
+      }
+    ]
+  },
+  "repair": {
+    "attempted": true,
+    "worker": {
+      "omegaStatus": "replayed",
+      "tirionOutcome": "replayed",
+      "tirionExitClassification": "replayed",
+      "durationMs": 189,
+      "toolCalls": 0,
+      "watchdogFired": false,
+      "sweptProcesses": 0
+    }
+  },
+  "patch": {
+    "changedPaths": [
+      "src/checkout.ts"
+    ],
+    "changes": [
+      {
+        "path": "src/checkout.ts",
+        "addedLines": 1,
+        "removedLines": 1
+      }
+    ],
+    "totalChangedLines": 2,
+    "policyAccepted": true,
+    "policyViolationCodes": []
+  },
+  "verification": {
+    "verdict": "pass",
+    "reasonCode": null,
+    "regression": {
+      "checkId": "checkout-total-v1",
+      "passCount": 4,
+      "caseCount": 4,
+      "pass": true
+    },
+    "suite": {
+      "checkId": "checkout-suite-v1",
+      "passCount": 16,
+      "caseCount": 16,
+      "pass": true
+    },
+    "previouslyFailingNowPass": true,
+    "totalDurationMs": 213,
+    "evidenceDigest": "7e53991f9c72979d9b271a11ea08f4a73124b76eb4254f58b6f6cb0651394b13"
+  },
+  "candidate": {
+    "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+    "preTreeSha256": "7850c1b70359eee704e7f76bd907cc9c29dbecad1f9c1f665064b40db5d77309",
+    "postTreeSha256": "5bfe17129642e1bbdb41745db58b73ec8f3a380723c69d0139a39372a46c41e4",
+    "patchSha256": "335dc2cbaecdc85224e710cd6bb8fe2a34f5cc9f155e6e56e8dd5435ed98e648"
+  },
+  "humanReview": {
+    "status": "awaiting-review",
+    "approvedCandidateSha": null
+  },
+  "summarySha256": "28b38377fd88f7c805c9a0d2a127e3a3751f93df1fab80ae471991f68730e624"
+}

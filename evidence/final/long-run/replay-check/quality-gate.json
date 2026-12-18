@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "overall": "READY_FOR_REVIEW",
+  "policy": {
+    "requiredSignals": [
+      "candidateVerified",
+      "trustedChecks",
+      "patchPolicy",
+      "sonarCandidate",
+      "sonarSource"
+    ],
+    "optionalSignals": [
+      "vortex"
+    ]
+  },
+  "signals": {
+    "candidateVerified": {
+      "status": "PASS",
+      "reasonCode": null
+    },
+    "trustedChecks": {
+      "status": "PASS",
+      "reasonCode": null
+    },
+    "patchPolicy": {
+      "status": "PASS",
+      "reasonCode": null
+    },
+    "sonarCandidate": {
+      "status": "PASS",
+      "reasonCode": null,
+      "analyzedSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+      "detail": "SonarQube Community Build 26.12.0.136340 · gate \"DawnOps overall code\" OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0",
+      "conditions": []
+    },
+    "sonarSource": {
+      "status": "PASS",
+      "reasonCode": null,
+      "analyzedSha": "6c37973a447b286767f053272e3864086c67e3e5",
+      "detail": "SonarQube Community Build 26.12.0.136340 · gate \"DawnOps overall code\" OK · bugs 0 · vulnerabilities 0 · code smells 0 · hotspots 0",
+      "conditions": []
+    },
+    "vortex": {
+      "status": "UNAVAILABLE",
+      "reasonCode": "VORTEX_NOT_CONFIGURED",
+      "analyzedSha": null,
+      "detail": "tirion vortex status reports phase disabled (Vortex is off). Setup needs a SonarQube project whose organization offers Vortex and persists a token in host Tirion config; not attempted."
+    }
+  },
+  "blockedBy": [],
+  "optionalUnavailable": [
+    "vortex"
+  ],
+  "candidateSha": "8b26dc3e43eef971defb59490b8281b61cd4d7a5b53fcf7dd919bc4e1a9ebc19",
+  "qualityGateSha256": "e16f24b3b0dfcd78e9c83ee9c5d2d1cc332a99c5af1a72e2eca3dacc6d95a22e"
+}
