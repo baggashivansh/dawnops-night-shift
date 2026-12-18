@@ -41,3 +41,14 @@ workspaces/
 .idea/
 .vscode/
 *.swp
+
+# ---- Video production (local only; final cut is published externally) ----
+video-output/*
+!video-output/VIDEO_PROVENANCE.md
+*.mp4
+*.mov
+VIDEO_SHOTLIST.md
+VIDEO_EDIT_PLAN.md
+VIDEO_CAPTURE_CHECKLIST.md
+VIDEO_ASSET_MAP.md
+VIDEO_VOICEOVER.md
